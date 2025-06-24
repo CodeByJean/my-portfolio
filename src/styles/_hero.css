@@ -96,26 +96,15 @@
 }
 
 .social-links a:focus-visible,
-.social-links a:hover,
-.social-link:focus-visible,
-.social-link:hover {
+.social-links a:hover {
     background-color: var(--color-primary);
     color: var(--color-white);
-    transform: translateY(-3px);
     border-color: transparent;
 }
 
 .social-links img {
     width: clamp(24px, 2.5vw, 40px);
     height: clamp(24px, 2.5vw, 40px);
-    transition: transform var(--transition-medium);
-}
-
-.social-links a:focus-visible img,
-.social-links a:hover img,
-.social-link:focus-visible img,
-.social-link:hover img {
-    transform: scale(1.1);
 }
 
 /* Tablet */

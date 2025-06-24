@@ -35,7 +35,12 @@
     object-fit: cover;
 }
 
-.hero-image .available-to-work {
+.hero-image .available-to-work-content {
+    max-width: 400px;
+    width: 100%;
+}
+
+.available-to-work-content .available-to-work {
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
     color: var(--color-secondary);
@@ -45,7 +50,7 @@
     padding: var(--spacing-xs) var(--spacing-sm);
 }
 
-.hero-image .available-to-work::before {
+.available-to-work-content .available-to-work::before {
     content: "";
     display: inline-block;
     width: 1rem;

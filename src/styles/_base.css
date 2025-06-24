@@ -87,15 +87,3 @@
     background-color: var(--color-bg);
     color: var(--color-white);
 }
-
-/* Href */
-
-.link {
-    color: var(--color-secondary);
-    text-decoration: none;
-}
-
-.active {
-    color: var(--color-primary);
-    font-weight: var(--font-weight-bold);
-}

@@ -1,0 +1,59 @@
+---
+import Logo from "@/assets/logo.svg";
+---
+
+<nav class="navbar">
+    <div class="navbar-content">
+        <div class="navbar-brand">
+            <a class="navbar-logo" href="#">
+                <img src={Logo.src} alt="CodeByJean" />
+            </a>
+        </div>
+
+        <button class="navbar-toggle" id="navbar-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-menu" id="navbar-menu">
+            <a class="text-with-numeral navbar-link" href="#">Home</a>
+            <a class="text-with-numeral navbar-link" href="#">About</a>
+            <a class="text-with-numeral navbar-link" href="#">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const navbarToggle = document.getElementById('navbar-toggle');
+    const navbarMenu = document.getElementById('navbar-menu');
+    const navbarLinks = document.querySelectorAll('.navbar-link');
+
+    if (navbarToggle && navbarMenu) {
+        navbarToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navbarToggle.classList.toggle('active');
+            navbarMenu.classList.toggle('active');
+            document.body.style.overflow = navbarMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Cerrar el menú al hacer clic en un enlace
+        navbarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navbarToggle.classList.remove('active');
+                navbarMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Cerrar el menú al hacer clic fuera de él
+        document.addEventListener('click', (e) => {
+            const target = e.target as Node;
+            if (!navbarMenu.contains(target) && !navbarToggle.contains(target)) {
+                navbarToggle.classList.remove('active');
+                navbarMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+</script>

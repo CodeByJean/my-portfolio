@@ -1,0 +1,124 @@
+.navbar {
+    max-width: var(--max-width-container);
+    margin: 0 auto;
+    padding: var(--spacing-md) 0;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.navbar-brand .navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand .navbar-logo img {
+    max-width: 200px;
+    width: 100%;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.navbar-menu .navbar-link {
+    text-decoration: none;
+    color: var(--color-secondary);
+}
+
+.navbar-menu .navbar-link:hover {
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+}
+
+.navbar-menu .navbar-link.active {
+    color: var(--color-white);
+    font-weight: var(--font-weight-bold);
+}
+
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+    position: relative;
+}
+
+.navbar-toggle:focus {
+    outline: none;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    background-color: var(--color-white);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.navbar-toggle span:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+/* Animación para el menú activo */
+.navbar-toggle.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.navbar-toggle.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .navbar-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--color-bg);
+        padding: var(--spacing-md);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        margin-top: var(--spacing-md);
+        z-index: 1000;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-menu .navbar-link {
+        padding: var(--spacing-sm) 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar-toggle {
+        display: block;
+    }
+}

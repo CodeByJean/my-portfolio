@@ -1,5 +1,9 @@
 ---
 import ImageProfile from "@/assets/image_profile.png";
+import Linkedin from "@/assets/icons/Linkedin.svg";
+import Github from "@/assets/icons/Github.svg";
+import Email from "@/assets/icons/Email.svg";
+import Discord from "@/assets/icons/Discord.svg";
 ---
 
 <section class="hero">
@@ -13,7 +17,58 @@ import ImageProfile from "@/assets/image_profile.png";
         <p class="text-secondary">
             He crafts responsive websites where technologies meet creativity
         </p>
-        <a class="btn" href="#contact">Contact me!!</a>
+        <ul class="social-links" role="list" aria-label="Enlaces a redes sociales">
+            <li>
+                <a
+                    href="https://www.linkedin.com/in/codebyjean/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Perfil de LinkedIn (se abre en una nueva pestaña)"
+                    title="Visitar mi perfil de LinkedIn"
+                    class="social-link"
+                >
+                    <img src={Linkedin.src} alt="" aria-hidden="true" />
+                    <span class="sr-only">LinkedIn</span>
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://github.com/codebyjean"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Perfil de GitHub (se abre en una nueva pestaña)"
+                    title="Ver mis proyectos en GitHub"
+                    class="social-link"
+                >
+                    <img src={Github.src} alt="" aria-hidden="true" />
+                    <span class="sr-only">GitHub</span>
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://discord.com/users/codebyjean"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Perfil de Discord (se abre en una nueva pestaña)"
+                    title="Conéctate conmigo en Discord"
+                    class="social-link"
+                >
+                    <img src={Discord.src} alt="" aria-hidden="true" />
+                    <span class="sr-only">Discord</span>
+                </a>
+            </li>
+            <li>
+                <a 
+                    href="mailto:jean@codebyjean.com"
+                    aria-label="Enviar correo electrónico a jean@codebyjean.com"
+                    title="Enviar correo electrónico"
+                    class="social-link"
+                >
+                    <img src={Email.src} alt="" aria-hidden="true" />
+                    <span class="sr-only">Enviar correo electrónico</span>
+                </a>
+            </li>
+        </ul>
     </div>
     <div class="hero-image">
         <img src={ImageProfile.src} alt="CodeByJean" />

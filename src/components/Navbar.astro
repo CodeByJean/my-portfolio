@@ -10,10 +10,16 @@ import Logo from "@/assets/logo.svg";
             </a>
         </div>
 
-        <button class="navbar-toggle" id="navbar-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+        <button
+            class="navbar-toggle"
+            id="navbar-toggle"
+            aria-label="Menú de navegación"
+            aria-expanded="false"
+            aria-controls="navbar-menu"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
         </button>
 
         <div class="navbar-menu" id="navbar-menu">
@@ -25,35 +31,61 @@ import Logo from "@/assets/logo.svg";
 </nav>
 
 <script>
-    const navbarToggle = document.getElementById('navbar-toggle');
-    const navbarMenu = document.getElementById('navbar-menu');
-    const navbarLinks = document.querySelectorAll('.navbar-link');
+    const navbarToggle = document.getElementById("navbar-toggle");
+    const navbarMenu = document.getElementById("navbar-menu");
+    const navbarLinks = document.querySelectorAll(".navbar-link");
 
     if (navbarToggle && navbarMenu) {
-        navbarToggle.addEventListener('click', (e) => {
+        const toggleMenu = (isOpening?: boolean) => {
+            const isActive =
+                isOpening !== undefined
+                    ? isOpening
+                    : navbarMenu.classList.toggle("active");
+            navbarToggle.classList.toggle("active", isActive);
+            navbarMenu.classList.toggle("active", isActive);
+            navbarToggle.setAttribute("aria-expanded", isActive.toString());
+
+            // Prevenir el scroll del body
+            if (isActive) {
+                document.body.classList.add("menu-open");
+            } else {
+                document.body.classList.remove("menu-open");
+            }
+
+            return isActive;
+        };
+
+        navbarToggle.addEventListener("click", (e) => {
             e.stopPropagation();
-            navbarToggle.classList.toggle('active');
-            navbarMenu.classList.toggle('active');
-            document.body.style.overflow = navbarMenu.classList.contains('active') ? 'hidden' : '';
+            toggleMenu();
         });
+
+        // Cerrar el menú al cambiar el tamaño de la ventana si se vuelve a desktop
+        const handleResize = () => {
+            if (
+                window.innerWidth > 768 &&
+                navbarMenu.classList.contains("active")
+            ) {
+                toggleMenu(false);
+            }
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        // Limpiar el event listener cuando el componente se desmonte
+        if (import.meta.hot) {
+            import.meta.hot.on("astro:before-hmr", () => {
+                window.removeEventListener("resize", handleResize);
+            });
+        }
 
         // Cerrar el menú al hacer clic en un enlace
-        navbarLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navbarToggle.classList.remove('active');
-                navbarMenu.classList.remove('active');
-                document.body.style.overflow = '';
+        navbarLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                navbarToggle.classList.remove("active");
+                navbarMenu.classList.remove("active");
+                document.body.style.overflow = "";
             });
-        });
-
-        // Cerrar el menú al hacer clic fuera de él
-        document.addEventListener('click', (e) => {
-            const target = e.target as Node;
-            if (!navbarMenu.contains(target) && !navbarToggle.contains(target)) {
-                navbarToggle.classList.remove('active');
-                navbarMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            }
         });
     }
 </script>

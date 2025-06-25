@@ -3,8 +3,8 @@ interface Project {
     name: string;
     description: string;
     tags: string[];
-    live: string;
-    source: string;
+    live?: string;
+    source?: string;
     image?: string;
 }
 
@@ -40,19 +40,27 @@ const {
     </main>
 
     <footer class="card-footer">
-        <a
-            href={live}
-            class="btn btn-primary"
-            aria-label={`Go to live project ${name}`}
-        >
-            Live ⬌
-        </a>
-        <a
-            href={source}
-            class="btn btn-secondary"
-            aria-label={`Go to source code ${name}`}
-        >
-            Source ⬌
-        </a>
+        {live && (
+            <a
+                href={live}
+                class="btn btn-primary"
+                aria-label={`Go to live project ${name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Live ⬌
+            </a>
+        )}
+        {source && (
+            <a
+                href={source}
+                class="btn btn-secondary"
+                aria-label={`Go to source code ${name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Source ⬌
+            </a>
+        )}
     </footer>
 </article>

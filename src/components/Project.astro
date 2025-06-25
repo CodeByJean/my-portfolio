@@ -1,5 +1,68 @@
 ---
 import ProjectItem from "@/components/ProjectItem.astro";
+
+interface Project {
+    name: string;
+    description: string;
+    tags: string[];
+    live: string;
+    source: string;
+    image?: string;
+}
+
+const projects: Project[] = [
+    {
+        name: "Project 1",
+        description: "Description of project 1",
+        tags: ["Tag 1", "Tag 2"],
+        live: "https://project1.com",
+        source: "https://github.com/project1",
+        image: "https://picsum.photos/id/1015/384/216",
+    },
+    {
+        name: "Project 2",
+        description: "Description of project 2",
+        tags: ["Tag 3", "Tag 4"],
+        live: "https://project2.com",
+        source: "https://github.com/project2",
+        image: "https://picsum.photos/id/1015/384/216",
+    },
+    {
+        name: "Project 3",
+        description: "Description of project 3",
+        tags: ["Tag 5", "Tag 6"],
+        live: "https://project3.com",
+        source: "https://github.com/project3",
+        image: "https://picsum.photos/id/1015/384/216",
+    },
+    {
+        name: "Project 3",
+        description: "Description of project 3",
+        tags: ["Tag 5", "Tag 6"],
+        live: "https://project3.com",
+        source: "https://github.com/project3",
+        image: "https://picsum.photos/id/1015/380/216",
+    },
+];
 ---
 
-<ProjectItem />
+<section class="projects">
+    <header class="projects-header">
+        <h2 class="text-with-numeral">Proyectos</h2>
+    </header>
+
+    <div class="projects-list">
+        {
+            projects.map((project) => (
+                <ProjectItem
+                    name={project.name}
+                    description={project.description}
+                    tags={project.tags}
+                    live={project.live}
+                    source={project.source}
+                    image={project.image}
+                />
+            ))
+        }
+    </div>
+</section>

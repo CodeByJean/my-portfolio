@@ -1,40 +1,57 @@
 ---
+interface Project {
+    name: string;
+    description: string;
+    tags: string[];
+    live: string;
+    source: string;
+    image?: string;
+}
 
+const {
+    name,
+    description,
+    tags,
+    live,
+    source,
+    image = "https://picsum.photos/id/1015/384/216",
+} = Astro.props;
 ---
 
-<article class="card" aria-label="Project Card">
+<article class="card" aria-label={name}>
     <header class="card-header">
         <img
-            src="https://picsum.photos/id/1015/384/216"
-            alt="Project Image"
+            src={image}
+            alt={`${name} project image`}
             loading="lazy"
             aria-hidden="true"
         />
     </header>
 
-    <section class="card-tags" aria-label="Tech stack">
+    <section class="card-tags" aria-label={`Tech stack to ${name}`}>
         <ul>
-            <li>React</li>
-            <li>Express</li>
-            <li>Discord.js</li>
-            <li>Node.js</li>
-            <li>HTML</li>
-            <li>SCSS</li>
-            <li>Python</li>
-            <li>Flask</li>
+            {tags.map((tag: string) => <li>{tag}</li>)}
         </ul>
     </section>
 
     <main class="card-body">
-        <h3>ProtectX</h3>
-        <p>Discord anti-crash bot</p>
+        <h3>{name}</h3>
+        <p>{description}</p>
     </main>
 
     <footer class="card-footer">
-        <a href="#" class="btn btn-primary" aria-label="Go to live project">
+        <a
+            href={live}
+            class="btn btn-primary"
+            aria-label={`Go to live project ${name}`}
+        >
             Live ⬌
         </a>
-        <a href="#" class="btn btn-secondary" aria-label="Go to source code">
+        <a
+            href={source}
+            class="btn btn-secondary"
+            aria-label={`Go to source code ${name}`}
+        >
             Source ⬌
         </a>
     </footer>

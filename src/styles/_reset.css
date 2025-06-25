@@ -32,27 +32,27 @@ main {
 }
 
 h1 {
-    font-size: 2rem;
+    font-size: clamp(2rem, 5vw, 3rem);
 }
 
 h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
 h3 {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 5vw, 1.25rem);
 }
 
 h4 {
-    font-size: 1rem;
+    font-size: clamp(0.875rem, 5vw, 1rem);
 }
 
 h5 {
-    font-size: 0.875rem;
+    font-size: clamp(0.75rem, 5vw, 0.875rem);
 }
 
 h6 {
-    font-size: 0.75rem;
+    font-size: clamp(0.625rem, 5vw, 0.75rem);
 }
 
 h1,
@@ -64,17 +64,15 @@ h6 {
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-heading);
     margin-bottom: var(--spacing-md);
+    text-wrap: balance;
 }
 
 p {
+    font-size: clamp(0.875rem, 2vw, 1rem);
     font-weight: var(--font-weight-regular);
     margin-bottom: var(--spacing-md);
 }
 
-span {
-    font-weight: var(--font-weight-medium);
-}
-
-strong {
-    font-weight: var(--font-weight-semibold);
+span, strong, a {
+    font-size: inherit;
 }

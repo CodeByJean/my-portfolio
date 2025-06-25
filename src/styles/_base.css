@@ -78,11 +78,11 @@
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-transparent);
 }
 
 .btn-secondary:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-secondary-transparent);
     color: var(--color-white);
 }
 

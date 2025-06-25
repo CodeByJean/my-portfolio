@@ -22,6 +22,10 @@
     --color-white: #ffffff;
     --color-success: #98C379;
 
+    /* Colors with transparency */
+    --color-primary-transparent: rgba(52, 180, 195, 0.2);
+    --color-secondary-transparent: rgba(178, 185, 198, 0.2);
+
     /* Spacing */
     --spacing-xs: 0.25rem;
     --spacing-sm: 0.5rem;

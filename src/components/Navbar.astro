@@ -77,15 +77,32 @@ import { navigation } from "@/data/navigation";
         const updateActiveLink = () => {
             const sections = document.querySelectorAll("section");
             let activeSection = null;
-            let minDistance = Infinity;
+            let maxVisibleHeight = 0;
+
+            // Para móvil, usar una ventana más grande para detectar la sección activa
+            const viewportHeight = window.innerHeight;
 
             sections.forEach((section) => {
                 const rect = section.getBoundingClientRect();
-                const distance = Math.abs(rect.top);
+                const sectionHeight = section.offsetHeight;
+                const sectionBottom = rect.top + sectionHeight;
 
-                if (distance < minDistance && rect.top <= window.innerHeight * 0.5) {
-                    activeSection = section;
-                    minDistance = distance;
+                // Verificar si la sección está visible en el viewport
+                const isVisible = 
+                    rect.top <= viewportHeight && 
+                    sectionBottom >= 0;
+
+                if (isVisible) {
+                    // Calcular cuánto de la sección está visible
+                    const visibleTop = Math.max(0, rect.top);
+                    const visibleBottom = Math.min(viewportHeight, sectionBottom);
+                    const visibleHeight = visibleBottom - visibleTop;
+
+                    // Mantener la sección con más altura visible
+                    if (visibleHeight > maxVisibleHeight) {
+                        maxVisibleHeight = visibleHeight;
+                        activeSection = section;
+                    }
                 }
             });
 

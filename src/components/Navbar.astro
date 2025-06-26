@@ -79,26 +79,20 @@ import { navigation } from "@/data/navigation";
             let activeSection = null;
             let maxVisibleHeight = 0;
 
-            // Para móvil, usar una ventana más grande para detectar la sección activa
-            const viewportHeight = window.innerHeight;
-
             sections.forEach((section) => {
                 const rect = section.getBoundingClientRect();
                 const sectionHeight = section.offsetHeight;
                 const sectionBottom = rect.top + sectionHeight;
 
-                // Verificar si la sección está visible en el viewport
                 const isVisible = 
-                    rect.top <= viewportHeight && 
+                    rect.top <= window.innerHeight && 
                     sectionBottom >= 0;
 
                 if (isVisible) {
-                    // Calcular cuánto de la sección está visible
                     const visibleTop = Math.max(0, rect.top);
-                    const visibleBottom = Math.min(viewportHeight, sectionBottom);
+                    const visibleBottom = Math.min(window.innerHeight, sectionBottom);
                     const visibleHeight = visibleBottom - visibleTop;
 
-                    // Mantener la sección con más altura visible
                     if (visibleHeight > maxVisibleHeight) {
                         maxVisibleHeight = visibleHeight;
                         activeSection = section;

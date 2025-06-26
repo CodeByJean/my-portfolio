@@ -2,90 +2,124 @@
 import Logo from "@/assets/logo.svg";
 ---
 
-<nav class="navbar">
+<!-- Elementos de navbar -->
+<div class="navbar-sentinel" aria-hidden="true"></div>
+<div class="navbar-placeholder" aria-hidden="true"></div>
+
+<nav class="navbar" role="navigation" aria-label="Menú principal">
     <div class="navbar-content">
         <div class="navbar-brand">
             <a class="navbar-logo" href="#">
                 <img src={Logo.src} alt="CodeByJean" />
             </a>
         </div>
-
         <button
             class="navbar-toggle"
             id="navbar-toggle"
-            aria-label="Menú de navegación"
+            aria-label="Abrir menú de navegación"
             aria-expanded="false"
             aria-controls="navbar-menu"
+            type="button"
         >
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
         </button>
-
-        <div class="navbar-menu" id="navbar-menu">
-            <a class="text-with-numeral navbar-link" href="#">Home</a>
-            <a class="text-with-numeral navbar-link" href="#">About</a>
-            <a class="text-with-numeral navbar-link" href="#">Contact</a>
+        <div class="navbar-menu" id="navbar-menu" role="menu">
+            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
+                >Home</a
+            >
+            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
+                >About</a
+            >
+            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
+                >Contact</a
+            >
         </div>
     </div>
 </nav>
 
-<script>
-    const navbarToggle = document.getElementById("navbar-toggle");
-    const navbarMenu = document.getElementById("navbar-menu");
-    const navbarLinks = document.querySelectorAll(".navbar-link");
+<script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Elementos principales
+        const navbar = document.querySelector(".navbar");
+        const placeholder = document.querySelector(".navbar-placeholder");
+        const sentinel = document.querySelector(".navbar-sentinel");
+        const navbarToggle = document.getElementById("navbar-toggle");
+        const navbarMenu = document.getElementById("navbar-menu");
+        const navbarLinks = document.querySelectorAll(".navbar-link");
 
-    if (navbarToggle && navbarMenu) {
-        const toggleMenu = (isOpening?: boolean) => {
-            const isActive =
-                isOpening !== undefined
-                    ? isOpening
-                    : navbarMenu.classList.toggle("active");
+        if (!navbar || !placeholder || !sentinel || !navbarToggle || !navbarMenu) {
+            console.error("Elementos del navbar no encontrados");
+            return;
+        }
+
+        // Funciones auxiliares
+        const updatePlaceholder = () => {
+            const isSticky = navbar.classList.contains("is-sticky");
+            placeholder.style.display = isSticky ? "block" : "none";
+            placeholder.style.height = isSticky ? `${navbar.offsetHeight}px` : "0px";
+        };
+
+        const toggleMenu = (isOpening = !navbarMenu.classList.contains("active")) => {
+            const isActive = isOpening;
             navbarToggle.classList.toggle("active", isActive);
             navbarMenu.classList.toggle("active", isActive);
             navbarToggle.setAttribute("aria-expanded", isActive.toString());
+            document.body.classList.toggle("menu-open", isActive);
 
-            // Prevenir el scroll del body
             if (isActive) {
-                document.body.classList.add("menu-open");
+                document.body.style.overflow = 'hidden';
+                window.scrollTo(0, window.scrollY);
             } else {
-                document.body.classList.remove("menu-open");
+                document.body.style.overflow = '';
+                window.scrollTo(0, window.scrollY);
             }
 
             return isActive;
         };
 
+        // Observador para el navbar sticky
+        const intersectionObserver = new window.IntersectionObserver(
+            ([entry]) => {
+                navbar.classList.toggle("is-sticky", !entry.isIntersecting);
+                updatePlaceholder();
+            },
+            { threshold: [0] }
+        );
+        intersectionObserver.observe(sentinel);
+        updatePlaceholder();
+
+        // Event listeners
         navbarToggle.addEventListener("click", (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            toggleMenu();
+            setTimeout(() => toggleMenu(), 0);
         });
 
-        // Cerrar el menú al cambiar el tamaño de la ventana si se vuelve a desktop
-        const handleResize = () => {
-            if (
-                window.innerWidth > 768 &&
-                navbarMenu.classList.contains("active")
-            ) {
+        navbarLinks.forEach(link =>
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleMenu(false);
+            })
+        );
+
+        document.addEventListener("click", (e) => {
+            const target = e.target;
+            if (navbarMenu.classList.contains("active") && 
+                !navbarMenu.contains(target) && 
+                !navbarToggle.contains(target)) {
+                e.preventDefault();
+                e.stopPropagation();
+                setTimeout(() => toggleMenu(false), 0);
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 768 && navbarMenu.classList.contains("active")) {
                 toggleMenu(false);
             }
-        };
-
-        window.addEventListener("resize", handleResize);
-
-        // Limpiar el event listener cuando el componente se desmonte
-        if (import.meta.hot) {
-            import.meta.hot.on("astro:before-hmr", () => {
-                window.removeEventListener("resize", handleResize);
-            });
-        }
-
-        // Cerrar el menú al hacer clic en un enlace
-        navbarLinks.forEach((link) => {
-            link.addEventListener("click", () => {
-                navbarToggle.classList.remove("active");
-                navbarMenu.classList.remove("active");
-                document.body.style.overflow = "";
-            });
         });
-    }
+    });
 </script>

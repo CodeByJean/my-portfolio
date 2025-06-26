@@ -17,6 +17,7 @@
 
     /* Color Palette */
     --color-bg: #282C33;
+    --color-bg-rgb: 40, 44, 51;
     --color-primary: #34b4c3;
     --color-secondary: #b2b9c6;
     --color-white: #ffffff;

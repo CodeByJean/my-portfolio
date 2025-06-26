@@ -1,5 +1,7 @@
 ---
 import Logo from "@/assets/logo.svg";
+import NavbarLink from "@/components/NavbarLink.astro";
+import { navigation } from "@/data/navigation";
 ---
 
 <!-- Elementos de navbar -->
@@ -26,22 +28,13 @@ import Logo from "@/assets/logo.svg";
             <span aria-hidden="true"></span>
         </button>
         <div class="navbar-menu" id="navbar-menu" role="menu">
-            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
-                >Home</a
-            >
-            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
-                >About</a
-            >
-            <a class="navbar-link text-with-numeral" role="menuitem" href="#"
-                >Contact</a
-            >
+            {navigation.map((link) => <NavbarLink {...link} />)}
         </div>
     </div>
 </nav>
 
 <script is:inline>
     document.addEventListener("DOMContentLoaded", () => {
-        // Elementos principales
         const navbar = document.querySelector(".navbar");
         const placeholder = document.querySelector(".navbar-placeholder");
         const sentinel = document.querySelector(".navbar-sentinel");
@@ -54,13 +47,14 @@ import Logo from "@/assets/logo.svg";
             return;
         }
 
-        // Funciones auxiliares
+        // Actualizar placeholder del navbar
         const updatePlaceholder = () => {
             const isSticky = navbar.classList.contains("is-sticky");
             placeholder.style.display = isSticky ? "block" : "none";
             placeholder.style.height = isSticky ? `${navbar.offsetHeight}px` : "0px";
         };
 
+        // Toggle del menú móvil
         const toggleMenu = (isOpening = !navbarMenu.classList.contains("active")) => {
             const isActive = isOpening;
             navbarToggle.classList.toggle("active", isActive);
@@ -69,57 +63,116 @@ import Logo from "@/assets/logo.svg";
             document.body.classList.toggle("menu-open", isActive);
 
             if (isActive) {
-                document.body.style.overflow = 'hidden';
+                document.body.style.overflow = "hidden";
                 window.scrollTo(0, window.scrollY);
             } else {
-                document.body.style.overflow = '';
+                document.body.style.overflow = "";
                 window.scrollTo(0, window.scrollY);
             }
 
             return isActive;
         };
 
-        // Observador para el navbar sticky
+        // Actualizar enlace activo
+        const updateActiveLink = () => {
+            const sections = document.querySelectorAll("section");
+            let activeSection = null;
+            let minDistance = Infinity;
+
+            sections.forEach((section) => {
+                const rect = section.getBoundingClientRect();
+                const distance = Math.abs(rect.top);
+
+                if (distance < minDistance && rect.top <= window.innerHeight * 0.5) {
+                    activeSection = section;
+                    minDistance = distance;
+                }
+            });
+
+            if (activeSection) {
+                const activeId = activeSection.id;
+
+                navbarLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    link.setAttribute("aria-current", null);
+                });
+
+                navbarLinks.forEach((link) => {
+                    const isActive = link.getAttribute("href") === `#${activeId}`;
+                    if (isActive) {
+                        link.classList.add("active");
+                        link.setAttribute("aria-current", "page");
+                    }
+                });
+            }
+        };
+
+        // Observador para navbar sticky
         const intersectionObserver = new window.IntersectionObserver(
             ([entry]) => {
                 navbar.classList.toggle("is-sticky", !entry.isIntersecting);
                 updatePlaceholder();
             },
-            { threshold: [0] }
+            { threshold: [0] },
         );
         intersectionObserver.observe(sentinel);
         updatePlaceholder();
 
-        // Event listeners
+        // Eventos de interacción
         navbarToggle.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
             setTimeout(() => toggleMenu(), 0);
         });
 
-        navbarLinks.forEach(link =>
+        navbarLinks.forEach((link) => {
             link.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 toggleMenu(false);
-            })
-        );
+
+                const targetId = link.getAttribute("href").substring(1);
+                const targetSection = document.getElementById(targetId);
+
+                if (targetSection) {
+                    const targetRect = targetSection.getBoundingClientRect();
+                    const offset = navbar.offsetHeight;
+                    const destination = targetRect.top + window.scrollY - offset;
+
+                    window.scrollTo({
+                        top: destination,
+                        behavior: "smooth",
+                    });
+                }
+            });
+        });
 
         document.addEventListener("click", (e) => {
             const target = e.target;
-            if (navbarMenu.classList.contains("active") && 
-                !navbarMenu.contains(target) && 
-                !navbarToggle.contains(target)) {
+            if (
+                navbarMenu.classList.contains("active") &&
+                !navbarMenu.contains(target) &&
+                !navbarToggle.contains(target)
+            ) {
                 e.preventDefault();
                 e.stopPropagation();
                 setTimeout(() => toggleMenu(false), 0);
             }
         });
 
+        // Eventos de viewport
+        window.addEventListener("scroll", updateActiveLink);
         window.addEventListener("resize", () => {
-            if (window.innerWidth > 768 && navbarMenu.classList.contains("active")) {
+            if (
+                window.innerWidth > 768 &&
+                navbarMenu.classList.contains("active")
+            ) {
                 toggleMenu(false);
             }
+            updateActiveLink();
         });
+
+        // Inicialización
+        updateActiveLink();
     });
 </script>

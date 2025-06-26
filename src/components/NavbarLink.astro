@@ -1,0 +1,16 @@
+---
+interface Props {
+    href: string;
+    text: string;
+}
+
+const { href, text } = Astro.props;
+---
+
+<a
+    class="navbar-link text-with-numeral"
+    role="menuitem"
+    href={href}
+>
+    {text}
+</a>

@@ -30,7 +30,11 @@ const {
 
     <section class="card-tags" aria-label={`Tech stack to ${name}`}>
         <ul>
-            {tags.map((tag: string) => <li>{tag}</li>)}
+            {
+                tags.map((tag: string) => (
+                    <li class="text-with-numeral">{tag}</li>
+                ))
+            }
         </ul>
     </section>
 
@@ -40,27 +44,31 @@ const {
     </main>
 
     <footer class="card-footer">
-        {live && (
-            <a
-                href={live}
-                class="btn btn-primary"
-                aria-label={`Go to live project ${name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Live ⬌
-            </a>
-        )}
-        {source && (
-            <a
-                href={source}
-                class="btn btn-secondary"
-                aria-label={`Go to source code ${name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Source ⬌
-            </a>
-        )}
+        {
+            live && (
+                <a
+                    href={live}
+                    class="btn btn-primary"
+                    aria-label={`Go to live project ${name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Live ⬌
+                </a>
+            )
+        }
+        {
+            source && (
+                <a
+                    href={source}
+                    class="btn btn-secondary"
+                    aria-label={`Go to source code ${name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Source ⬌
+                </a>
+            )
+        }
     </footer>
 </article>

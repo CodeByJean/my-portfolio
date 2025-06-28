@@ -1,0 +1,47 @@
+---
+// Importar datos de redes sociales
+import { socialLinks } from "@/data/socialLinks";
+import SocialLinks from "@/components/SocialLinks.astro";
+import Logo from "@/assets/logo.svg";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer" role="contentinfo">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <a
+                href="#home"
+                aria-label="Inicio"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+            >
+                <img
+                    src={Logo.src}
+                    alt="Jean Rondón Logo"
+                    width="120"
+                    height="40"
+                    loading="lazy"
+                />
+            </a>
+        </div>
+
+        <div class="footer-social">
+            <SocialLinks links={socialLinks} />
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            Construido con <span class="text-primary">&hearts;</span> usando
+            {" "}
+            <a
+                href="https://astro.build/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link"
+            >
+                Astro
+            </a>
+        </p>
+    </div>
+</footer>

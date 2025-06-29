@@ -1,0 +1,122 @@
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8xl);
+  max-width: var(--max-width);
+  width: 100%;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.about-content {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.about-title {
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  justify-content: flex-start;
+}
+
+.about-title span {
+  color: var(--color-primary);
+  margin-left: var(--spacing-sm);
+}
+
+.about-description {
+  color: var(--color-secondary);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--spacing-md);
+}
+
+.about-image-container {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+.about-skills-title {
+  color: var(--color-white);
+  margin-bottom: var(--spacing-md);
+}
+
+.about-skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+}
+
+.skill-tag {
+  display: inline-block;
+  background-color: var(--color-primary-transparent);
+  color: var(--color-primary);
+  padding: 0.35rem 0.75rem;
+  font-weight: var(--font-weight-medium);
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-primary);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: calc(var(--index, 0) * 0.1s);
+  transform: translateY(20px);
+  position: relative;
+  z-index: 1;
+}
+
+.skill-tag:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.2);
+}
+
+@media (max-width: 1023px) {
+  .about {
+    gap: var(--spacing-4xl);
+    padding: var(--spacing-4xl) var(--spacing-md);
+  }
+}
+
+@media (max-width: 767px) {
+  .about {
+    flex-direction: column;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .about-image-container {
+    display: none;
+  }
+
+  .about-content {
+    width: 100%;
+  }
+
+  .about-title {
+    justify-content: center;
+  }
+}

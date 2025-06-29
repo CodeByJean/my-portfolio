@@ -1,0 +1,60 @@
+---
+import aboutImage from '@/assets/about_image.webp';
+
+const skills = [
+  'JavaScript (ES6+)',
+  'TypeScript',
+  'React',
+  'Astro',
+  'Node.js',
+  'HTML & CSS',
+  'Responsive Design',
+  'Git & GitHub'
+];
+---
+
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="about-content">
+    <h2 id="about-heading" class="about-title text-with-slash">
+      Sobre <span>mí</span>
+    </h2>
+    
+    <div class="about-description">
+      <p>
+        ¡Hola! Soy Jean, un apasionado desarrollador front-end con experiencia en la creación de experiencias web excepcionales. Mi viaje en el desarrollo web comenzó cuando decidí convertir mi curiosidad por la tecnología en mi carrera profesional.
+      </p>
+      <p>
+        Me especializo en construir aplicaciones web modernas, accesibles y de alto rendimiento utilizando las últimas tecnologías. Disfruto especialmente de la intersección entre diseño y código, donde puedo dar vida a ideas creativas con precisión técnica.
+      </p>
+      <p>
+        Cuando no estoy codificando, puedes encontrarme explorando nuevas tecnologías, contribuyendo a proyectos de código abierto o disfrutando de la naturaleza.
+      </p>
+    </div>
+
+    <div class="about-skills">
+      <h3 class="about-skills-title">Habilidades técnicas:</h3>
+      <div class="about-skills-tags">
+        {skills.map((skill, index) => (
+          <span 
+            class="skill-tag"
+            style={`--index: ${index}`}
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="about-image-container">
+    <img 
+      src={aboutImage.src} 
+      alt="Jean Rodríguez - Desarrollador Frontend" 
+      class="about-image"
+      width="400"
+      height="400"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>

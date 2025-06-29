@@ -1,0 +1,101 @@
+.timeline-section {
+  margin: 4rem 0;
+  padding: 2rem 1rem;
+  background: var(--color-bg, #23272f);
+  /* Sin bordes redondeados ni sombra */
+}
+
+.timeline-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary, #fff);
+  margin-bottom: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 4px solid var(--color-primary, #fff);
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -1.2rem;
+  top: 0.5rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--color-primary, #fff);
+  /* Sin bordes redondeados ni sombra */
+  border: 2px solid var(--color-bg, #23272f);
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.4s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.timeline-item:hover .timeline-marker,
+.timeline-item:focus-within .timeline-marker {
+  transform: rotate(45deg) scale(1.1);
+}
+
+
+.timeline-content {
+  margin-left: 1.5rem;
+  background: transparent;
+  border: 3px solid var(--color-secondary, #b0b3b8);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.timeline-item:hover .timeline-content,
+.timeline-item:focus-within .timeline-content {
+  border-color: var(--color-primary, #fff);
+  background: transparent;
+  transform: translateY(-4px) scale(1.01);
+}
+
+
+.timeline-position {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary, #fff);
+  margin: 0;
+}
+
+.timeline-years {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-secondary, #b0b3b8);
+  margin-left: 0.7rem;
+}
+
+.timeline-company {
+  display: block;
+  font-size: 1rem;
+  color: var(--color-secondary, #b0b3b8);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-functions {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 0 0;
+  color: var(--color-primary, #fff);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 600px) {
+  .timeline-content {
+    padding: 1rem;
+  }
+  .timeline-title {
+    font-size: 1.5rem;
+  }
+}

@@ -2,6 +2,7 @@
 
 .projects {
     max-width: var(--max-width-container);
+    margin-bottom: var(--spacing-2xl);
 }
 
 .projects-header {

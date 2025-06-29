@@ -1,0 +1,41 @@
+---
+export interface Props {
+  id: string;
+  position: string;
+  company: string;
+  years: string;
+  functions: string[];
+  tech: string[];
+}
+const { id, position, company, years, functions, tech } = Astro.props;
+---
+
+<li class="timeline-item" aria-labelledby={`exp-${id}`}>
+  <div class="timeline-marker" aria-hidden="true"></div>
+  <div class="timeline-content">
+    <h3 class="timeline-position">
+      {position}
+      <span class="timeline-years">{years}</span>
+    </h3>
+    <p class="timeline-company">
+      <span class="sr-only">Empresa: </span>{company}
+    </p>
+    <ul class="timeline-functions" aria-label="Funciones principales">
+      {functions.map((fn) => <li>{fn}</li>)}
+    </ul>
+    <ul class="timeline-tech" aria-label="Tecnologías utilizadas">
+      {
+        tech.map((t) => (
+          <li
+            class="text-with-numeral tech-chip"
+            tabindex="0"
+            role="listitem"
+            aria-label={`Tecnología: ${t}`}
+          >
+            {t}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</li>

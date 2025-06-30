@@ -1,10 +1,10 @@
 ---
-import ImageProfile from "@/assets/image_profile.png";
+import ImageHero from "@/assets/image_hero.webp";
 import SocialLinks from "@/components/SocialLinks.astro";
 import { socialLinks } from "@/data/socialLinks";
 ---
 
-<section id="home" class="hero">
+<section id="home" class="section hero">
     <div class="hero-content">
         <h1 class="text-white">
             Jean Rodríguez is a
@@ -18,7 +18,12 @@ import { socialLinks } from "@/data/socialLinks";
         <SocialLinks links={socialLinks} />
     </div>
     <div class="hero-image">
-        <img src={ImageProfile.src} alt="CodeByJean" loading="lazy" />
+        <img
+            src={ImageHero.src}
+            alt="CodeByJean"
+            loading="lazy"
+            decoding="async"
+        />
         <div class="available-to-work-content">
             <span class="available-to-work">Available to work</span>
         </div>

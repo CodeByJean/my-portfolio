@@ -1,14 +1,18 @@
 export const navigation = [
     {
         href: "#home",
-        text: "Home"
+        text: "Inicio"
+    },
+    {
+        href: "#experience",
+        text: "Experiencia"
     },
     {
         href: "#about",
-        text: "About"
+        text: "Sobre mí"
     },
     {
         href: "#projects",
-        text: "Projects"
-    },
+        text: "Proyectos"
+    }
 ];

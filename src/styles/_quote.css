@@ -1,0 +1,53 @@
+.quote-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30vh;
+  margin: var(--spacing-lg) 0;
+}
+
+.quote-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.quote-image {
+  width: clamp(240px, 60vw, 600px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  /* Sin borde, sin padding, sin fondo */
+  margin: 0;
+}
+
+.quote-text {
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-style: italic;
+  text-align: center;
+  margin: 0;
+  padding: 0 var(--spacing-md);
+  line-height: 1.5;
+}
+
+.quote-author {
+  display: block;
+  margin-top: var(--spacing-md);
+  color: var(--color-secondary);
+  font-size: 1rem;
+  font-style: normal;
+}
+
+@media (max-width: 600px) {
+  .quote-content {
+    max-width: 98vw;
+  }
+  .quote-image {
+    width: clamp(160px, 90vw, 400px);
+  }
+}

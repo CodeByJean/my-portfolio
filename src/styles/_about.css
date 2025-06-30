@@ -1,12 +1,8 @@
 .about {
   display: flex;
   flex-direction: row;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-8xl);
-  max-width: var(--max-width);
-  width: 100%;
-  margin-bottom: var(--spacing-2xl);
+  align-items: center;
 }
 
 .about-content {
@@ -39,44 +35,12 @@
   flex: 2;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .about-image {
+  max-width: 500px;
+  object-fit: contain;
   width: 100%;
-  max-width: 400px;
-  height: auto;
-}
-
-.about-skills-title {
-  color: var(--color-white);
-  margin-bottom: var(--spacing-md);
-  justify-content: flex-start;
-}
-
-.about-skills-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  margin: 0;
-  padding: 0;
-}
-
-.skill-tag {
-  display: inline-block;
-  background-color: var(--color-primary-transparent);
-  color: var(--color-primary);
-  padding: 0.35rem 0.75rem;
-  font-weight: var(--font-weight-medium);
-  transition: all 0.3s ease;
-  border: 1px solid var(--color-primary);
-  font-size: clamp(0.725rem, 2vw, 0.825rem);
-}
-
-.skill-tag:hover {
-  background-color: var(--color-primary);
-  color: var(--color-bg);
-  transform: translateY(-2px) scale(1.05);
 }
 
 @media (max-width: 1023px) {
@@ -105,10 +69,6 @@
   }
 
   .about-title {
-    justify-content: center;
-  }
-
-  .about-skills-title {
     justify-content: center;
   }
 }

@@ -10,7 +10,8 @@
 @import './_base.css';
 @import './_hero.css';
 @import './_navbar.css';
-@import './_about.css';
+@import "./_about.css";
+@import "./_quote.css";
 @import './_project.css';
 @import './_experience.css';
 @import './_footer.css';

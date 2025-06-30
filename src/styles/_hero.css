@@ -1,14 +1,11 @@
 /* Hero */
 
 .hero {
-    max-width: var(--max-width-container);
-    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-md) 0;
     gap: var(--spacing-xl);
-    margin-bottom: var(--spacing-2xl);
 }
 
 /* Hero Content */

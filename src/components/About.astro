@@ -1,30 +1,20 @@
 ---
-import aboutImage from "@/assets/about_image.webp";
-
-const skills = [
-    "JavaScript (ES6+)",
-    "TypeScript",
-    "React",
-    "Astro",
-    "Node.js",
-    "HTML & CSS",
-    "Responsive Design",
-    "Git & GitHub",
-];
+import ImageAbout from "@/assets/image_about.webp";
 ---
 
-<section id="about" class="about" aria-labelledby="about-heading">
+<section id="about" class="section about" aria-labelledby="about-heading">
     <div class="about-content">
-        <h2 id="about-heading" class="about-title text-with-slash">
+        <h2 id="about-heading" class="about-title text-with-numeral">
             Sobre <span>mí</span>
         </h2>
 
         <div class="about-description">
+            <p>¡Hola! Soy Jean Rodríguez</p>
             <p>
-                ¡Hola! Soy Jean, un apasionado desarrollador front-end con
-                experiencia en la creación de experiencias web excepcionales. Mi
-                viaje en el desarrollo web comenzó cuando decidí convertir mi
-                curiosidad por la tecnología en mi carrera profesional.
+                Un apasionado desarrollador front-end con experiencia en la
+                creación de experiencias web excepcionales. Mi viaje en el
+                desarrollo web comenzó cuando decidí convertir mi curiosidad por
+                la tecnología en mi carrera profesional.
             </p>
             <p>
                 Me especializo en construir aplicaciones web modernas,
@@ -39,30 +29,13 @@ const skills = [
                 o disfrutando de la naturaleza.
             </p>
         </div>
-
-        <div class="about-skills">
-            <h3 class="about-skills-title text-with-numeral">
-                Habilidades técnicas:
-            </h3>
-            <div class="about-skills-tags">
-                {
-                    skills.map((skill) => (
-                        <span class="skill-tag">
-                            {skill}
-                        </span>
-                    ))
-                }
-            </div>
-        </div>
     </div>
 
     <div class="about-image-container">
         <img
-            src={aboutImage.src}
+            src={ImageAbout.src}
             alt="Jean Rodríguez - Desarrollador Frontend"
             class="about-image"
-            width="400"
-            height="400"
             loading="lazy"
             decoding="async"
         />

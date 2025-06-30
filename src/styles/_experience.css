@@ -1,8 +1,3 @@
-.timeline-section {
-  max-width: var(--max-width-container);
-  margin-bottom: var(--spacing-2xl);
-}
-
 .timeline-header {
   color: var(--color-white);
   margin-bottom: var(--spacing-xl);

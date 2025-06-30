@@ -11,14 +11,6 @@
     color: var(--color-white);
 }
 
-.text-with-numeral,
-.text-with-slash,
-.text-with-color-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .text-with-numeral::before {
     content: "#";
     color: var(--color-primary);
@@ -100,4 +92,12 @@
 .language-selector option {
     background-color: var(--color-bg);
     color: var(--color-white);
+}
+
+/* Sections */
+.section {
+    margin: var(--spacing-lg) 0;
+    min-height: clamp(50vh, 60vh, 80vh);
+    max-width: var(--max-width-container);
+    width: 100%;
 }

@@ -68,12 +68,9 @@
 .navbar-menu .navbar-link {
     text-decoration: none;
     color: var(--color-secondary);
-    font-size: inherit;
-    font-family: inherit;
-    background: none;
-    border: none;
-    outline: none;
     transition: color 0.2s, font-weight 0.2s;
+    display: flex;
+    align-items: center;
 }
 
 .navbar-menu .navbar-link:hover,

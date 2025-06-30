@@ -1,5 +1,5 @@
 ---
-import ProjectItem from "@/components/ProjectItem.astro";
+import ProjectItem from "@/components/ui/ProjectItem.astro";
 import { projects } from "@/data/projects";
 
 const allTags = Array.from(new Set(projects.flatMap((p) => p.tags))).sort();
@@ -9,7 +9,7 @@ const allTags = Array.from(new Set(projects.flatMap((p) => p.tags))).sort();
     <header class="projects-header">
         <h2 class="text-with-numeral">Proyectos</h2>
     </header>
-    
+
     <div class="projects-filters">
         <button class="tech-chip active" data-tag="all" type="button"
             >Todos</button

@@ -1,0 +1,101 @@
+/* Cascadia Code - Extra Light */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-ExtraLightItalic.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cascadia Code - Light */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cascadia Code - Regular */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cascadia Code - Medium */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cascadia Code - SemiBold */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-SemiBoldItalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cascadia Code - Bold */
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Code";
+  src: url('/fonts/CascadiaCode-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

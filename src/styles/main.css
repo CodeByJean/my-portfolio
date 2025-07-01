@@ -1,17 +1,16 @@
-@import '@fontsource/cascadia-code/200.css';
-@import '@fontsource/cascadia-code/300.css';
-@import '@fontsource/cascadia-code/400.css';
-@import '@fontsource/cascadia-code/500.css';
-@import '@fontsource/cascadia-code/600.css';
-@import '@fontsource/cascadia-code/700.css';
+/* Fuentes locales */
+@import './_fonts.css';
 
+/* Variables y estilos base */
 @import './_variables.css';
 @import './_reset.css';
 @import './_base.css';
-@import './_hero.css';
+
+/* Componentes */
 @import './_navbar.css';
-@import "./_about.css";
-@import "./_quote.css";
+@import './_hero.css';
+@import './_about.css';
+@import './_quote.css';
 @import './_project.css';
 @import './_experience.css';
 @import './_footer.css';

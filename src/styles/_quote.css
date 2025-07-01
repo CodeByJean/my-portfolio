@@ -43,11 +43,19 @@
   font-style: normal;
 }
 
-@media (max-width: 600px) {
-  .quote-content {
-    max-width: 98vw;
+@media (max-width: 768px) {
+  .quote-section {
+    min-height: 20vh;
+    padding: 0 var(--spacing-md);
+    margin: var(--spacing-xl) 0;
   }
+
+  .quote-content {
+    width: 100%;
+    max-width: none;
+  }
+
   .quote-image {
-    width: clamp(160px, 90vw, 400px);
+    width: clamp(200px, 90vw, 320px);
   }
 }

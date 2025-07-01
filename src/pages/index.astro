@@ -4,7 +4,8 @@ import Hero from "@/components/sections/Hero.astro";
 import Navbar from "@/components/sections/Navbar.astro";
 
 // Componentes con carga diferida
-const Experience = (await import("@/components/sections/Experience.astro")).default;
+const Experience = (await import("@/components/sections/Experience.astro"))
+	.default;
 const Project = (await import("@/components/sections/Project.astro")).default;
 const About = (await import("@/components/sections/About.astro")).default;
 const Footer = (await import("@/components/sections/Footer.astro")).default;
@@ -14,11 +15,11 @@ const Quote = (await import("@/components/sections/Quote.astro")).default;
 <Layout>
 	<Navbar />
 	<Hero />
-	
+
 	<!-- Componentes con carga diferida -->
-	<Quote client:visible />
-	<Experience client:visible />
-	<About client:visible />
-	<Project client:visible />
-	<Footer client:visible />
+	<Quote />
+	<Experience />
+	<About />
+	<Project />
+	<Footer />
 </Layout>

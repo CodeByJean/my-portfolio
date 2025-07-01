@@ -103,10 +103,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 0 var(--spacing-md);
   }
 
   .timeline {
-    max-width: clamp(250px, 90vw, calc(100% - var(--spacing-2xl)));
+    max-width: clamp(200px, 90vw, 320px);
     padding-left: 0;
     border-left: none;
     text-wrap: balance;

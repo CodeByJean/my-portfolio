@@ -168,5 +168,6 @@
     .projects-filters {
         justify-content: center;
         margin: var(--spacing-lg) auto;
+        max-width: clamp(200px, 90vw, 320px);
     }
 }

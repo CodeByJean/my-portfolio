@@ -23,7 +23,7 @@
 }
 
 .footer-logo img {
-    height: 40px;
+    height: 55px;
     width: auto;
     transition: opacity 0.2s ease;
 }
@@ -93,6 +93,10 @@
 }
 
 @media (max-width: 768px) {
+    .footer {
+        padding: var(--spacing-md);
+    }
+
     .footer-container {
         flex-direction: column;
         text-align: center;
@@ -101,5 +105,9 @@
 
     .footer-social {
         margin-top: var(--spacing-sm);
+    }
+
+    .footer-bottom {
+        margin-top: var(--spacing-2xl);
     }
 }

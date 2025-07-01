@@ -109,7 +109,7 @@
     .hero {
         flex-direction: column;
         text-align: center;
-        padding: var(--spacing-lg) var(--spacing-md);
+        padding: 0 var(--spacing-md);
         height: auto;
     }
 
@@ -160,7 +160,7 @@
     }
 
     .hero {
-        padding: var(--spacing-lg) var(--spacing-md);
+        padding: 0 var(--spacing-md);
     }
 
     .hero-image img {

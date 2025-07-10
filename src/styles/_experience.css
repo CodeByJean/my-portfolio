@@ -1,13 +1,15 @@
 .timeline-header {
   color: var(--color-white);
   margin-bottom: var(--spacing-xl);
+}
+.timeline-header h2 {
   display: flex;
   justify-content: flex-start;
 }
 
 .timeline-header span {
   color: var(--color-primary);
-  margin-left: var(--spacing-sm);
+  margin-left: var(--spacing-xs);
 }
 
 .timeline {
@@ -30,7 +32,7 @@
   height: 1.2rem;
   background: var(--color-primary);
   border: 2px solid var(--color-bg);
-  transition: transform 0.4s cubic-bezier(.68, -0.55, .27, 1.55);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
 .timeline-item:hover .timeline-marker,
@@ -97,7 +99,6 @@
 }
 
 @media (max-width: 768px) {
-
   .timeline-section {
     display: flex;
     flex-direction: column;

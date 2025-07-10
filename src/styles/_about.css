@@ -16,12 +16,13 @@
   color: var(--color-white);
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--spacing-md);
+  display: flex;
   justify-content: flex-start;
 }
 
 .about-title span {
   color: var(--color-primary);
-  margin-left: var(--spacing-sm);
+  margin-left: var(--spacing-xs);
 }
 
 .about-description {

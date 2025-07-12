@@ -68,9 +68,11 @@ jobs:
           node-version: "20"
           cache: ${{ steps.detect-package-manager.outputs.manager }} 
 
-      # Nuevo paso: Habilitar pnpm usando Corepack
-      - name: Enable pnpm via Corepack
-        run: corepack enable pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3 # Usamos @v3 para la versión más reciente
+        with:
+          version: 8 # Usar una versión específica de pnpm
+          run_install: false
       
       - name: Setup Pages
         id: pages

@@ -66,10 +66,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          # Usar el gestor de paquetes detectado para la caché
           cache: ${{ steps.detect-package-manager.outputs.manager }} 
-          # Eliminar cache-dependency-path si causa problemas, ya que 'cache' por sí solo suele ser suficiente
-          # cache-dependency-path: ${{ env.BUILD_PATH }}/${{ steps.detect-package-manager.outputs.lockfile }}
+          
+      # Paso añadido: Instalar pnpm globalmente
+      - name: Install pnpm
+        run: npm install -g pnpm
       
       - name: Setup Pages
         id: pages

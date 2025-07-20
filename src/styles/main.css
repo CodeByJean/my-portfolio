@@ -1,16 +1,17 @@
 /* Fuentes locales */
-@import './_fonts.css';
+@import "./_fonts.css";
 
 /* Variables y estilos base */
-@import './_variables.css';
-@import './_reset.css';
-@import './_base.css';
+@import "./_variables.css";
+@import "./_reset.css";
+@import "./_base.css";
 
 /* Componentes */
-@import './_navbar.css';
-@import './_hero.css';
-@import './_about.css';
-@import './_quote.css';
-@import './_project.css';
-@import './_experience.css';
-@import './_footer.css';
+@import "./_navbar.css";
+@import "./_hero.css";
+@import "./_about.css";
+@import "./_quote.css";
+@import "./_project.css";
+@import "./_experience.css";
+@import "./_footer.css";
+@import "./_floatingelements.css";

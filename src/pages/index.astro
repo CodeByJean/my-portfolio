@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Navbar from "@/components/sections/Navbar.astro";
-
+import FloatingElements from "@/components/ui/FloatingElements.tsx";
 // Componentes con carga diferida
 const Experience = (await import("@/components/sections/Experience.astro"))
 	.default;
@@ -13,6 +13,7 @@ const Quote = (await import("@/components/sections/Quote.astro")).default;
 ---
 
 <Layout>
+	<FloatingElements client:load />
 	<Navbar />
 	<Hero />
 

@@ -1,48 +1,109 @@
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 
-export default function ProjectsIsland({ projects, allTags }) {
-  const [activeTag, setActiveTag] = useState("all");
-  const [displayed, setDisplayed] = useState(projects.map((p) => p.name));
-  const [leaving, setLeaving] = useState([]);
-  const [pendingTag, setPendingTag] = useState(null);
-  const animDuration = 400; // ms
-  const timeoutRef = useRef();
+const ANIMATION_DURATION = 400;
+
+interface Project {
+  name: string;
+  description: string;
+  tags: string[];
+  image?: string;
+  live?: string;
+  source?: string;
+}
+
+interface ProjectItemProps {
+  projects: Project[];
+  allTags: string[];
+}
+
+type AnimationState = {
+  displayed: string[];
+  leaving: string[];
+  pendingTag: string | null;
+  activeTag: string;
+};
+
+/**
+ * A component that displays a filterable grid of projects with smooth animations
+ * when filtering by tags.
+ *
+ * @component
+ * @param {ProjectItemProps} props - The component props
+ * @returns {JSX.Element} The rendered component
+ * @throws Will throw an error if required props are missing or invalid
+ */
+export default function ProjectItem({ projects, allTags }: ProjectItemProps) {
+  if (!Array.isArray(projects) || !Array.isArray(allTags)) {
+    throw new Error("Projects and allTags must be arrays");
+  }
+  const [animationState, setAnimationState] = useState<AnimationState>({
+    activeTag: "all",
+    displayed: projects.map((p) => p.name),
+    leaving: [],
+    pendingTag: null,
+  });
+
+  const { activeTag, displayed, leaving, pendingTag } = animationState;
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const filteredProjects = useMemo(() => {
     if (activeTag === "all") return projects;
     return projects.filter((p) => p.tags.includes(activeTag));
   }, [activeTag, projects]);
 
-  // Sincroniza animaciones: primero salen, luego entran
-  const handleTagChange = (tag) => {
-    if (tag === activeTag) return;
+  const updateAnimationState = useCallback(
+    (updates: Partial<AnimationState>) => {
+      setAnimationState((prev) => ({
+        ...prev,
+        ...updates,
+      }));
+    },
+    []
+  );
 
-    const filteredNames = (
-      tag === "all" ? projects : projects.filter((p) => p.tags.includes(tag))
-    ).map((p) => p.name);
+  const handleTagChange = useCallback(
+    (tag: string) => {
+      if (tag === activeTag || pendingTag) return;
 
-    const toLeave = displayed.filter((name) => !filteredNames.includes(name));
+      const filteredNames = (
+        tag === "all" ? projects : projects.filter((p) => p.tags.includes(tag))
+      ).map((p) => p.name);
 
-    if (toLeave.length > 0) {
-      setLeaving(toLeave);
-      setPendingTag(tag);
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => {
-        setDisplayed(filteredNames);
-        setLeaving([]);
-        setActiveTag(tag);
-        setPendingTag(null);
-      }, animDuration);
-    } else {
-      setDisplayed(filteredNames);
-      setActiveTag(tag);
-      setLeaving([]);
-      setPendingTag(null);
-    }
-  };
+      const toLeave = displayed.filter((name) => !filteredNames.includes(name));
+
+      if (toLeave.length > 0) {
+        updateAnimationState({
+          leaving: toLeave,
+          pendingTag: tag,
+        });
+
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = setTimeout(() => {
+          updateAnimationState({
+            displayed: filteredNames,
+            leaving: [],
+            activeTag: tag,
+            pendingTag: null,
+          });
+        }, ANIMATION_DURATION);
+      } else {
+        updateAnimationState({
+          displayed: filteredNames,
+          activeTag: tag,
+          leaving: [],
+          pendingTag: null,
+        });
+      }
+    },
+    [activeTag, displayed, pendingTag, projects, updateAnimationState]
+  );
 
   useEffect(() => {
-    return () => clearTimeout(timeoutRef.current);
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
   }, []);
 
   const allToShow = useMemo(() => {
@@ -65,11 +126,14 @@ export default function ProjectsIsland({ projects, allTags }) {
     ];
   }, [filteredProjects, leaving, projects]);
 
-  const getCardClass = (name) => {
-    if (leaving.includes(name)) return "card card--leave card--backOutLeft";
-    if (displayed.includes(name)) return "card card--enter card--backInRight";
-    return "card";
-  };
+  const getCardClass = useCallback(
+    (name: string) => {
+      if (leaving.includes(name)) return "card card--leave card--backOutLeft";
+      if (displayed.includes(name)) return "card card--enter card--backInRight";
+      return "card";
+    },
+    [displayed, leaving]
+  );
 
   return (
     <section id="projects" className="section projects">
@@ -79,6 +143,7 @@ export default function ProjectsIsland({ projects, allTags }) {
           data-tag="all"
           type="button"
           onClick={() => handleTagChange("all")}
+          disabled={!!pendingTag}
         >
           Todos
         </button>
@@ -105,6 +170,9 @@ export default function ProjectsIsland({ projects, allTags }) {
             data-index={idx}
             data-key={project.name}
             key={project.name}
+            style={{
+              transition: `opacity ${ANIMATION_DURATION}ms ease-out, transform ${ANIMATION_DURATION}ms ease-out`,
+            }}
           >
             <header className="card-header">
               <img

@@ -1,18 +1,28 @@
-export const navigation = [
+interface NavigationItem {
+    href: string;
+    text: string;
+    class?: string;
+}
+
+export const navigation: NavigationItem[] = [
     {
         href: "#home",
-        text: "Inicio"
+        text: "Inicio",
+        class: ""
     },
     {
         href: "#experience",
-        text: "Experiencia"
+        text: "Experiencia",
+        class: ""
     },
     {
         href: "#about",
-        text: "Sobre mí"
+        text: "Sobre mí",
+        class: ""
     },
     {
         href: "#projects",
-        text: "Proyectos"
+        text: "Proyectos",
+        class: ""
     }
 ];

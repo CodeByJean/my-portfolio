@@ -2,11 +2,20 @@
 interface Props {
     href: string;
     text: string;
+    class?: string;
 }
 
-const { href, text } = Astro.props;
+const { href, text, class: className } = Astro.props;
 ---
 
-<a class="navbar-link text-with-numeral" role="menuitem" href={href}>
+<a 
+    class:list={[
+        'navbar-link',
+        'text-with-numeral',
+        className
+    ]} 
+    role="menuitem" 
+    href={href}
+>
     {text}
 </a>

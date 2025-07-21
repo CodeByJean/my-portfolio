@@ -138,28 +138,30 @@ export default function ProjectItem({ projects, allTags }: ProjectItemProps) {
   return (
     <section id="projects" className="section projects">
       <div className="projects-filters">
-        <button
-          className={`tech-chip${activeTag === "all" ? " active" : ""}`}
-          data-tag="all"
-          type="button"
-          onClick={() => handleTagChange("all")}
-          disabled={!!pendingTag}
-        >
-          Todos
-        </button>
-        <hr className="vertical" />
-        {allTags.map((tag) => (
+        <div className="projects-filters-container">
           <button
-            key={tag}
-            className={`tech-chip${activeTag === tag ? " active" : ""}`}
-            data-tag={tag}
+            className={`tech-chip${activeTag === "all" ? " active" : ""}`}
+            data-tag="all"
             type="button"
-            onClick={() => handleTagChange(tag)}
+            onClick={() => handleTagChange("all")}
             disabled={!!pendingTag}
           >
-            {tag}
+            Todos
           </button>
-        ))}
+          <hr className="vertical" />
+          {[...allTags].sort((a, b) => a.localeCompare(b)).map((tag) => (
+            <button
+              key={tag}
+              className={`tech-chip${activeTag === tag ? " active" : ""}`}
+              data-tag={tag}
+              type="button"
+              onClick={() => handleTagChange(tag)}
+              disabled={!!pendingTag}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="projects-list">
         {allToShow.map((project, idx) => (

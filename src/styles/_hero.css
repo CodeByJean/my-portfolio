@@ -96,7 +96,8 @@
 
 .social-links a:focus-visible,
 .social-links a:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-transparent);
+  transform: scale(1.2) rotate(5deg);
   color: var(--color-white);
   border-color: transparent;
 }

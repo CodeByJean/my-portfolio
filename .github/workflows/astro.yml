@@ -78,6 +78,17 @@ jobs:
             --base "${{ steps.pages.outputs.base_path }}"
         working-directory: ${{ env.BUILD_PATH }}
 
+      # Verificar que las imágenes existen en el build
+      - name: Verificar imágenes de proyectos en build
+        run: |
+          ls -l ${{ env.BUILD_PATH }}/dist/images/screenshots
+          test -f ${{ env.BUILD_PATH }}/dist/images/screenshots/screenshot_vml_academy.webp
+          test -f ${{ env.BUILD_PATH }}/dist/images/screenshots/screenshot_aramoonlight.webp
+          test -f ${{ env.BUILD_PATH }}/dist/images/screenshots/screenshot_test_bienestar_activia.webp
+          test -f ${{ env.BUILD_PATH }}/dist/images/screenshots/screenshot_gsk.webp
+          test -f ${{ env.BUILD_PATH }}/dist/images/screenshots/screenshot_reebok_lollapalooza.webp
+        working-directory: ${{ env.BUILD_PATH }}
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

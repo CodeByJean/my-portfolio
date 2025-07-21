@@ -4,151 +4,150 @@ import "@/styles/main.css";
 // Metadata del sitio
 const title = "Jean Rodríguez | Desarrollador Web Full Stack";
 const description =
-	"Desarrollador web especializado en crear experiencias digitales rápidas, accesibles y centradas en el usuario. Experiencia en JavaScript, React, Node.js y más.";
+  "Desarrollador web especializado en crear experiencias digitales rápidas, accesibles y centradas en el usuario. Experiencia en JavaScript, React, Node.js y más.";
 const keywords =
-	"desarrollador web, programador, frontend, backend, full stack, JavaScript, React, Node.js, portafolio, desarrollo web, Chile, Santiago";
+  "desarrollador web, programador, frontend, backend, full stack, JavaScript, React, Node.js, portafolio, desarrollo web, Chile, Santiago";
 const author = "Jean Rodríguez";
 const publisher = "Jean Rodríguez";
+const username = "@codebyjean";
+const url = "https://codebyjean.github.io/my-portfolio/";
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-		/>
-		<meta name="generator" content={Astro.generator} />
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="generator" content={Astro.generator} />
 
-		<!-- Primary Meta Tags -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<meta name="keywords" content={keywords} />
-		<meta name="author" content={author} />
-		<meta name="publisher" content={publisher} />
-		<link
-			rel="author"
-			href="https://www.linkedin.com/in/jean-rodriguez-dev/"
-		/>
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={author} />
+    <meta name="publisher" content={publisher} />
+    <link rel="author" href="https://www.linkedin.com/in/jean-rodriguez-dev/" />
 
-		<!-- Robots -->
-		<meta name="robots" content="index, follow, max-image-preview:large" />
-		<meta
-			name="googlebot"
-			content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-		/>
-		<meta
-			name="bingbot"
-			content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-		/>
+    <!-- Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="googlebot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
 
-		<!-- Favicon -->
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="16x16"
-			href="/images/16x16-favicon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="32x32"
-			href="/images/32x32-favicon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="96x96"
-			href="/images/96x96-favicon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="192x192"
-			href="/images/192x192-favicon.png"
-		/>
-		<link
-			rel="icon"
-			type="image/png"
-			sizes="512x512"
-			href="/images/512x512-favicon.png"
-		/>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./images/16x16-favicon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/32x32-favicon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="./images/96x96-favicon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="./images/192x192-favicon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="./images/512x512-favicon.png"
+    />
 
-		<!-- Apple Touch Icons -->
-		<link
-			rel="apple-touch-icon"
-			sizes="192x192"
-			href="/images/192x192-favicon.png"
-		/>
-		<link
-			rel="apple-touch-icon"
-			sizes="512x512"
-			href="/images/512x512-favicon.png"
-		/>
+    <!-- Apple Touch Icons -->
+    <link
+      rel="apple-touch-icon"
+      sizes="192x192"
+      href="./images/192x192-favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="512x512"
+      href="./images/512x512-favicon.png"
+    />
 
-		<!-- Windows 8/10 Tiles -->
-		<meta
-			name="msapplication-TileImage"
-			content="/images/192x192-favicon.png"
-		/>
-		<meta name="msapplication-TileColor" content="#282C33" />
+    <!-- Windows 8/10 Tiles -->
+    <meta
+      name="msapplication-TileImage"
+      content="./images/192x192-favicon.png"
+    />
+    <meta name="msapplication-TileColor" content="#282C33" />
 
-		<!-- Safari Pinned Tab -->
-		<link rel="mask-icon" href="/favicon.ico" color="#282C33" />
+    <!-- Safari Pinned Tab -->
+    <link rel="mask-icon" href="./favicon.ico" color="#282C33" />
 
-		<!-- Preload de fuentes críticas -->
-		<link
-			rel="preload"
-			href="/fonts/CascadiaCode-Regular.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin="anonymous"
-		/>
-		<link
-			rel="preload"
-			href="/fonts/CascadiaCode-Bold.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin="anonymous"
-		/>
-		<link
-			rel="preload"
-			href="/fonts/CascadiaCode-SemiBold.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin="anonymous"
-		/>
+    <!-- Preload de fuentes críticas -->
+    <link
+      rel="preload"
+      href="./fonts/CascadiaCode-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="./fonts/CascadiaCode-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="./fonts/CascadiaCode-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
 
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content="/images/og-image.png" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:url" content="https://www.codebyjean.cl" />
-		<meta property="og:site_name" content="CodeByJean" />
-		<meta property="og:locale" content="es_CL" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="./images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="CodeByJean" />
+    <meta property="og:locale" content="es_CL" />
 
-		<!-- Twitter -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:site" content="@codebyjean" />
-		<meta name="twitter:creator" content="@codebyjean" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content="/images/twitter-banner.png" />
-		<meta name="twitter:image:alt" content="Banner de CodeByJean" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={username} />
+    <meta name="twitter:creator" content={username} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="./images/twitter-banner.png" />
+    <meta name="twitter:image:alt" content="Banner de CodeByJean" />
 
-		<!-- Otras metaetiquetas importantes -->
-		<meta name="theme-color" content="#282C33" />
-		<link rel="canonical" href="https://www.codebyjean.cl" />
-	</head>
-	<body>
-		<main>
-			<slot />
-		</main>
-	</body>
+    <!-- Otras meta etiquetas importantes -->
+    <meta name="theme-color" content="#282C33" />
+    <link rel="canonical" href={url} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
 </html>

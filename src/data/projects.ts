@@ -15,7 +15,7 @@ export const projects: Project[] = [
     tags: ["React", "CSS", "JavaScript", "MongoDB", "Vercel"],
     live: "https://www.vmlacademy.cl/",
     source: "",
-    image: "/images/screenshots/screenshot_vml_academy.webp",
+    image: "./images/screenshots/screenshot_vml_academy.webp",
   },
   {
     name: "Aramoonlight",
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     tags: ["NextJS", "Tailwind", "CSS", "JavaScript", "Vercel"],
     live: "https://aramoonlight.vercel.app/",
     source: "",
-    image: "/images/screenshots/screenshot_aramoonlight.webp",
+    image: "./images/screenshots/screenshot_aramoonlight.webp",
   },
   {
     name: "Test de bienestar",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript", "PHP", "Slim", "MySQL"],
     live: "https://www.activiachile.cl/evalua-tu-flora/test.html",
     source: "",
-    image: "/images/screenshots/screenshot_test_bienestar_activia.webp",
+    image: "./images/screenshots/screenshot_test_bienestar_activia.webp",
   },
   {
     name: "GSK Calendar",
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     tags: ["Vue", "Nuxt", "Adonis", "MySQL", "JWT"],
     live: "",
     source: "https://github.com/CodeByJean/gsk-calendar",
-    image: "/images/screenshots/screenshot_gsk.webp",
+    image: "./images/screenshots/screenshot_gsk.webp",
   },
   {
     name: "GSK Salud para ti",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     tags: ["Vue", "Nuxt", "Adonis"],
     live: "",
     source: "https://github.com/CodeByJean/gsk-salud-para-ti",
-    image: "/images/screenshots/screenshot_gsk.webp",
+    image: "./images/screenshots/screenshot_gsk.webp",
   },
   {
     name: "GSK Caricam",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     tags: ["Vue", "Nuxt"],
     live: "",
     source: "https://github.com/CodeByJean/gsk-caricam",
-    image: "/images/screenshots/screenshot_gsk.webp",
+    image: "./images/screenshots/screenshot_gsk.webp",
   },
   {
     name: "Reebok Lollapalooza",
@@ -69,6 +69,6 @@ export const projects: Project[] = [
     tags: ["Astro", "Tailwind", "JavaScript"],
     live: "https://classics.cl/",
     source: "",
-    image: "/images/screenshots/screenshot_reebok_lollapalooza.webp",
+    image: "./images/screenshots/screenshot_reebok_lollapalooza.webp",
   },
 ];

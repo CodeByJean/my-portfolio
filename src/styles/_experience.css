@@ -22,6 +22,7 @@
 .timeline-item {
   position: relative;
   margin-bottom: 2.5rem;
+  background: var(--color-bg);
 }
 
 .timeline-marker {

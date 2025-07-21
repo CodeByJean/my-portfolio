@@ -14,7 +14,6 @@
   width: 100vw;
   z-index: 100;
   background: rgba(var(--color-bg-rgb), 0.95);
-  backdrop-filter: blur(16px);
   animation: slideDown 0.3s;
   border: none;
 }
@@ -61,6 +60,13 @@
 
 .navbar-menu {
   display: flex;
+  gap: var(--spacing-md);
+}
+
+.navbar-menu > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: var(--spacing-md);
 }
 
@@ -159,21 +165,17 @@
     left: 0;
     right: 0;
     z-index: 99;
-    background: rgba(var(--color-bg-rgb), 0.95);
-    backdrop-filter: blur(16px);
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     transform: translateY(-10px);
-    transition: 
-      max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.3s ease,
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease,
       transform 0.3s ease;
     pointer-events: none;
   }
 
   .navbar-menu > div {
-    padding: var(--spacing-xl) var(--spacing-md);
+    padding: var(--spacing-md);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -186,15 +188,16 @@
     transform: translateY(0);
     pointer-events: auto;
     overflow-y: auto;
+    background: rgba(var(--color-bg-rgb), 0.95);
   }
-  
+
   /* Animación para los enlaces del menú */
   .navbar-menu .navbar-link {
     opacity: 0;
     transform: translateY(20px);
     transition: all 0.3s ease;
   }
-  
+
   .navbar-menu.active .navbar-link {
     opacity: 1;
     transform: translateY(0);

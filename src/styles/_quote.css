@@ -23,12 +23,11 @@
 .quote-text {
   color: var(--color-secondary);
   text-align: center;
-  font-size: clamp(0.9rem, 1.2vw + 0.75rem, 1.5rem);
+  font-size: clamp(1rem, 8vw, 1.2rem);
   font-style: italic;
   margin: 0;
   position: relative;
   padding: 0 1.5em;
-  line-height: 1.6;
 }
 
 .quote-text::before,
@@ -44,14 +43,14 @@
   content: "\201C";
   top: 0;
   left: 0;
-  transform: translateY(-40%);
+  transform: translateY(-30%);
 }
 
 .quote-text::after {
   content: "\201D";
   bottom: 0;
   right: 0;
-  transform: translateY(40%);
+  transform: translateY(50%);
 }
 
 @media (max-width: 768px) {

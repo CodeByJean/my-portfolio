@@ -109,7 +109,7 @@
   }
 
   .timeline {
-    max-width: clamp(200px, 90vw, 320px);
+    max-width: clamp(200px, 90vw, 390px);
     padding-left: 0;
     border-left: none;
     text-wrap: balance;

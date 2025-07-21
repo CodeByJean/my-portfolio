@@ -79,3 +79,8 @@ strong,
 a {
   font-size: inherit;
 }
+
+b,
+strong {
+  color: var(--color-primary);
+}

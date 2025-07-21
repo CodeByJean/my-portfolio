@@ -1,103 +1,104 @@
 /* Text colors */
 .text-primary {
-    color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .text-secondary {
-    color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 .text-white {
-    color: var(--color-white);
+  color: var(--color-white);
 }
 
 .text-with-numeral::before {
-    content: "#";
-    color: var(--color-primary);
-    margin-right: var(--spacing-xs);
+  content: "#";
+  color: var(--color-primary);
+  margin-right: var(--spacing-xs);
 }
 
 .text-with-slash::before {
-    content: "/";
-    color: var(--color-primary);
-    margin-right: var(--spacing-xs);
+  content: "/";
+  color: var(--color-primary);
+  margin-right: var(--spacing-xs);
 }
 
 .text-with-color-box::before {
-    content: "";
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    margin-right: var(--spacing-xs);
-    background-color: var(--color-primary);
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: var(--spacing-xs);
+  background-color: var(--color-primary);
 }
 
 .text-bold {
-    font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
 }
 
 .text-medium {
-    font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
 }
 
 .text-semibold {
-    font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
 }
 
 .text-light {
-    font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-light);
 }
 
 /* Button */
 
 .btn {
-    padding: var(--spacing-xs) var(--spacing-sm);
-    background-color: transparent;
-    cursor: pointer;
-    transition: var(--transition-medium);
-    font-size: 1rem;
-    text-decoration: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: transparent;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  font-size: 1rem;
+  text-decoration: none;
 }
 
 .btn-primary {
-    border: var(--border-width) solid var(--color-primary);
-    color: var(--color-white);
+  border: var(--border-width) solid var(--color-primary);
+  color: var(--color-white);
 }
 
 .btn-secondary {
-    border: var(--border-width) solid var(--color-secondary);
-    color: var(--color-secondary);
+  border: var(--border-width) solid var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary-transparent);
+  background-color: var(--color-primary-transparent);
 }
 
 .btn-secondary:hover {
-    background-color: var(--color-secondary-transparent);
-    color: var(--color-white);
+  background-color: var(--color-secondary-transparent);
+  color: var(--color-white);
 }
 
 /* Language Selector */
 
 .language-selector {
-    padding: var(--spacing-xs) var(--spacing-md);
-    background-color: transparent;
-    color: var(--color-secondary);
-    appearance: base-select;
-    border: none;
-    cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: transparent;
+  color: var(--color-secondary);
+  appearance: base-select;
+  border: none;
+  cursor: pointer;
 }
 
 .language-selector option {
-    background-color: var(--color-bg);
-    color: var(--color-white);
+  background-color: var(--color-bg);
+  color: var(--color-white);
 }
 
 /* Sections */
 .section {
-    margin: var(--spacing-lg) 0;
-    min-height: clamp(50vh, 60vh, 80vh);
-    max-width: var(--max-width-container);
-    width: 100%;
+  margin: var(--spacing-lg) 0;
+  min-height: clamp(50vh, 60vh, 80vh);
+  max-width: var(--max-width-container);
+  padding: 0 var(--spacing-sm);
+  width: 100%;
 }

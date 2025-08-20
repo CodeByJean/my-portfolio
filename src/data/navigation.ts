@@ -1,28 +1,28 @@
 interface NavigationItem {
-    href: string;
-    text: string;
-    class?: string;
+  href: string;
+  key: string;
+  class?: string;
 }
 
 export const navigation: NavigationItem[] = [
-    {
-        href: "#home",
-        text: "Inicio",
-        class: ""
-    },
-    {
-        href: "#experience",
-        text: "Experiencia",
-        class: ""
-    },
-    {
-        href: "#about",
-        text: "Sobre mí",
-        class: ""
-    },
-    {
-        href: "#projects",
-        text: "Proyectos",
-        class: ""
-    }
+  {
+    href: "#home",
+    key: "home",
+    class: "",
+  },
+  {
+    href: "#experience",
+    key: "experience",
+    class: "",
+  },
+  {
+    href: "#about",
+    key: "about",
+    class: "",
+  },
+  {
+    href: "#projects",
+    key: "projects",
+    class: "",
+  },
 ];

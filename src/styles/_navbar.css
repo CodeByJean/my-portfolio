@@ -229,3 +229,135 @@
     z-index: 101;
   }
 }
+
+/* === Language Selector Styles === */
+.navbar-lang-switcher {
+  margin-left: 1rem;
+}
+
+.lang-btn {
+  box-sizing: border-box;
+  background: var(--color-bg);
+  color: var(--color-white);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.4em 1em;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lang-btn:hover,
+.lang-btn:focus {
+  background: var(--color-primary-transparent);
+  color: var(--color-white);
+}
+
+.lang-dropdown {
+  box-sizing: border-box;
+  display: none;
+  background: var(--color-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  list-style: none;
+}
+
+.lang-dropdown.show {
+  display: block;
+}
+
+.lang-option {
+  display: block;
+  padding: 0.5em 1em;
+  color: var(--color-white);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lang-option:hover,
+.lang-option:focus {
+  background: var(--color-primary-transparent);
+  color: var(--color-white);
+}
+
+.navbar-lang-switcher-inline {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+/* Elimina .navbar-lang-mobile y media queries relacionadas */
+.navbar-lang-desktop {
+  display: flex;
+  margin-left: 1rem;
+}
+
+/* Mantén los estilos sutiles de los botones inline */
+.lang-inline-btn {
+  background: none;
+  color: var(--color-secondary);
+  border: none;
+  border-radius: 0;
+  padding: 0.2em 0.7em;
+  font-size: 1em;
+  cursor: pointer;
+  transition: color 0.2s, border-bottom 0.2s;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.lang-inline-btn.active,
+.lang-inline-btn:focus {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  background: none;
+  font-weight: 700;
+}
+
+.lang-inline-btn:not(.active):hover {
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-primary-transparent);
+}
+
+.lang-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.35);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  transition: opacity 0.2s;
+}
+
+.lang-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-primary-transparent, #00e0b8aa);
+  border-top: 4px solid var(--color-primary, #00e0b8);
+  border-radius: 50%;
+  animation: lang-spin 0.8s linear infinite;
+  background: transparent;
+}
+
+@keyframes lang-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: fade 0.4s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}

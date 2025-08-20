@@ -1,27 +1,22 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Hero from "@/components/sections/Hero.astro";
-import Navbar from "@/components/sections/Navbar.astro";
+import NavbarIsland from "@/components/sections/NavbarIsland";
+import HeroIsland from "@/components/sections/HeroIsland";
+import QuoteIsland from "@/components/sections/QuoteIsland";
+import ExperienceIsland from "@/components/sections/ExperienceIsland";
 import FloatingElements from "@/components/ui/FloatingElements.tsx";
-
-// Componentes con carga diferida
-const Experience = (await import("@/components/sections/Experience.astro"))
-	.default;
-const Project = (await import("@/components/sections/Project.astro")).default;
-const About = (await import("@/components/sections/About.astro")).default;
-const Footer = (await import("@/components/sections/Footer.astro")).default;
-const Quote = (await import("@/components/sections/Quote.astro")).default;
+import AboutIsland from "@/components/sections/AboutIsland";
+import FooterIsland from "@/components/sections/FooterIsland";
+import ProjectIsland from "@/components/sections/ProjectIsland";
 ---
 
 <Layout>
-	<FloatingElements client:load />
-	<Navbar />
-	<Hero />
-
-	<!-- Componentes con carga diferida -->
-	<Quote />
-	<Experience />
-	<About />
-	<Project />
-	<Footer />
+  <FloatingElements client:load />
+  <NavbarIsland client:load />
+  <HeroIsland client:load />
+  <QuoteIsland client:load />
+  <ExperienceIsland client:load />
+  <AboutIsland client:load />
+  <ProjectIsland client:load />
+  <FooterIsland client:load />
 </Layout>

@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# windsurf
+.windsurf/
+
 # dependencies
 node_modules/
 

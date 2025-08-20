@@ -14,6 +14,7 @@ interface Project {
 interface ProjectItemProps {
   projects: Project[];
   allTags: string[];
+  allLabel: string;
 }
 
 type AnimationState = {
@@ -22,7 +23,6 @@ type AnimationState = {
   pendingTag: string | null;
   activeTag: string;
 };
-
 /**
  * A component that displays a filterable grid of projects with smooth animations
  * when filtering by tags.
@@ -32,10 +32,15 @@ type AnimationState = {
  * @returns {JSX.Element} The rendered component
  * @throws Will throw an error if required props are missing or invalid
  */
-export default function ProjectItem({ projects, allTags }: ProjectItemProps) {
+export default function ProjectItem({
+  projects,
+  allTags,
+  allLabel,
+}: ProjectItemProps) {
   if (!Array.isArray(projects) || !Array.isArray(allTags)) {
     throw new Error("Projects and allTags must be arrays");
   }
+
   const [animationState, setAnimationState] = useState<AnimationState>({
     activeTag: "all",
     displayed: projects.map((p) => p.name),
@@ -146,21 +151,23 @@ export default function ProjectItem({ projects, allTags }: ProjectItemProps) {
             onClick={() => handleTagChange("all")}
             disabled={!!pendingTag}
           >
-            Todos
+            {allLabel}
           </button>
           <hr className="vertical" />
-          {[...allTags].sort((a, b) => a.localeCompare(b)).map((tag) => (
-            <button
-              key={tag}
-              className={`tech-chip${activeTag === tag ? " active" : ""}`}
-              data-tag={tag}
-              type="button"
-              onClick={() => handleTagChange(tag)}
-              disabled={!!pendingTag}
-            >
-              {tag}
-            </button>
-          ))}
+          {[...allTags]
+            .sort((a, b) => a.localeCompare(b))
+            .map((tag) => (
+              <button
+                key={tag}
+                className={`tech-chip${activeTag === tag ? " active" : ""}`}
+                data-tag={tag}
+                type="button"
+                onClick={() => handleTagChange(tag)}
+                disabled={!!pendingTag}
+              >
+                {tag}
+              </button>
+            ))}
         </div>
       </div>
       <div className="projects-list">
@@ -180,6 +187,8 @@ export default function ProjectItem({ projects, allTags }: ProjectItemProps) {
               <img
                 src={project.image || "https://picsum.photos/id/1015/384/216"}
                 alt={`Captura del proyecto ${project.name}`}
+                aria-label={`Captura del proyecto ${project.name}`}
+                title={`Captura del proyecto ${project.name}`}
                 width="384"
                 height="216"
                 loading="lazy"

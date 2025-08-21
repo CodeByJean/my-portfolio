@@ -26,19 +26,20 @@
 }
 
 .timeline-marker {
+  --marker-size: 1.2rem;
   position: absolute;
-  left: -1.2rem;
+  left: calc(var(--marker-size) * -1);
   top: 0.5rem;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: var(--marker-size);
+  height: var(--marker-size);
   background: var(--color-primary);
-  border: 2px solid var(--color-bg);
+  border: var(--border-width) solid var(--color-bg);
   transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  will-change: transform;
 }
 
-.timeline-item:hover .timeline-marker,
-.timeline-item:focus-within .timeline-marker {
-  transform: rotate(45deg) scale(1.1);
+.timeline-item:is(:hover, :focus-within) .timeline-marker {
+  transform: rotate(45deg) scale(1.2);
 }
 
 .timeline-content {
@@ -46,7 +47,8 @@
   border: var(--border-width) solid var(--color-secondary);
   padding: var(--spacing-md);
   text-wrap: balance;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .timeline-item:hover .timeline-content,
@@ -85,21 +87,21 @@
 }
 
 .tech-chip {
-  border: 2px solid var(--color-secondary);
+  border: var(--border-width) solid var(--color-secondary);
   color: var(--color-secondary);
-  font-size: 0.93rem;
+  font-size: var(--font-size-sm);
   padding: var(--spacing-xs) var(--spacing-sm);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background var(--transition-fast);
 }
 
-.tech-chip:hover,
-.tech-chip:focus {
+.tech-chip:is(:hover, :focus) {
   border-color: var(--color-primary);
   color: var(--color-white);
   background: var(--color-primary-transparent);
 }
 
-@media (max-width: 768px) {
+@media (--tablet) {
   .timeline-section {
     display: flex;
     flex-direction: column;
@@ -109,7 +111,8 @@
   }
 
   .timeline {
-    max-width: clamp(200px, 90vw, 390px);
+    --timeline-mobile-width: clamp(200px, 90vw, 390px);
+    max-width: var(--timeline-mobile-width);
     padding-left: 0;
     border-left: none;
     text-wrap: balance;

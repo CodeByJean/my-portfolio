@@ -60,21 +60,14 @@
     padding: 0 var(--spacing-md);
   }
 
-  .about-image-container {
-    display: none;
-  }
-
   .about-content {
     flex-direction: column;
     align-items: center;
     width: 100%;
+    text-align: center;
   }
 
   .about-title {
     justify-content: center;
-  }
-
-  .about-description {
-    text-align: center;
   }
 }

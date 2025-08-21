@@ -1,10 +1,4 @@
-.card--backInRight {
-  animation: backInRight 0.4s both cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
-.card--backOutLeft {
-  animation: backOutLeft 0.4s both cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
-
+/* Animations */
 @keyframes backInRight {
   0% {
     opacity: 0;
@@ -37,6 +31,7 @@
     transform: translateX(-80px) scale(0.96);
   }
 }
+
 /* Projects */
 
 .projects-header {
@@ -65,13 +60,13 @@
   min-height: 100%;
 }
 
-@media (max-width: 1023px) {
+@media (--laptop) {
   .projects-list {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   }
 }
 
-@media (max-width: 768px) {
+@media (--tablet) {
   .projects-header {
     justify-content: center;
   }
@@ -97,15 +92,19 @@
   margin: 0;
 }
 
-.card--enter {
-  opacity: 0;
-  transform: translateX(80px) scale(0.96);
-  animation: backInRight 0.4s both cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
+.card--enter,
 .card--leave {
-  opacity: 1;
-  transform: translateX(0) scale(1);
-  animation: backOutLeft 0.4s both cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  animation-fill-mode: both;
+}
+
+.card--enter {
+  animation-name: backInRight;
+}
+
+.card--leave {
+  animation-name: backOutLeft;
   z-index: 0;
 }
 
@@ -260,7 +259,7 @@
   height: 24px;
 }
 
-@media (max-width: 768px) {
+@media (--tablet) {
   .vertical {
     display: none;
   }
@@ -278,10 +277,10 @@
   }
 }
 
-@media (min-width: 769px) {
+@media (--laptop) {
   .projects-filters {
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: var(--spacing-sm);
     flex-wrap: nowrap;
     justify-content: flex-start;
   }

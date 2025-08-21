@@ -1,5 +1,6 @@
 ---
 import "@/styles/main.css";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay.tsx";
 
 // Metadata del sitio
 const title = "Jean Rodríguez | Desarrollador Web Full Stack";
@@ -182,6 +183,7 @@ const url = "https://codebyjean.github.io/my-portfolio/";
     <link rel="canonical" href={url} />
   </head>
   <body>
+    <LoadingOverlay client:load />
     <main>
       <slot />
     </main>

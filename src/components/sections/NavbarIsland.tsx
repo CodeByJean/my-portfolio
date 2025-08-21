@@ -3,12 +3,14 @@ import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { translations } from "@/data/i18n";
 import Logo from "@/assets/logo.svg";
 import { navigation } from "@/data/navigation";
+import { useState } from "react";
 
 const SUPPORTED_LANGS = ["es", "en"];
 
 export default function NavbarIsland() {
   const [lang, changeLang] = useSyncedLang();
   const isSticky = useScrollPosition();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const t = translations[lang].navbar;
   return (
     <>
@@ -34,20 +36,48 @@ export default function NavbarIsland() {
               />
             </a>
           </div>
-          <div className="navbar-menu" role="menu">
-            <div>
-              {navigation.map((link) => {
-                const text = t[link.key] || link.key;
-                return (
-                  <a
-                    key={link.key}
-                    href={link.href}
-                    className="navbar-link text-with-numeral"
-                  >
-                    {text}
-                  </a>
-                );
-              })}
+
+          <button
+            type="button"
+            className={`navbar-toggle${isMenuOpen ? " active" : ""}`}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div
+            className={`navbar-menu${isMenuOpen ? " active" : ""}`}
+            role="menu"
+          >
+            <div className="mobile-menu-container">
+              <div className="mobile-menu-links">
+                {navigation.map((link, index) => {
+                  const text = t[link.key] || link.key;
+                  return (
+                    <a
+                      key={link.key}
+                      href={link.href}
+                      className="navbar-link text-with-numeral"
+                      style={{ "--i": index } as React.CSSProperties}
+                      onClick={(e) => {
+                        const href = e.currentTarget.getAttribute("href");
+                        e.preventDefault();
+                        setIsMenuOpen(false);
+                        // Reducimos el delay a 100ms, justo lo necesario para iniciar la animación
+                        requestAnimationFrame(() => {
+                          window.location.href = href;
+                        });
+                      }}
+                    >
+                      {text}
+                    </a>
+                  );
+                })}
+              </div>
             </div>
             <div className="navbar-lang-switcher-inline navbar-lang-desktop">
               {SUPPORTED_LANGS.map((l) => (

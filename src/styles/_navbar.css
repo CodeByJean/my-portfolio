@@ -160,10 +160,11 @@
 
 @media (max-width: 768px) {
   .navbar-menu {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 82px; /* Altura del navbar */
     left: 0;
     right: 0;
+    bottom: 0;
     z-index: 99;
     max-height: 0;
     opacity: 0;
@@ -172,18 +173,53 @@
     transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease,
       transform 0.3s ease;
     pointer-events: none;
+    flex-direction: column;
   }
 
-  .navbar-menu > div {
+  .navbar-menu .lang-inline-btn {
+    font-size: 1.2em;
+  }
+
+  .navbar-lang-switcher-inline {
+    margin-left: 0;
+  }
+
+  .mobile-menu-container {
+    height: 100%;
     padding: var(--spacing-md);
     display: flex;
     flex-direction: column;
+    justify-content: center;
+  }
+
+  .mobile-menu-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: var(--spacing-md);
+    width: 100%;
+    margin-top: var(--spacing-xl);
+  }
+
+  .mobile-menu-links .navbar-link {
+    text-align: center;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .navbar-lang-desktop {
+    position: absolute;
+    top: var(--spacing-md);
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid rgba(var(--color-primary-rgb), 0.2);
   }
 
   .navbar-menu.active {
-    max-height: 80vh; /* Altura máxima del menú */
+    max-height: calc(100vh - 82px);
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
@@ -191,11 +227,35 @@
     background: rgba(var(--color-bg-rgb), 0.95);
   }
 
+  /* Estilos del menú móvil */
+  .mobile-menu-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .navbar-lang-switcher-inline {
+    padding: var(--spacing-lg) 0;
+    border-bottom: 1px solid rgba(var(--color-primary-rgb), 0.2);
+    margin: 0;
+  }
+
+  .mobile-menu-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl) 0;
+    gap: var(--spacing-xl);
+  }
+
   /* Animación para los enlaces del menú */
   .navbar-menu .navbar-link {
     opacity: 0;
     transform: translateY(20px);
     transition: all 0.3s ease;
+    font-size: 1.2em;
   }
 
   .navbar-menu.active .navbar-link {
@@ -207,7 +267,7 @@
   .navbar-menu.active .navbar-link {
     width: 100%;
     text-align: center;
-    padding: var(--spacing-md) 0;
+    padding: var(--spacing-xs) 0;
     color: var(--color-white);
     transition: all 0.2s ease-in-out;
     position: relative;
@@ -288,9 +348,39 @@
 }
 
 /* Elimina .navbar-lang-mobile y media queries relacionadas */
-.navbar-lang-desktop {
-  display: flex;
-  margin-left: 1rem;
+@media (min-width: 769px) {
+  .navbar-menu {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    opacity: 1;
+    pointer-events: all;
+    transform: none;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    gap: var(--spacing-md);
+  }
+
+  .mobile-menu-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .navbar-lang-desktop {
+    display: flex;
+    margin-left: 1rem;
+  }
 }
 
 /* Mantén los estilos sutiles de los botones inline */

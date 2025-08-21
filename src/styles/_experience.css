@@ -101,7 +101,7 @@
   background: var(--color-primary-transparent);
 }
 
-@media (--tablet) {
+@media (max-width: 768px) {
   .timeline-section {
     display: flex;
     flex-direction: column;
@@ -114,12 +114,13 @@
     --timeline-mobile-width: clamp(200px, 90vw, 390px);
     max-width: var(--timeline-mobile-width);
     padding-left: 0;
-    border-left: none;
-    text-wrap: balance;
+    border-left: 0;
   }
 
   .timeline-marker {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .timeline-content {

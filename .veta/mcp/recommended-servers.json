@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "obsidian-memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", ".veta/memory"],
+      "description": "Shared Obsidian markdown vault (.veta/memory)"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "description": "Issues, PRs, and GitHub Actions CI inspection"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Real browser QA (375px-1280px, a11y, console)"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "description": "Up-to-date framework and library documentation"
+    }
+  }
+}

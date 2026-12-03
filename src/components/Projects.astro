@@ -1,0 +1,250 @@
+---
+import Icons from "@/components/Icons.astro";
+import type { PortfolioContent } from "@/data/content";
+import { withBase } from "@/utils/url";
+
+export interface Props {
+  projects: PortfolioContent["projects"];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="projects" class="section" aria-labelledby="projects-heading">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">{projects.eyebrow}</p>
+      <h2 id="projects-heading" class="section-title">{projects.heading}</h2>
+      <p class="section-subtitle">{projects.subtitle}</p>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label={projects.heading}>
+      {
+        projects.filters.map((filter, index) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={filter.id}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="projects-grid">
+      {
+        projects.items.map((item) => {
+          const isDiagram = item.visualType !== "screenshot";
+          return (
+            <article
+              class={`case-card${item.featured ? " case-card--featured" : ""}`}
+              data-categories={item.categories.join(",")}
+            >
+              <div class={`case-media${isDiagram ? " case-media--diagram" : ""}`}>
+                {item.visualType === "architecture-sonda" && (
+                  <>
+                    <div class="arch-header">
+                      <span class="arch-badge">{projects.labels.sondaBadge}</span>
+                      <h3 class="arch-title">{projects.labels.sondaTitle}</h3>
+                      <p class="arch-subtitle">{projects.labels.sondaSubtitle}</p>
+                    </div>
+                    <svg
+                      class="arch-diagram"
+                      viewBox="0 0 600 265"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label={item.imageAlt}
+                    >
+                      <!-- Column 1: Entry Channels -->
+                      <rect x="10" y="34" width="126" height="72" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" />
+                      <text x="73" y="64" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">Internet</text>
+                      <text x="73" y="83" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">Contribuyentes</text>
+
+                      <rect x="10" y="138" width="126" height="72" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" />
+                      <text x="73" y="168" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">Intranet</text>
+                      <text x="73" y="187" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">Funcionarios SII</text>
+
+                      <path d="M136 70H162M136 174H162" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3" />
+
+                      <!-- Column 2: Frontend Lead -->
+                      <rect x="162" y="54" width="122" height="136" rx="10" fill="#162033" stroke="#38BDF8" stroke-opacity="0.7" />
+                      <text x="223" y="84" text-anchor="middle" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="600">FRONTEND LEAD</text>
+                      <text x="223" y="112" text-anchor="middle" fill="#F8FAFC" font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700">Vue + Vuetify</text>
+                      <text x="223" y="136" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">Design Specs</text>
+                      <text x="223" y="152" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">3-Dev Team · QA</text>
+                      <text x="223" y="168" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">Client + JP</text>
+
+                      <path d="M284 102H312" stroke="#22C55E" stroke-opacity="0.65" stroke-width="1.5" />
+
+                      <!-- Column 3: Backend & Data -->
+                      <rect x="312" y="34" width="138" height="92" rx="10" fill="#162033" stroke="#22C55E" stroke-opacity="0.6" />
+                      <text x="381" y="60" text-anchor="middle" fill="#22C55E" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="600">BACKEND CORE</text>
+                      <text x="381" y="84" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="700">Spring Boot 4</text>
+                      <text x="381" y="102" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Java 25 · REST</text>
+
+                      <path d="M381 126V154" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.5" />
+
+                      <rect x="312" y="154" width="138" height="72" rx="10" fill="#111827" stroke="#94A3B8" stroke-opacity="0.35" />
+                      <text x="381" y="182" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-family="Space Grotesk, sans-serif" font-weight="600">PostgreSQL + Oracle</text>
+                      <text x="381" y="202" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="JetBrains Mono, monospace">SISPAD → GESPAD</text>
+
+                      <!-- Connectors to SII Integrations -->
+                      <path d="M450 64H474M450 118H474M450 184H474" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3" />
+
+                      <!-- Column 4: SII Institutional Integrations -->
+                      <rect x="468" y="16" width="122" height="232" rx="10" fill="#0B1220" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 3" />
+                      <text x="529" y="34" text-anchor="middle" fill="#38BDF8" font-size="9" font-family="JetBrains Mono, monospace" font-weight="600">SII INTEGRATIONS</text>
+
+                      <rect x="476" y="44" width="106" height="54" rx="7" fill="#111827" stroke="#38BDF8" stroke-opacity="0.45" />
+                      <text x="529" y="68" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="Space Grotesk, sans-serif" font-weight="600">Gestor de</text>
+                      <text x="529" y="83" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="Space Grotesk, sans-serif" font-weight="600">Trámites</text>
+
+                      <rect x="476" y="108" width="106" height="54" rx="7" fill="#111827" stroke="#38BDF8" stroke-opacity="0.45" />
+                      <text x="529" y="132" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="Space Grotesk, sans-serif" font-weight="600">Gestión</text>
+                      <text x="529" y="147" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="Space Grotesk, sans-serif" font-weight="600">Documental</text>
+
+                      <rect x="476" y="172" width="106" height="62" rx="7" fill="#111827" stroke="#38BDF8" stroke-opacity="0.45" />
+                      <text x="529" y="196" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-family="Space Grotesk, sans-serif" font-weight="600">Servicios Core</text>
+                      <text x="529" y="211" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace">Ecosistema SII</text>
+                    </svg>
+                  </>
+                )}
+
+                {item.visualType === "architecture-gsk" && (
+                  <>
+                    <div class="arch-header">
+                      <span class="arch-badge">{projects.labels.gskBadge}</span>
+                      <h3 class="arch-title">{projects.labels.gskTitle}</h3>
+                      <p class="arch-subtitle">{projects.labels.gskSubtitle}</p>
+                    </div>
+                    <svg
+                      class="arch-diagram"
+                      viewBox="0 0 560 230"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      role="img"
+                      aria-label={item.imageAlt}
+                    >
+                      <rect x="14" y="18" width="152" height="58" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" />
+                      <text x="90" y="42" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">CARICAM (10 Countries)</text>
+                      <text x="90" y="60" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Nuxt SSR · i18n ES/EN</text>
+
+                      <rect x="14" y="92" width="152" height="58" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" />
+                      <text x="90" y="116" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">Salud Para Ti (3 Markets)</text>
+                      <text x="90" y="134" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">CL · PE · EC Portals</text>
+
+                      <rect x="14" y="166" width="152" height="48" rx="8" fill="#111827" stroke="#38BDF8" stroke-opacity="0.55" />
+                      <text x="90" y="188" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">GSK Internal Calendar</text>
+                      <text x="90" y="204" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Vue / Nuxt · Events UI</text>
+
+                      <path d="M166 47H216M166 121H216M166 190H216" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3" />
+
+                      <rect x="216" y="64" width="156" height="104" rx="10" fill="#162033" stroke="#22C55E" stroke-opacity="0.55" />
+                      <text x="294" y="95" text-anchor="middle" fill="#22C55E" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">API GATEWAY</text>
+                      <text x="294" y="118" text-anchor="middle" fill="#F8FAFC" font-size="13" font-family="Space Grotesk, sans-serif" font-weight="700">AdonisJS REST</text>
+                      <text x="294" y="138" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">JWT Auth · Role Access</text>
+                      <text x="294" y="154" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Shared Core Contracts</text>
+
+                      <path d="M372 116H414" stroke="#22C55E" stroke-opacity="0.6" stroke-width="1.5" />
+
+                      <rect x="414" y="76" width="132" height="80" rx="10" fill="#111827" stroke="#94A3B8" stroke-opacity="0.35" />
+                      <text x="480" y="108" text-anchor="middle" fill="#F8FAFC" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="600">MySQL + CMS</text>
+                      <text x="480" y="128" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Multi-country</text>
+                      <text x="480" y="142" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">Health Content</text>
+                    </svg>
+                  </>
+                )}
+
+                {item.visualType === "screenshot" && (
+                  <img
+                    src={withBase(item.image || "")}
+                    alt={item.imageAlt}
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+
+              <div class="case-body">
+                <div class="case-meta">
+                  <span class="case-role">{item.role}</span>
+                  <span>{item.timeframe}</span>
+                </div>
+
+                <h3 class="case-title">{item.name}</h3>
+
+                <div class="case-details">
+                  <p>
+                    <span class="case-detail-label">{projects.labels.challenge}: </span>
+                    {item.challenge}
+                  </p>
+                  <p>
+                    <span class="case-detail-label">{projects.labels.decisions}: </span>
+                    {item.decisions}
+                  </p>
+                  <p>
+                    <span class="case-detail-label">{projects.labels.impact}: </span>
+                    {item.impact}
+                  </p>
+                </div>
+
+                <ul class="tag-list" aria-label={item.name}>
+                  {item.tags.map((tag) => <li class="tag-chip">{tag}</li>)}
+                </ul>
+
+                {(item.statusBadge || item.links.length > 0) && (
+                  <div class="case-actions">
+                    {item.statusBadge && (
+                      <span class="status-badge">{item.statusBadge}</span>
+                    )}
+                    {item.links.map((link) => (
+                      <a
+                        href={link.href}
+                        class={`btn ${link.variant === "primary" ? "btn-primary" : "btn-secondary"}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{link.label}</span>
+                        <Icons name="arrow-up-right" size={16} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".filter-btn[data-filter]")
+  );
+  const projectCards = Array.from(
+    document.querySelectorAll<HTMLElement>(".case-card[data-categories]")
+  );
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter || "all";
+
+      filterButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === btn));
+      });
+
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.categories || "").split(",");
+        const matches = selected === "all" || categories.includes(selected);
+        card.classList.toggle("is-hidden", !matches);
+      });
+    });
+  });
+</script>

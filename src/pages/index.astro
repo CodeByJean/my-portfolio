@@ -1,22 +1,5 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import NavbarIsland from "@/components/sections/NavbarIsland";
-import HeroIsland from "@/components/sections/HeroIsland";
-import QuoteIsland from "@/components/sections/QuoteIsland";
-import ExperienceIsland from "@/components/sections/ExperienceIsland";
-import FloatingElements from "@/components/ui/FloatingElements.tsx";
-import AboutIsland from "@/components/sections/AboutIsland";
-import FooterIsland from "@/components/sections/FooterIsland";
-import ProjectIsland from "@/components/sections/ProjectIsland";
+import PortfolioPage from "@/components/PortfolioPage.astro";
 ---
 
-<Layout>
-  <FloatingElements client:load />
-  <NavbarIsland client:load />
-  <HeroIsland client:load />
-  <QuoteIsland client:load />
-  <ExperienceIsland client:load />
-  <AboutIsland client:load />
-  <ProjectIsland client:load />
-  <FooterIsland client:load />
-</Layout>
+<PortfolioPage lang="es" />

@@ -1,0 +1,40 @@
+---
+import type { PortfolioContent } from "@/data/content";
+
+export interface Props {
+  about: PortfolioContent["about"];
+}
+
+const { about } = Astro.props;
+---
+
+<section id="about" class="section" aria-labelledby="about-heading">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">{about.eyebrow}</p>
+      <h2 id="about-heading" class="section-title">{about.heading}</h2>
+    </header>
+
+    <div class="about-layout">
+      <div class="about-copy">
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div>
+        <h3 class="capabilities-heading">{about.capabilitiesHeading}</h3>
+        <div class="capabilities-grid">
+          {
+            about.capabilities.map((group) => (
+              <article class="capability-card">
+                <h4 class="capability-title">{group.title}</h4>
+                <ul class="capability-list">
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

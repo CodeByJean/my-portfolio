@@ -1,0 +1,24 @@
+---
+import Logo from "@/assets/logo.svg";
+import type { PortfolioContent } from "@/data/content";
+
+export interface Props {
+  footer: PortfolioContent["footer"];
+}
+
+const { footer } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src={Logo.src} alt="CodeByJean" width="120" height="32" loading="lazy" />
+      <p class="footer-note">{footer.tagline}</p>
+    </div>
+
+    <div class="footer-right">
+      <p class="footer-note">{footer.builtWith}</p>
+      <a href="#home" class="back-to-top">{footer.backToTop} &uarr;</a>
+    </div>
+  </div>
+</footer>

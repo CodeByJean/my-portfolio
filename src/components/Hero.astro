@@ -1,0 +1,79 @@
+---
+import Icons from "@/components/Icons.astro";
+import type { PortfolioContent, SocialLinkItem } from "@/data/content";
+
+export interface Props {
+  hero: PortfolioContent["hero"];
+  socialLinks: SocialLinkItem[];
+}
+
+const { hero, socialLinks } = Astro.props;
+
+const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
+  linkedin: "linkedin",
+  github: "github",
+  getonboard: "briefcase",
+  email: "mail",
+};
+---
+
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="availability-pill">
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span>{hero.availability}</span>
+      </div>
+
+      <p class="hero-eyebrow">{hero.eyebrow}</p>
+
+      <h1 class="hero-title">
+        {hero.titleStart}<span class="hero-highlight">{hero.titleHighlight}</span>{hero.titleEnd}
+      </h1>
+
+      <p class="hero-description">{hero.description}</p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>{hero.primaryCta}</span>
+          <Icons name="arrow-up-right" size={18} />
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <span>{hero.secondaryCta}</span>
+          <Icons name="mail" size={18} />
+        </a>
+      </div>
+
+      <ul class="social-row" aria-label="Social profiles">
+        {
+          socialLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="social-icon-btn"
+                aria-label={item.ariaLabel}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                <Icons name={iconMap[item.id]} size={16} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero-metrics" aria-label="Key career highlights">
+      {
+        hero.metrics.map((metric) => (
+          <article class="metric-card">
+            <p class="metric-value">{metric.value}</p>
+            <h2 class="metric-label">{metric.label}</h2>
+            <p class="metric-detail">{metric.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

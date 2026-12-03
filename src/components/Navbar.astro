@@ -1,0 +1,184 @@
+---
+import Logo from "@/assets/logo.svg";
+import Icons from "@/components/Icons.astro";
+import type { Locale, PortfolioContent } from "@/data/content";
+import { withBase } from "@/utils/url";
+
+export interface Props {
+  lang: Locale;
+  nav: PortfolioContent["nav"];
+}
+
+const { lang, nav } = Astro.props;
+const homeHref = lang === "es" ? withBase("/") : withBase("/en/");
+const esHref = withBase("/");
+const enHref = withBase("/en/");
+---
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href={homeHref} aria-label={nav.homeLabel}>
+      <img src={Logo.src} alt="CodeByJean" width="144" height="40" />
+    </a>
+
+    <div class="navbar-desktop">
+      <nav aria-label="Main navigation">
+        <ul class="navbar-links">
+          {
+            nav.links.map((link) => (
+              <li>
+                <a class="navbar-link" href={link.href} data-nav-id={link.id}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
+        <a
+          href={esHref}
+          class="lang-option"
+          aria-current={lang === "es" ? "true" : undefined}
+        >
+          ES
+        </a>
+        <a
+          href={enHref}
+          class="lang-option"
+          aria-current={lang === "en" ? "true" : undefined}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="navbar-toggle"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      aria-label={nav.openMenu}
+      data-open-label={nav.openMenu}
+      data-close-label={nav.closeMenu}
+    >
+      <span data-icon="open"><Icons name="menu" size={20} /></span>
+      <span data-icon="close" hidden><Icons name="x" size={20} /></span>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-links">
+      {
+        nav.links.map((link) => (
+          <li>
+            <a class="mobile-drawer-link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
+      <a
+        href={esHref}
+        class="lang-option"
+        aria-current={lang === "es" ? "true" : undefined}
+      >
+        ES
+      </a>
+      <a
+        href={enHref}
+        class="lang-option"
+        aria-current={lang === "en" ? "true" : undefined}
+      >
+        EN
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+
+  if (toggleBtn && drawer) {
+    const openIcon = toggleBtn.querySelector('[data-icon="open"]');
+    const closeIcon = toggleBtn.querySelector('[data-icon="close"]');
+    const openLabel = toggleBtn.getAttribute("data-open-label") || "Open menu";
+    const closeLabel = toggleBtn.getAttribute("data-close-label") || "Close menu";
+
+    const setMenuOpen = (isOpen: boolean) => {
+      drawer.classList.toggle("is-open", isOpen);
+      drawer.setAttribute("aria-hidden", String(!isOpen));
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
+      if (openIcon && closeIcon) {
+        (openIcon as HTMLElement).hidden = isOpen;
+        (closeIcon as HTMLElement).hidden = !isOpen;
+      }
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = drawer.classList.contains("is-open");
+      setMenuOpen(!isOpen);
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        drawer.classList.contains("is-open") &&
+        !drawer.contains(e.target as Node) &&
+        !toggleBtn.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  // Lightweight IntersectionObserver scroll-spy
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(".navbar-link[data-nav-id]")
+  );
+  const sections = navLinks
+    .map((link) => {
+      const id = link.dataset.navId;
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            navLinks.forEach((link) => {
+              if (link.dataset.navId === activeId) {
+                link.setAttribute("aria-current", "page");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

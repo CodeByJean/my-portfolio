@@ -1,0 +1,117 @@
+---
+import Icons from "@/components/Icons.astro";
+import type { PortfolioContent, SocialLinkItem } from "@/data/content";
+
+export interface Props {
+  contact: PortfolioContent["contact"];
+  socialLinks: SocialLinkItem[];
+}
+
+const { contact, socialLinks } = Astro.props;
+
+const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
+  linkedin: "linkedin",
+  github: "github",
+  getonboard: "briefcase",
+  email: "mail",
+};
+---
+
+<section id="contact" class="section" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <p class="section-eyebrow">{contact.eyebrow}</p>
+        <p class="contact-badge">{contact.locationBadge}</p>
+        <h2 id="contact-heading" class="contact-heading">{contact.heading}</h2>
+        <p class="contact-description">{contact.description}</p>
+      </div>
+
+      <div class="contact-panel">
+        <p class="contact-email-text">{contact.email}</p>
+
+        <div class="contact-buttons">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="copy-email-btn"
+            data-email={contact.email}
+            data-copy-label={contact.copyLabel}
+            data-copied-label={contact.copiedLabel}
+          >
+            <span data-icon="copy"><Icons name="copy" size={16} /></span>
+            <span data-icon="check" hidden><Icons name="check" size={16} /></span>
+            <span data-label>{contact.copyLabel}</span>
+          </button>
+
+          <a href={`mailto:${contact.email}`} class="btn btn-secondary">
+            <Icons name="mail" size={16} />
+            <span>{contact.emailCta}</span>
+          </a>
+        </div>
+
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+
+        <ul class="social-row" aria-label="Contact links">
+          {
+            socialLinks
+              .filter((item) => item.id !== "email")
+              .map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="social-icon-btn"
+                    aria-label={item.ariaLabel}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icons name={iconMap[item.id]} size={16} />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById("copy-email-btn");
+  const feedback = document.getElementById("copy-feedback");
+
+  if (copyBtn && feedback) {
+    const email = copyBtn.getAttribute("data-email") || "";
+    const copyLabel = copyBtn.getAttribute("data-copy-label") || "Copy email";
+    const copiedLabel = copyBtn.getAttribute("data-copied-label") || "Copied!";
+    const labelEl = copyBtn.querySelector("[data-label]");
+    const copyIcon = copyBtn.querySelector('[data-icon="copy"]') as HTMLElement | null;
+    const checkIcon = copyBtn.querySelector('[data-icon="check"]') as HTMLElement | null;
+
+    let resetTimer: number | undefined;
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = copiedLabel;
+        if (labelEl) labelEl.textContent = copiedLabel;
+        if (copyIcon && checkIcon) {
+          copyIcon.hidden = true;
+          checkIcon.hidden = false;
+        }
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          feedback.textContent = "";
+          if (labelEl) labelEl.textContent = copyLabel;
+          if (copyIcon && checkIcon) {
+            copyIcon.hidden = false;
+            checkIcon.hidden = true;
+          }
+        }, 2500);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

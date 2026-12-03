@@ -1,0 +1,37 @@
+---
+import Icons from "@/components/Icons.astro";
+import type { PortfolioContent } from "@/data/content";
+
+export interface Props {
+  leadership: PortfolioContent["leadership"];
+}
+
+const { leadership } = Astro.props;
+---
+
+<section id="leadership" class="section" aria-labelledby="leadership-heading">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">{leadership.eyebrow}</p>
+      <h2 id="leadership-heading" class="section-title">{leadership.heading}</h2>
+      <p class="section-subtitle">{leadership.subtitle}</p>
+    </header>
+
+    <div class="pillars-grid">
+      {
+        leadership.pillars.map((pillar) => (
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <Icons name={pillar.icon} size={20} />
+            </div>
+            <h3 class="pillar-title">{pillar.title}</h3>
+            <p class="pillar-summary">{pillar.summary}</p>
+            <ul class="pillar-bullets">
+              {pillar.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

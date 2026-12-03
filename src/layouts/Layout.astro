@@ -1,191 +1,130 @@
 ---
-import "@/styles/main.css";
-import { LoadingOverlay } from "@/components/ui/LoadingOverlay.tsx";
+import "@/styles/global.css";
+import type { Locale, PortfolioContent } from "@/data/content";
+import { absoluteUrl, withBase } from "@/utils/url";
 
-// Metadata del sitio
-const title = "Jean Rodríguez | Desarrollador Web Full Stack";
-const description =
-  "Desarrollador web especializado en crear experiencias digitales rápidas, accesibles y centradas en el usuario. Experiencia en JavaScript, React, Node.js y más.";
-const keywords =
-  "desarrollador web, programador, frontend, backend, full stack, JavaScript, React, Node.js, portafolio, desarrollo web, Chile, Santiago";
-const author = "Jean Rodríguez";
-const publisher = "Jean Rodríguez";
-const username = "@codebyjean";
-const url = "https://codebyjean.github.io/my-portfolio/";
+export interface Props {
+  lang: Locale;
+  meta: PortfolioContent["meta"];
+  skipLabel: string;
+}
+
+const { lang, meta, skipLabel } = Astro.props;
+
+const siteUrl = Astro.site;
+const canonicalUrl = absoluteUrl(lang === "es" ? "/" : "/en/", siteUrl);
+const esUrl = absoluteUrl("/", siteUrl);
+const enUrl = absoluteUrl("/en/", siteUrl);
+const ogImageUrl = absoluteUrl("images/og-image.png", siteUrl);
+const twitterImageUrl = absoluteUrl("images/twitter-banner.png", siteUrl);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "#person",
+  name: "Jean Rodríguez",
+  url: canonicalUrl,
+  sameAs: [
+    "https://github.com/CodeByJean",
+    "https://www.linkedin.com/in/codebyjean/",
+  ],
+  jobTitle: meta.jobTitle,
+  description: meta.description,
+  hasOccupation: {
+    "@type": "Occupation",
+    name: meta.jobTitle,
+    skills: [
+      "Frontend Architecture",
+      "Technical Leadership",
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Nuxt",
+      "Astro",
+      "TypeScript",
+      "Node.js",
+      "AdonisJS",
+      "PHP",
+      "Laravel",
+    ],
+  },
+  alumniOf: [
+    {
+      "@type": "EducationalOrganization",
+      name: "Duoc UC",
+    },
+  ],
+  knowsAbout: [
+    "Frontend Architecture",
+    "Technical Leadership",
+    "Web Performance",
+    "Full Stack Engineering",
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "#person",
-        "name": "Jean Rodríguez",
-        "url": "https://codebyjean.github.io/my-portfolio/",
-        "sameAs": ["https://github.com/CodeByJean"],
-        "jobTitle": "Desarrollador Web Full Stack",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Freelance"
-        },
-        "description": "Desarrollador web especializado en crear experiencias digitales rápidas, accesibles y centradas en el usuario. Experiencia en JavaScript, React, Node.js y más.",
-        "hasOccupation": {
-          "@type": "Occupation",
-          "name": "Desarrollador Web",
-          "skills": [
-            "JavaScript",
-            "TypeScript",
-            "React",
-            "Node.js",
-            "HTML",
-            "CSS",
-            "Astro"
-          ]
-        },
-        "alumniOf": [
-          {
-            "@type": "EducationalOrganization",
-            "name": "Duoc UC"
-          }
-        ],
-        "knowsAbout": ["Desarrollo Web", "Desarrollo de Software", "Diseño Web"]
-      }
-    </script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="author" content={author} />
-    <meta name="publisher" content={publisher} />
-    <link rel="author" href="https://www.linkedin.com/in/jean-rodriguez-dev/" />
+    <title>{meta.title}</title>
+    <meta name="title" content={meta.title} />
+    <meta name="description" content={meta.description} />
+    <meta name="keywords" content={meta.keywords} />
+    <meta name="author" content="Jean Rodríguez" />
+    <meta name="theme-color" content="#090D16" />
 
-    <!-- Robots -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta
-      name="googlebot"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
-    <meta
-      name="bingbot"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href={withBase("favicon.ico")} />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase("images/32x32-favicon.png")} />
+    <link rel="icon" type="image/png" sizes="192x192" href={withBase("images/192x192-favicon.png")} />
+    <link rel="apple-touch-icon" sizes="192x192" href={withBase("images/192x192-favicon.png")} />
+
+    <!-- Fonts: Space Grotesk + DM Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
     />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="./images/16x16-favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./images/32x32-favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="./images/96x96-favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="./images/192x192-favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="512x512"
-      href="./images/512x512-favicon.png"
-    />
-
-    <!-- Apple Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="192x192"
-      href="./images/192x192-favicon.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="512x512"
-      href="./images/512x512-favicon.png"
-    />
-
-    <!-- Windows 8/10 Tiles -->
-    <meta
-      name="msapplication-TileImage"
-      content="./images/192x192-favicon.png"
-    />
-    <meta name="msapplication-TileColor" content="#282C33" />
-
-    <!-- Safari Pinned Tab -->
-    <link rel="mask-icon" href="./favicon.ico" color="#282C33" />
-
-    <!-- Preload de fuentes críticas -->
-    <link
-      rel="preload"
-      href="./fonts/CascadiaCode-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="./fonts/CascadiaCode-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="./fonts/CascadiaCode-SemiBold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="./images/og-image.png" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="CodeByJean" />
-    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale" content={meta.ogLocale} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content={username} />
-    <meta name="twitter:creator" content={username} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="./images/twitter-banner.png" />
-    <meta name="twitter:image:alt" content="Banner de CodeByJean" />
+    <meta name="twitter:site" content="@codebyjean" />
+    <meta name="twitter:creator" content="@codebyjean" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={twitterImageUrl} />
+    <meta name="twitter:image:alt" content="Jean Rodríguez — Frontend Lead & Tech Lead" />
 
-    <!-- Otras meta etiquetas importantes -->
-    <meta name="theme-color" content="#282C33" />
-    <link rel="canonical" href={url} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
-    <LoadingOverlay client:load />
-    <main>
-      <slot />
-    </main>
+    <a class="skip-link" href="#main-content">{skipLabel}</a>
+    <slot />
   </body>
 </html>

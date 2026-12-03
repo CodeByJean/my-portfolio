@@ -193,9 +193,9 @@ export const content: Record<Locale, PortfolioContent> = {
           detail: "Portales bilingües y despliegues regionales (GSK).",
         },
         {
-          value: "Full Stack",
-          label: "Frontend Lead + Backend",
-          detail: "Vue/Vuetify, React, Astro, Spring Boot 4 / Java 25, PostgreSQL & Oracle.",
+          value: "AI-Native",
+          label: "Ecosistema agéntico",
+          detail: "Estándares de IA para equipos: agentes, skills, MCP y memoria compartida.",
         },
       ],
     },
@@ -235,7 +235,7 @@ export const content: Record<Locale, PortfolioContent> = {
           challenge:
             "Modernizar el sistema legacy SISPAD hacia GESPAD (Gestión de Peticiones Administrativas) para el Servicio de Impuestos Internos (SII), operando como puerta de entrada tanto para contribuyentes (Internet) como para funcionarios asignados (Intranet).",
           decisions:
-            "Lidero un equipo de 3 personas asumiendo la arquitectura frontend en Vue + Vuetify y colaborando activamente con el backend (Spring Boot 4, Java 25, PostgreSQL y Oracle) e integraciones con múltiples servicios core del SII (gestión de trámites, gestión documental y plataformas internas). Redacto los documentos de diseño técnico de cada hito, dirijo la coordinación con QA y actores del proyecto, tomo decisiones críticas de implementación junto al JP y llevo la comunicación directa con el cliente para negociar expectativas y mitigar riesgos.",
+            "Lidero un equipo de 3 personas asumiendo la arquitectura frontend en Vue + Vuetify y colaborando activamente con el backend (Spring Boot 4, Java 25, PostgreSQL y Oracle) e integraciones con múltiples servicios core del SII (gestión de trámites, gestión documental y plataformas internas). Redacto los documentos de diseño técnico de cada hito, dirijo la coordinación con QA y actores del proyecto, tomo decisiones críticas de implementación junto al JP, llevo la comunicación directa con el cliente y lidero la adopción de un ecosistema agéntico estandarizado (agentes, skills, MCP y memoria compartida) para multiplicar la productividad.",
           impact:
             "Entregas por hito alineadas a alcance, reducción de riesgos técnicos en la transición del legacy y coordinación fluida entre cliente, JP, QA y desarrollo.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
@@ -368,12 +368,12 @@ export const content: Record<Locale, PortfolioContent> = {
         },
         {
           icon: "zap",
-          title: "Performance, SEO & Calidad de Entrega",
+          title: "Ingeniería Agéntica & Adopción de IA en Equipos",
           summary:
-            "Cultura de ingeniería orientada a Core Web Vitals, accesibilidad (WCAG) y experiencias digitales rápidas desde el diseño inicial.",
+            "Diseño de estándares y ecosistemas de desarrollo con IA para multiplicar la velocidad de entrega sin sacrificar arquitectura, performance ni accesibilidad.",
           bullets: [
-            "Reducción de JavaScript innecesario y optimización de flujos críticos.",
-            "Validación temprana en móvil, accesibilidad y estabilidad en producción.",
+            "Estandarización de memoria compartida, agentes, skills, plugins y servidores MCP para equipos.",
+            "Capacitación y mentoría práctica para guiar a desarrolladores en flujos guiados por specs, Core Web Vitals y calidad en producción.",
           ],
         },
       ],
@@ -396,6 +396,7 @@ export const content: Record<Locale, PortfolioContent> = {
             "Responsable principal de la arquitectura y desarrollo frontend (Vue + Vuetify), colaborando activamente con backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) para cumplir los alcances de cada hito.",
             "Colaboración directa en integraciones con múltiples servicios core del SII (gestión de trámites, gestión documental y ecosistemas internos).",
             "Creación del documento de diseño técnico para cada hito y dirección técnica de QA y actores involucrados en el proyecto.",
+            "Definición de un ecosistema estándar de desarrollo agéntico con IA (memoria compartida, agentes, skills, plugins y MCP), guiando al equipo para multiplicar la productividad manteniendo rigor técnico.",
             "Comunicación activa, colaborativa y constructiva con el cliente para alcanzar acuerdos, negociar expectativas y minimizar riesgos.",
           ],
           tech: [
@@ -505,7 +506,7 @@ export const content: Record<Locale, PortfolioContent> = {
           items: [
             "Liderazgo de células técnicas y mentoría",
             "Documentos de diseño técnico por hito",
-            "Desarrollo agéntico guiado por specs y arquitectura",
+            "Ecosistema de IA para equipos (agentes, skills, plugins, MCP y memoria compartida)",
             "Coordinación de QA, JP y stakeholders",
             "Negociación de expectativas y gestión de riesgos",
           ],
@@ -610,9 +611,9 @@ export const content: Record<Locale, PortfolioContent> = {
           detail: "Bilingual portals and regional rollouts (GSK).",
         },
         {
-          value: "Full Stack",
-          label: "Frontend Lead + Backend",
-          detail: "Vue/Vuetify, React, Astro, Spring Boot 4 / Java 25, PostgreSQL & Oracle.",
+          value: "AI-Native",
+          label: "Agentic ecosystem",
+          detail: "Team AI standards: agents, skills, MCP & shared memory.",
         },
       ],
     },
@@ -652,7 +653,7 @@ export const content: Record<Locale, PortfolioContent> = {
           challenge:
             "Modernize the legacy SISPAD system into GESPAD (Administrative Requests Management) for Chile's Internal Revenue Service (SII), serving as the core entry point for taxpayers over the Internet and assigned officials via Intranet.",
           decisions:
-            "Leading a 3-engineer team while owning frontend architecture (Vue + Vuetify) and collaborating closely with backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) and integrations across multiple core SII services (case/workflow management, document management, and internal institutional platforms). I author technical design documents for each milestone, direct QA and project stakeholders, make critical implementation decisions alongside the PM, and lead constructive client communication to align expectations and mitigate delivery risks.",
+            "Leading a 3-engineer team while owning frontend architecture (Vue + Vuetify) and collaborating closely with backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) and integrations across multiple core SII services (case/workflow management, document management, and internal institutional platforms). I author technical design documents for each milestone, direct QA and project stakeholders, make critical implementation decisions alongside the PM, manage client expectations, and drive an internal agentic AI standard (agents, skills, MCP & shared memory) to multiply delivery velocity.",
           impact:
             "On-scope milestone execution, reduced technical risk during legacy transition, and tight alignment across client, PM, QA, and engineering.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
@@ -785,12 +786,12 @@ export const content: Record<Locale, PortfolioContent> = {
         },
         {
           icon: "zap",
-          title: "Performance, SEO & Delivery Quality",
+          title: "Agentic Engineering & Team AI Enablement",
           summary:
-            "Engineering culture grounded in Core Web Vitals, accessibility (WCAG), and fast user experiences by default.",
+            "Designing AI development standards and ecosystems that multiply team delivery velocity without compromising architecture, performance, or accessibility.",
           bullets: [
-            "Trimming unnecessary client-side JavaScript and optimizing critical flows.",
-            "Early validation across mobile viewports, accessibility, and production stability.",
+            "Standardizing shared memory, agents, skills, plugins, and MCP servers across engineering teams.",
+            "Hands-on enablement and mentoring to guide developers through spec-driven workflows, Core Web Vitals, and production quality.",
           ],
         },
       ],
@@ -813,6 +814,7 @@ export const content: Record<Locale, PortfolioContent> = {
             "Primary owner of frontend architecture (Vue + Vuetify) while actively collaborating with backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) to meet milestone scope.",
             "Active collaboration on integrations with multiple core SII institutional services (workflow/case management, document management, and internal platforms).",
             "Authored technical design documents per milestone and directed QA and cross-functional project stakeholders.",
+            "Defined a standardized agentic AI development ecosystem (shared memory, agents, skills, plugins & MCP), coaching the team to multiply productivity with architectural rigor.",
             "Led active, constructive client communication to reach agreements, negotiate expectations, and mitigate delivery risks.",
           ],
           tech: [
@@ -922,7 +924,7 @@ export const content: Record<Locale, PortfolioContent> = {
           items: [
             "Engineering squad leadership & mentoring",
             "Milestone technical design documents",
-            "Spec-driven agentic engineering & architecture",
+            "Team AI ecosystem (agents, skills, plugins, MCP & shared memory)",
             "QA, PM & cross-stakeholder coordination",
             "Client expectation & risk management",
           ],

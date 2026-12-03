@@ -505,6 +505,7 @@ export const content: Record<Locale, PortfolioContent> = {
           items: [
             "Liderazgo de células técnicas y mentoría",
             "Documentos de diseño técnico por hito",
+            "Desarrollo agéntico guiado por specs y arquitectura",
             "Coordinación de QA, JP y stakeholders",
             "Negociación de expectativas y gestión de riesgos",
           ],
@@ -921,6 +922,7 @@ export const content: Record<Locale, PortfolioContent> = {
           items: [
             "Engineering squad leadership & mentoring",
             "Milestone technical design documents",
+            "Spec-driven agentic engineering & architecture",
             "QA, PM & cross-stakeholder coordination",
             "Client expectation & risk management",
           ],

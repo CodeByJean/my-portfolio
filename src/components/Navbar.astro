@@ -68,38 +68,38 @@ const enHref = withBase("/en/");
       <span data-icon="close" hidden><Icons name="x" size={20} /></span>
     </button>
   </div>
-
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <ul class="mobile-drawer-links">
-      {
-        nav.links.map((link) => (
-          <li>
-            <a class="mobile-drawer-link" href={link.href}>
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
-      <a
-        href={esHref}
-        class="lang-option"
-        aria-current={lang === "es" ? "true" : undefined}
-      >
-        ES
-      </a>
-      <a
-        href={enHref}
-        class="lang-option"
-        aria-current={lang === "en" ? "true" : undefined}
-      >
-        EN
-      </a>
-    </div>
-  </div>
 </header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <ul class="mobile-drawer-links">
+    {
+      nav.links.map((link) => (
+        <li>
+          <a class="mobile-drawer-link" href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
+    <a
+      href={esHref}
+      class="lang-option"
+      aria-current={lang === "es" ? "true" : undefined}
+    >
+      ES
+    </a>
+    <a
+      href={enHref}
+      class="lang-option"
+      aria-current={lang === "en" ? "true" : undefined}
+    >
+      EN
+    </a>
+  </div>
+</div>
 
 <script>
   const toggleBtn = document.getElementById("mobile-menu-toggle");
@@ -116,11 +116,18 @@ const enHref = withBase("/en/");
       drawer.setAttribute("aria-hidden", String(!isOpen));
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
       toggleBtn.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
+      document.body.style.overflow = isOpen ? "hidden" : "";
       if (openIcon && closeIcon) {
         (openIcon as HTMLElement).hidden = isOpen;
         (closeIcon as HTMLElement).hidden = !isOpen;
       }
     };
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && drawer.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
 
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();

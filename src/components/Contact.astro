@@ -1,13 +1,16 @@
 ---
 import Icons from "@/components/Icons.astro";
-import type { PortfolioContent, SocialLinkItem } from "@/data/content";
+import type { Locale, PortfolioContent, SocialLinkItem } from "@/data/content";
 
 export interface Props {
+  lang: Locale;
   contact: PortfolioContent["contact"];
+  nav: PortfolioContent["nav"];
   socialLinks: SocialLinkItem[];
 }
 
-const { contact, socialLinks } = Astro.props;
+const { lang, contact, socialLinks } = Astro.props;
+const isEs = lang === "es";
 
 const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
   linkedin: "linkedin",
@@ -17,98 +20,74 @@ const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" 
 };
 ---
 
-<section id="contact" class="section" aria-labelledby="contact-heading">
+<footer id="contact" class="contact-footer" aria-labelledby="contact-heading">
   <div class="container">
     <div class="contact-card">
-      <div>
-        <p class="section-eyebrow">{contact.eyebrow}</p>
-        <p class="contact-badge">{contact.locationBadge}</p>
-        <h2 id="contact-heading" class="contact-heading">{contact.heading}</h2>
-        <p class="contact-description">{contact.description}</p>
+      <div class="contact-copy">
+        <p class="contact-kicker">{isEs ? "CONTACTO DIRECTO" : "DIRECT CONTACT"}</p>
+        <h2 id="contact-heading" class="contact-title">{contact.heading}</h2>
+        <p class="contact-desc">{contact.description}</p>
+        <p class="contact-location">{contact.locationBadge}</p>
       </div>
 
-      <div class="contact-panel">
-        <p class="contact-email-text">{contact.email}</p>
-
-        <div class="contact-buttons">
-          <button
-            type="button"
-            class="btn btn-primary"
-            id="copy-email-btn"
-            data-email={contact.email}
-            data-copy-label={contact.copyLabel}
-            data-copied-label={contact.copiedLabel}
-          >
-            <span data-icon="copy"><Icons name="copy" size={16} /></span>
-            <span data-icon="check" hidden><Icons name="check" size={16} /></span>
-            <span data-label>{contact.copyLabel}</span>
-          </button>
-
-          <a href={`mailto:${contact.email}`} class="btn btn-secondary">
-            <Icons name="mail" size={16} />
-            <span>{contact.emailCta}</span>
-          </a>
-        </div>
-
-        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
-
-        <ul class="social-row" aria-label="Contact links">
-          {
-            socialLinks
-              .filter((item) => item.id !== "email")
-              .map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="social-icon-btn"
-                    aria-label={item.ariaLabel}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icons name={iconMap[item.id]} size={16} />
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))
-          }
-        </ul>
+      <div class="contact-actions">
+        <a href={`mailto:${contact.email}`} class="btn btn-warm">
+          <Icons name="mail" size={18} />
+          <span>{contact.emailCta}</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-outline-light"
+          id="copy-email-btn"
+          data-email={contact.email}
+          data-copied-label={contact.copiedLabel}
+        >
+          <Icons name="copy" size={16} />
+          <span id="copy-email-label">{contact.copyLabel} · {contact.email}</span>
+        </button>
       </div>
     </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">CodeByJean · Jean Rodríguez · 2026</p>
+      <ul class="footer-socials" aria-label="Social links">
+        {
+          socialLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="footer-social-link"
+                aria-label={item.ariaLabel}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                <Icons name={iconMap[item.id]} size={15} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
-</section>
+</footer>
 
 <script>
   const copyBtn = document.getElementById("copy-email-btn");
-  const feedback = document.getElementById("copy-feedback");
+  const copyLabel = document.getElementById("copy-email-label");
 
-  if (copyBtn && feedback) {
+  if (copyBtn && copyLabel) {
     const email = copyBtn.getAttribute("data-email") || "";
-    const copyLabel = copyBtn.getAttribute("data-copy-label") || "Copy email";
-    const copiedLabel = copyBtn.getAttribute("data-copied-label") || "Copied!";
-    const labelEl = copyBtn.querySelector("[data-label]");
-    const copyIcon = copyBtn.querySelector('[data-icon="copy"]') as HTMLElement | null;
-    const checkIcon = copyBtn.querySelector('[data-icon="check"]') as HTMLElement | null;
-
-    let resetTimer: number | undefined;
+    const copiedText = copyBtn.getAttribute("data-copied-label") || "Copied!";
+    const originalText = copyLabel.textContent || email;
 
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(email);
-        feedback.textContent = copiedLabel;
-        if (labelEl) labelEl.textContent = copiedLabel;
-        if (copyIcon && checkIcon) {
-          copyIcon.hidden = true;
-          checkIcon.hidden = false;
-        }
-        window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => {
-          feedback.textContent = "";
-          if (labelEl) labelEl.textContent = copyLabel;
-          if (copyIcon && checkIcon) {
-            copyIcon.hidden = false;
-            checkIcon.hidden = true;
-          }
-        }, 2500);
+        copyLabel.textContent = copiedText;
+        window.setTimeout(() => {
+          copyLabel.textContent = originalText;
+        }, 2200);
       } catch {
         window.location.href = `mailto:${email}`;
       }

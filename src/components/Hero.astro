@@ -1,13 +1,15 @@
 ---
 import Icons from "@/components/Icons.astro";
-import type { PortfolioContent, SocialLinkItem } from "@/data/content";
+import type { Locale, PortfolioContent, SocialLinkItem } from "@/data/content";
 
 export interface Props {
+  lang: Locale;
   hero: PortfolioContent["hero"];
   socialLinks: SocialLinkItem[];
 }
 
-const { hero, socialLinks } = Astro.props;
+const { lang, hero, socialLinks } = Astro.props;
+const isEs = lang === "es";
 
 const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
   linkedin: "linkedin",
@@ -15,23 +17,117 @@ const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" 
   getonboard: "briefcase",
   email: "mail",
 };
+
+const tabs = isEs
+  ? [
+      {
+        id: "sii",
+        label: "01 · Sonda / SII",
+        badge: "En curso · Tech Lead",
+        title: "Modernización de sistema crítico (GESPAD)",
+        summary:
+          "Lidero una célula de 3 desarrolladores modernizando SISPAD hacia GESPAD para contribuyentes (Internet) y funcionarios (Intranet).",
+        bullets: [
+          "Arquitectura frontend en Vue + Vuetify alineada a Spring Boot 4 y Java 25",
+          "Documentos de diseño técnico por hito + coordinación directa con QA, JP y cliente",
+        ],
+        stack: ["Vue.js", "Vuetify", "Spring Boot 4", "Oracle", "PostgreSQL"],
+      },
+      {
+        id: "scale",
+        label: "02 · Multi-País",
+        badge: "10+ mercados · Producción",
+        title: "Ecosistemas web regionales (GSK & VML)",
+        summary:
+          "Arquitecturas desacopladas bilingües (ES/EN) para portales de salud en CARICAM y Región Andina, más campañas masivas de alto tráfico.",
+        bullets: [
+          "Componentes reutilizables en Nuxt SSR + APIs REST en AdonisJS con JWT",
+          "Campañas de carga instantánea en Astro + Tailwind CSS y React",
+        ],
+        stack: ["Nuxt", "Astro", "React", "AdonisJS", "JWT", "MySQL"],
+      },
+      {
+        id: "ai",
+        label: "03 · AI-Native",
+        badge: "Estándar de equipo",
+        title: "Ingeniería agéntica aplicada a producción",
+        summary:
+          "Diseño estándares de desarrollo asistido por IA para multiplicar velocidad sin perder rigor arquitectónico ni calidad en QA.",
+        bullets: [
+          "Ecosistema compartido de agentes, skills, servidores MCP y memoria persistente",
+          "Flujos guiados por especificaciones, accesibilidad WCAG AA+ y Core Web Vitals",
+        ],
+        stack: ["Agents", "MCP", "Skills", "Spec-Driven", "CI/CD"],
+      },
+    ]
+  : [
+      {
+        id: "sii",
+        label: "01 · Sonda / SII",
+        badge: "Ongoing · Tech Lead",
+        title: "Mission-critical legacy modernization (GESPAD)",
+        summary:
+          "Leading a 3-developer squad modernizing SISPAD into GESPAD for taxpayers (Internet) and tax officials (Intranet).",
+        bullets: [
+          "Frontend architecture in Vue + Vuetify aligned with Spring Boot 4 & Java 25",
+          "Milestone technical design docs + direct coordination with QA, PM & client",
+        ],
+        stack: ["Vue.js", "Vuetify", "Spring Boot 4", "Oracle", "PostgreSQL"],
+      },
+      {
+        id: "scale",
+        label: "02 · Multi-Region",
+        badge: "10+ markets · Production",
+        title: "Regional web ecosystems (GSK & VML)",
+        summary:
+          "Decoupled bilingual (ES/EN) architectures for health portals across CARICAM & Andean Region, plus high-traffic brand campaigns.",
+        bullets: [
+          "Reusable Nuxt SSR components + AdonisJS REST APIs with JWT auth",
+          "Instant-load campaigns shipped with Astro + Tailwind CSS and React",
+        ],
+        stack: ["Nuxt", "Astro", "React", "AdonisJS", "JWT", "MySQL"],
+      },
+      {
+        id: "ai",
+        label: "03 · AI-Native",
+        badge: "Team standard",
+        title: "Agentic engineering in production",
+        summary:
+          "Establishing standardized AI development workflows to multiply delivery velocity without sacrificing architecture or QA rigor.",
+        bullets: [
+          "Shared ecosystem of agents, skills, MCP servers, and persistent memory",
+          "Spec-driven workflows, WCAG AA+ accessibility, and Core Web Vitals",
+        ],
+        stack: ["Agents", "MCP", "Skills", "Spec-Driven", "CI/CD"],
+      },
+    ];
 ---
 
 <section id="home" class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="availability-pill">
-        <span class="availability-dot" aria-hidden="true"></span>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="hero-status">
+        <span class="hero-status-dot" aria-hidden="true"></span>
         <span>{hero.availability}</span>
       </div>
 
-      <p class="hero-eyebrow">{hero.eyebrow}</p>
-
       <h1 class="hero-title">
-        {hero.titleStart}<span class="hero-highlight">{hero.titleHighlight}</span>{hero.titleEnd}
+        {isEs ? (
+          <>
+            Lidero <span class="hero-accent">arquitectura web</span> y equipos que entregan en producción.
+          </>
+        ) : (
+          <>
+            Leading <span class="hero-accent">web architecture</span> and teams that ship to production.
+          </>
+        )}
       </h1>
 
-      <p class="hero-description">{hero.description}</p>
+      <p class="hero-lead">
+        {isEs
+          ? "Soy Jean Rodríguez (Santiago, Chile). Más de 5 años construyendo sistemas web críticos — hoy Tech Lead en Sonda (SII) uniendo rigor técnico, entregas predecibles y ecosistemas de IA."
+          : "I'm Jean Rodríguez (Santiago, Chile). 5+ years shipping mission-critical web systems — currently Tech Lead at Sonda (SII), combining architectural rigor, predictable delivery, and AI-native workflows."}
+      </p>
 
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">
@@ -44,18 +140,18 @@ const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" 
         </a>
       </div>
 
-      <ul class="social-row" aria-label="Social profiles">
+      <ul class="hero-socials" aria-label="Social profiles">
         {
           socialLinks.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="social-icon-btn"
+                class="social-chip"
                 aria-label={item.ariaLabel}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
               >
-                <Icons name={iconMap[item.id]} size={16} />
+                <Icons name={iconMap[item.id]} size={15} />
                 <span>{item.label}</span>
               </a>
             </li>
@@ -64,16 +160,67 @@ const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" 
       </ul>
     </div>
 
-    <div class="hero-metrics" aria-label="Key career highlights">
-      {
-        hero.metrics.map((metric) => (
-          <article class="metric-card">
-            <p class="metric-value">{metric.value}</p>
-            <h2 class="metric-label">{metric.label}</h2>
-            <p class="metric-detail">{metric.detail}</p>
-          </article>
-        ))
-      }
-    </div>
+    <!-- Dark Tactical Interactive Panel (Warm Terracotta + Cool Slate Contrast) -->
+    <aside class="hero-console" aria-label={isEs ? "Impacto técnico en producción" : "Production technical impact"}>
+      <div class="console-tabs" role="tablist">
+        {
+          tabs.map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              class={`console-tab${i === 0 ? " is-active" : ""}`}
+              data-hero-tab={tab.id}
+              aria-selected={i === 0 ? "true" : "false"}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="console-body">
+        {
+          tabs.map((tab, i) => (
+            <div
+              class={`console-panel${i === 0 ? " is-active" : ""}`}
+              role="tabpanel"
+              data-hero-panel={tab.id}
+              hidden={i !== 0}
+            >
+              <span class="console-badge">{tab.badge}</span>
+              <h2 class="console-title">{tab.title}</h2>
+              <p class="console-summary">{tab.summary}</p>
+              <ul class="console-bullets">
+                {tab.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+              <ul class="console-stack" aria-label="Stack">
+                {tab.stack.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </aside>
   </div>
 </section>
+
+<script>
+  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-hero-tab]"));
+  const tabPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-panel]"));
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.heroTab;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      tabPanels.forEach((panel) => {
+        const match = panel.dataset.heroPanel === target;
+        panel.classList.toggle("is-active", match);
+        panel.hidden = !match;
+      });
+    });
+  });
+</script>

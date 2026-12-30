@@ -1,5 +1,4 @@
 ---
-import Logo from "@/assets/logo.svg";
 import Icons from "@/components/Icons.astro";
 import type { Locale, PortfolioContent } from "@/data/content";
 import { withBase } from "@/utils/url";
@@ -18,24 +17,25 @@ const enHref = withBase("/en/");
 <header class="navbar">
   <div class="container navbar-inner">
     <a class="navbar-brand" href={homeHref} aria-label={nav.homeLabel}>
-      <img src={Logo.src} alt="CodeByJean" width="144" height="40" />
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">CodeByJean</span>
     </a>
 
-    <div class="navbar-desktop">
-      <nav aria-label="Main navigation">
-        <ul class="navbar-links">
-          {
-            nav.links.map((link) => (
-              <li>
-                <a class="navbar-link" href={link.href} data-nav-id={link.id}>
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+    <nav class="navbar-center" aria-label="Main navigation">
+      <ul class="navbar-links">
+        {
+          nav.links.map((link) => (
+            <li>
+              <a class="navbar-link" href={link.href} data-nav-id={link.id}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
+    <div class="navbar-right">
       <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
         <a
           href={esHref}
@@ -52,21 +52,21 @@ const enHref = withBase("/en/");
           EN
         </a>
       </div>
-    </div>
 
-    <button
-      type="button"
-      class="navbar-toggle"
-      id="mobile-menu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-drawer"
-      aria-label={nav.openMenu}
-      data-open-label={nav.openMenu}
-      data-close-label={nav.closeMenu}
-    >
-      <span data-icon="open"><Icons name="menu" size={20} /></span>
-      <span data-icon="close" hidden><Icons name="x" size={20} /></span>
-    </button>
+      <button
+        type="button"
+        class="navbar-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label={nav.openMenu}
+        data-open-label={nav.openMenu}
+        data-close-label={nav.closeMenu}
+      >
+        <span data-icon="open"><Icons name="menu" size={20} /></span>
+        <span data-icon="close" hidden><Icons name="x" size={20} /></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -84,20 +84,8 @@ const enHref = withBase("/en/");
   </ul>
 
   <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
-    <a
-      href={esHref}
-      class="lang-option"
-      aria-current={lang === "es" ? "true" : undefined}
-    >
-      ES
-    </a>
-    <a
-      href={enHref}
-      class="lang-option"
-      aria-current={lang === "en" ? "true" : undefined}
-    >
-      EN
-    </a>
+    <a href={esHref} class="lang-option" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+    <a href={enHref} class="lang-option" aria-current={lang === "en" ? "true" : undefined}>EN</a>
   </div>
 </div>
 
@@ -131,8 +119,7 @@ const enHref = withBase("/en/");
 
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = drawer.classList.contains("is-open");
-      setMenuOpen(!isOpen);
+      setMenuOpen(!drawer.classList.contains("is-open"));
     });
 
     drawer.querySelectorAll("a").forEach((link) => {
@@ -145,47 +132,5 @@ const enHref = withBase("/en/");
         toggleBtn.focus();
       }
     });
-
-    document.addEventListener("click", (e) => {
-      if (
-        drawer.classList.contains("is-open") &&
-        !drawer.contains(e.target as Node) &&
-        !toggleBtn.contains(e.target as Node)
-      ) {
-        setMenuOpen(false);
-      }
-    });
-  }
-
-  // Lightweight IntersectionObserver scroll-spy
-  const navLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>(".navbar-link[data-nav-id]")
-  );
-  const sections = navLinks
-    .map((link) => {
-      const id = link.dataset.navId;
-      return id ? document.getElementById(id) : null;
-    })
-    .filter((el): el is HTMLElement => Boolean(el));
-
-  if (sections.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const activeId = entry.target.id;
-            navLinks.forEach((link) => {
-              if (link.dataset.navId === activeId) {
-                link.setAttribute("aria-current", "page");
-              } else {
-                link.removeAttribute("aria-current");
-              }
-            });
-          }
-        }
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-    sections.forEach((section) => observer.observe(section));
   }
 </script>

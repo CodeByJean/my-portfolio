@@ -21,12 +21,10 @@ const data = content[lang];
 <Layout lang={lang} meta={data.meta} skipLabel={data.nav.skipToContent}>
   <Navbar lang={lang} nav={data.nav} />
   <main id="main-content">
-    <Hero hero={data.hero} socialLinks={data.socialLinks} />
-    <Projects projects={data.projects} />
-    <Leadership leadership={data.leadership} />
-    <Experience experience={data.experience} />
-    <About about={data.about} />
-    <Contact contact={data.contact} socialLinks={data.socialLinks} />
+    <Hero lang={lang} hero={data.hero} socialLinks={data.socialLinks} />
+    <Projects lang={lang} projects={data.projects} />
+    <Experience lang={lang} experience={data.experience} />
+    <About lang={lang} about={data.about} />
+    <Contact lang={lang} contact={data.contact} nav={data.nav} socialLinks={data.socialLinks} />
   </main>
-  <Footer footer={data.footer} />
 </Layout>

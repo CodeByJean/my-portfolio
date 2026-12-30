@@ -1,41 +1,94 @@
 ---
-import type { PortfolioContent } from "@/data/content";
+import type { Locale, PortfolioContent } from "@/data/content";
 
 export interface Props {
+  lang: Locale;
   experience: PortfolioContent["experience"];
 }
 
-const { experience } = Astro.props;
+const { lang, experience } = Astro.props;
+const isEs = lang === "es";
 ---
 
-<section id="experience" class="section" aria-labelledby="experience-heading">
+<section id="experience" class="section section--tinted" aria-labelledby="experience-heading">
   <div class="container">
-    <header class="section-header">
-      <p class="section-eyebrow">{experience.eyebrow}</p>
-      <h2 id="experience-heading" class="section-title">{experience.heading}</h2>
-      <p class="section-subtitle">{experience.subtitle}</p>
-    </header>
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">{isEs ? "TRAYECTORIA & LOGROS" : "CAREER TRACK & IMPACT"}</p>
+        <h2 id="experience-heading" class="section-title">{experience.heading}</h2>
+      </div>
+      <p class="section-sub">{experience.subtitle}</p>
+    </div>
 
-    <ol class="timeline">
-      {
-        experience.items.map((item) => (
-          <li class="timeline-item" aria-labelledby={`exp-${item.id}`}>
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <div class="timeline-head">
-              <h3 id={`exp-${item.id}`} class="timeline-role">{item.position}</h3>
-              <span class="timeline-years">{item.years}</span>
-            </div>
-            <p class="timeline-company">{item.company}</p>
-            <p class="timeline-summary">{item.summary}</p>
-            <ul class="timeline-functions">
-              {item.functions.map((fn) => <li>{fn}</li>)}
-            </ul>
-            <ul class="tag-list" aria-label={item.company}>
-              {item.tech.map((tech) => <li class="tag-chip">{tech}</li>)}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="exp-interactive" data-exp-tabs>
+      <div class="exp-list" role="tablist" aria-label={experience.heading}>
+        {
+          experience.items.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`exp-tab${idx === 0 ? " is-active" : ""}`}
+              data-exp-btn={item.id}
+              aria-selected={idx === 0 ? "true" : "false"}
+            >
+              <span class="exp-tab-years">{item.years}</span>
+              <span class="exp-tab-company">{item.company.replace(/\s*\([^)]*\)/g, "")}</span>
+              <span class="exp-tab-role">{item.position}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="exp-detail-wrap">
+        {
+          experience.items.map((item, idx) => (
+            <article
+              class="exp-detail"
+              role="tabpanel"
+              data-exp-panel={item.id}
+              hidden={idx !== 0}
+            >
+              <div class="exp-detail-head">
+                <span class="exp-detail-years">{item.years}</span>
+                <h3 class="exp-detail-title">{item.position}</h3>
+                <p class="exp-detail-company">{item.company}</p>
+              </div>
+
+              <p class="exp-detail-summary">{item.summary}</p>
+
+              <ul class="exp-detail-bullets">
+                {item.functions.map((fn) => <li>{fn}</li>)}
+              </ul>
+
+              <ul class="tech-chips" aria-label={item.company}>
+                {item.tech.map((t) => <li>{t}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const expRoot = document.querySelector<HTMLElement>("[data-exp-tabs]");
+  if (expRoot) {
+    const btns = Array.from(expRoot.querySelectorAll<HTMLButtonElement>("[data-exp-btn]"));
+    const panels = Array.from(expRoot.querySelectorAll<HTMLElement>("[data-exp-panel]"));
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.expBtn;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.expPanel !== target;
+        });
+      });
+    });
+  }
+</script>

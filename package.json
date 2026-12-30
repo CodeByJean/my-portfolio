@@ -6,8 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "veta:check": "node .veta/bin/veta.mjs check"
+    "astro": "astro"
   },
   "dependencies": {
     "astro": "^5.13.2"

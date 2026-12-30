@@ -1,0 +1,12 @@
+{
+  "verify": [
+    "npm run build"
+  ],
+  "srcDirs": [
+    "src"
+  ],
+  "limits": {
+    "bootTokens": 800,
+    "specLines": 50
+  }
+}

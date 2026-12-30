@@ -1,11 +1,27 @@
 #!/usr/bin/env node
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename, relative } from "node:path";
-import { execSync } from "node:child_process";
+import { execSync, execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
-const BOOT_TOKEN_LIMIT = 800;
-const SPEC_LINE_LIMIT = 50;
+const CONFIG_PATH = join(ROOT, ".veta", "config.json");
+let config = {};
+try {
+  if (existsSync(CONFIG_PATH)) config = JSON.parse(readFileSync(CONFIG_PATH, "utf8"));
+} catch (err) {
+  console.error(`Invalid .veta/config.json: ${err.message}`);
+  process.exit(1);
+}
+if (config.verify !== undefined && !Array.isArray(config.verify)) {
+  console.error('Invalid .veta/config.json: "verify" must be a list of commands.');
+  process.exit(1);
+}
+const TIMEOUT_MIN = config.timeoutMinutes ?? 10;
+const BOOT_TOKEN_LIMIT = config.limits?.bootTokens ?? 800;
+const SPEC_LINE_LIMIT = config.limits?.specLines ?? 50;
+const SRC_DIRS = config.srcDirs ?? ["src"];
+const VERIFY = config.verify ?? [];
 const STALE_DAYS_LIMIT = 14;
 
 function walkMarkdown(dir) {
@@ -28,7 +44,7 @@ function stripCode(markdown) {
     .replace(/`[^`\n]+`/g, "");
 }
 
-function runCheck() {
+async function runCheck() {
   const errors = [];
   const warnings = [];
 
@@ -43,7 +59,9 @@ function runCheck() {
   if (!existsSync(agentsPath)) {
     errors.push("Missing AGENTS.md at repository root.");
   } else {
-    agentsChars = readFileSync(agentsPath, "utf8").length;
+    const block = readFileSync(agentsPath, "utf8").match(/<!-- veta:start -->[\s\S]*?<!-- veta:end -->/);
+    if (!block) errors.push("AGENTS.md has no VETA block. Run: veta-flow update");
+    agentsChars = block ? block[0].length : 0;
   }
 
   if (!existsSync(statePath)) {
@@ -113,7 +131,7 @@ function runCheck() {
       freshnessStatus = `OK (${updatedDateStr})`;
 
       try {
-        const gitTs = execSync("git log -1 --format=%ct -- src", {
+        const gitTs = execFileSync("git", ["log", "-1", "--format=%ct", "--", ...SRC_DIRS], {
           cwd: ROOT,
           stdio: ["ignore", "pipe", "ignore"],
         })
@@ -135,6 +153,32 @@ function runCheck() {
     }
   }
 
+  // 5. Project rules (optional): .veta/checks.mjs exports default (root) => string[]
+  const checksPath = join(ROOT, ".veta", "checks.mjs");
+  if (existsSync(checksPath)) {
+    const { default: projectChecks } = await import(pathToFileURL(checksPath).href);
+    errors.push(...projectChecks(ROOT));
+  }
+
+  // 6. Project verification: the commands declared in .veta/config.json
+  if (VERIFY.length === 0) {
+    warnings.push("No verify commands in .veta/config.json: your code was NOT tested.");
+  }
+  for (const command of VERIFY) {
+    console.log(`\n> ${command}`);
+    try {
+      execSync(command, { cwd: ROOT, stdio: "inherit", timeout: TIMEOUT_MIN * 60_000 });
+    } catch {
+      errors.push(`Verification failed: ${command}`);
+    }
+  }
+
+  // 7. History: every archived spec must say how it ended
+  for (const file of walkMarkdown(join(ROOT, ".veta", "history"))) {
+    const result = readFileSync(file, "utf8").split(/^## Result[ \t]*$/m)[1];
+    if (!result?.trim()) errors.push(`Archived spec without Result: ${relative(ROOT, file)}`);
+  }
+
   // Summary Output
   console.log("\nVETA Check Summary");
   console.log("------------------");
@@ -154,12 +198,12 @@ function runCheck() {
     return;
   }
 
-  console.log("\nStatus: PASS\n");
+  console.log(VERIFY.length ? "\nStatus: PASS\n" : "\nStatus: STRUCTURE OK (code not verified)\n");
 }
 
 const cmd = process.argv[2] || "check";
 if (cmd === "check") {
-  runCheck();
+  await runCheck();
 } else {
   console.error(`Unknown VETA command: ${cmd}. Usage: node .veta/bin/veta.mjs check`);
   process.exitCode = 1;

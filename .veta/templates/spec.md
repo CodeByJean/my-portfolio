@@ -1,22 +1,18 @@
----
-type: veta-spec
-status: active
-updated: YYYY-MM-DD
----
+# Spec: <Title>
 
-# Micro-Spec: [Title]
+> <= 50 lines. When done, fill Result and move to `.veta/history/`.
 
-## 1. Intent & Scope
-- **Goal**: What observable outcome solves the user/business need.
-- **Out of scope**: Explicit exclusions to prevent scope creep.
+## 1. Goal & Why
+- **Objective**:
+- **Reason**:
 
-## 2. Contracts & Files
-- **Files**: `path/to/file1`, `path/to/file2`
-- **Contracts**: API payloads, UI states, or i18n keys affected.
+## 2. Questions & Answers
+- (What you asked the user and what they answered; "None" if nothing was open)
 
-## 3. Organic Shifts
-- `YYYY-MM-DD`: Note real adjustments discovered during implementation.
+## 3. Acceptance Criteria
+- [ ]
 
-## 4. Verification
-- [ ] `npm run veta:check` and `npm run build` pass.
-- [ ] Isolated QA subagent check (responsive, WCAG AA+, NDA).
+## 4. Decisions & Changes
+- (Choices made and anything that changed during implementation)
+
+## Result

@@ -1,96 +1,133 @@
 ---
-import Icons from "@/components/Icons.astro";
-import type { Locale, PortfolioContent, SocialLinkItem } from "@/data/content";
+import type { PortfolioContent } from "@/data/content";
 
 export interface Props {
-  lang: Locale;
   contact: PortfolioContent["contact"];
-  nav: PortfolioContent["nav"];
-  socialLinks: SocialLinkItem[];
+  footer: PortfolioContent["footer"];
+  socialLinks: PortfolioContent["socialLinks"];
 }
 
-const { lang, contact, socialLinks } = Astro.props;
-const isEs = lang === "es";
-
-const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
-  linkedin: "linkedin",
-  github: "github",
-  getonboard: "briefcase",
-  email: "mail",
-};
+const { contact, footer, socialLinks } = Astro.props;
 ---
 
-<footer id="contact" class="contact-footer" aria-labelledby="contact-heading">
+<section id="contact" class="section">
   <div class="container">
-    <div class="contact-card">
-      <div class="contact-copy">
-        <p class="contact-kicker">{isEs ? "CONTACTO DIRECTO" : "DIRECT CONTACT"}</p>
-        <h2 id="contact-heading" class="contact-title">{contact.heading}</h2>
-        <p class="contact-desc">{contact.description}</p>
-        <p class="contact-location">{contact.locationBadge}</p>
-      </div>
+    <div class="section-head">
+      <span class="section-kicker">{contact.kicker}</span>
+      <h2 class="section-title">{contact.heading}</h2>
+      <p class="section-subtitle">{contact.subtitle}</p>
+    </div>
 
-      <div class="contact-actions">
-        <a href={`mailto:${contact.email}`} class="btn btn-warm">
-          <Icons name="mail" size={18} />
-          <span>{contact.emailCta}</span>
-        </a>
-        <button
-          type="button"
-          class="btn btn-outline-light"
-          id="copy-email-btn"
-          data-email={contact.email}
-          data-copied-label={contact.copiedLabel}
-        >
-          <Icons name="copy" size={16} />
-          <span id="copy-email-label">{contact.copyLabel} · {contact.email}</span>
+    <div class="contact-grid">
+      <form class="composer" data-composer data-email={contact.email}>
+        <h3 class="composer__title">{contact.composerTitle}</h3>
+
+        <div class="composer__chips">
+          {
+            contact.quickPrompts.map((prompt) => (
+              <button type="button" class="prompt-chip" data-prompt-chip={prompt}>
+                {prompt}
+              </button>
+            ))
+          }
+        </div>
+
+        <textarea
+          class="composer__input"
+          data-composer-input
+          placeholder={contact.composerPlaceholder}
+          aria-label={contact.composerTitle}
+        ></textarea>
+
+        <button type="submit" class="composer__send">
+          {contact.sendLabel} ↗
         </button>
+      </form>
+
+      <div class="where-list">
+        <span class="bento-label" style="padding: 0 4px;">{contact.whereTitle}</span>
+
+        <div class="where-row">
+          <div>
+            <strong>Email</strong>
+            <div class="where-row__handle">{contact.email}</div>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-email={contact.email}
+            data-copy-label={contact.copyLabel}
+            data-copied-label={contact.copiedLabel}
+          >
+            {contact.copyLabel}
+          </button>
+        </div>
+
+        {
+          socialLinks
+            .filter((s) => s.id !== "email")
+            .map((social) => (
+              <a
+                class="where-row"
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.ariaLabel}
+              >
+                <div>
+                  <strong>{social.label}</strong>
+                  <div class="where-row__handle">{social.handle}</div>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))
+        }
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="footer-bottom">
-      <p class="footer-copy">CodeByJean · Jean Rodríguez · 2026</p>
-      <ul class="footer-socials" aria-label="Social links">
-        {
-          socialLinks.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="footer-social-link"
-                aria-label={item.ariaLabel}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-              >
-                <Icons name={iconMap[item.id]} size={15} />
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>{footer.credit}</p>
+    <p class="footer-colophon">{footer.colophon}</p>
   </div>
 </footer>
 
 <script>
-  const copyBtn = document.getElementById("copy-email-btn");
-  const copyLabel = document.getElementById("copy-email-label");
+  const form = document.querySelector<HTMLFormElement>("[data-composer]");
+  const input = form?.querySelector<HTMLTextAreaElement>("[data-composer-input]");
 
-  if (copyBtn && copyLabel) {
-    const email = copyBtn.getAttribute("data-email") || "";
-    const copiedText = copyBtn.getAttribute("data-copied-label") || "Copied!";
-    const originalText = copyLabel.textContent || email;
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(email);
-        copyLabel.textContent = copiedText;
-        window.setTimeout(() => {
-          copyLabel.textContent = originalText;
-        }, 2200);
-      } catch {
-        window.location.href = `mailto:${email}`;
+  form?.querySelectorAll<HTMLButtonElement>("[data-prompt-chip]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (input) {
+        input.value = chip.dataset.promptChip ?? "";
+        input.focus();
       }
     });
-  }
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = form.dataset.email ?? "";
+    const body = encodeURIComponent(input?.value.trim() || "Hola Jean, me gustaría conversar sobre una oportunidad.");
+    const subject = encodeURIComponent("Contacto desde CodeByJean");
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  });
+
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  copyBtn?.addEventListener("click", async () => {
+    const email = copyBtn.dataset.copyEmail ?? "";
+    const copied = copyBtn.dataset.copiedLabel ?? "Copied";
+    const original = copyBtn.dataset.copyLabel ?? "Copy";
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = copied;
+      setTimeout(() => {
+        copyBtn.textContent = original;
+      }, 1800);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
 </script>

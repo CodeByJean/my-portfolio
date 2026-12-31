@@ -1,226 +1,126 @@
 ---
-import Icons from "@/components/Icons.astro";
-import type { Locale, PortfolioContent, SocialLinkItem } from "@/data/content";
+import type { PortfolioContent } from "@/data/content";
 
 export interface Props {
-  lang: Locale;
   hero: PortfolioContent["hero"];
-  socialLinks: SocialLinkItem[];
 }
 
-const { lang, hero, socialLinks } = Astro.props;
-const isEs = lang === "es";
-
-const iconMap: Record<SocialLinkItem["id"], "linkedin" | "github" | "briefcase" | "mail"> = {
-  linkedin: "linkedin",
-  github: "github",
-  getonboard: "briefcase",
-  email: "mail",
-};
-
-const tabs = isEs
-  ? [
-      {
-        id: "sii",
-        label: "01 · Sonda / SII",
-        badge: "En curso · Tech Lead",
-        title: "Modernización de sistema crítico (GESPAD)",
-        summary:
-          "Lidero una célula de 3 desarrolladores modernizando SISPAD hacia GESPAD para contribuyentes (Internet) y funcionarios (Intranet).",
-        bullets: [
-          "Arquitectura frontend en Vue + Vuetify alineada a Spring Boot 4 y Java 25",
-          "Documentos de diseño técnico por hito + coordinación directa con QA, JP y cliente",
-        ],
-        stack: ["Vue.js", "Vuetify", "Spring Boot 4", "Oracle", "PostgreSQL"],
-      },
-      {
-        id: "scale",
-        label: "02 · Multi-País",
-        badge: "10+ mercados · Producción",
-        title: "Ecosistemas web regionales (GSK & VML)",
-        summary:
-          "Arquitecturas desacopladas bilingües (ES/EN) para portales de salud en CARICAM y Región Andina, más campañas masivas de alto tráfico.",
-        bullets: [
-          "Componentes reutilizables en Nuxt SSR + APIs REST en AdonisJS con JWT",
-          "Campañas de carga instantánea en Astro + Tailwind CSS y React",
-        ],
-        stack: ["Nuxt", "Astro", "React", "AdonisJS", "JWT", "MySQL"],
-      },
-      {
-        id: "ai",
-        label: "03 · AI-Native",
-        badge: "Estándar de equipo",
-        title: "Ingeniería agéntica aplicada a producción",
-        summary:
-          "Diseño estándares de desarrollo asistido por IA para multiplicar velocidad sin perder rigor arquitectónico ni calidad en QA.",
-        bullets: [
-          "Ecosistema compartido de agentes, skills, servidores MCP y memoria persistente",
-          "Flujos guiados por especificaciones, accesibilidad WCAG AA+ y Core Web Vitals",
-        ],
-        stack: ["Agents", "MCP", "Skills", "Spec-Driven", "CI/CD"],
-      },
-    ]
-  : [
-      {
-        id: "sii",
-        label: "01 · Sonda / SII",
-        badge: "Ongoing · Tech Lead",
-        title: "Mission-critical legacy modernization (GESPAD)",
-        summary:
-          "Leading a 3-developer squad modernizing SISPAD into GESPAD for taxpayers (Internet) and tax officials (Intranet).",
-        bullets: [
-          "Frontend architecture in Vue + Vuetify aligned with Spring Boot 4 & Java 25",
-          "Milestone technical design docs + direct coordination with QA, PM & client",
-        ],
-        stack: ["Vue.js", "Vuetify", "Spring Boot 4", "Oracle", "PostgreSQL"],
-      },
-      {
-        id: "scale",
-        label: "02 · Multi-Region",
-        badge: "10+ markets · Production",
-        title: "Regional web ecosystems (GSK & VML)",
-        summary:
-          "Decoupled bilingual (ES/EN) architectures for health portals across CARICAM & Andean Region, plus high-traffic brand campaigns.",
-        bullets: [
-          "Reusable Nuxt SSR components + AdonisJS REST APIs with JWT auth",
-          "Instant-load campaigns shipped with Astro + Tailwind CSS and React",
-        ],
-        stack: ["Nuxt", "Astro", "React", "AdonisJS", "JWT", "MySQL"],
-      },
-      {
-        id: "ai",
-        label: "03 · AI-Native",
-        badge: "Team standard",
-        title: "Agentic engineering in production",
-        summary:
-          "Establishing standardized AI development workflows to multiply delivery velocity without sacrificing architecture or QA rigor.",
-        bullets: [
-          "Shared ecosystem of agents, skills, MCP servers, and persistent memory",
-          "Spec-driven workflows, WCAG AA+ accessibility, and Core Web Vitals",
-        ],
-        stack: ["Agents", "MCP", "Skills", "Spec-Driven", "CI/CD"],
-      },
-    ];
+const { hero } = Astro.props;
 ---
 
-<section id="home" class="hero">
-  <div class="container hero-layout">
-    <div class="hero-copy">
-      <div class="hero-status">
-        <span class="hero-status-dot" aria-hidden="true"></span>
-        <span>{hero.availability}</span>
-      </div>
-
-      <h1 class="hero-title">
-        {isEs ? (
-          <>
-            Lidero <span class="hero-accent">arquitectura web</span> y equipos que entregan en producción.
-          </>
-        ) : (
-          <>
-            Leading <span class="hero-accent">web architecture</span> and teams that ship to production.
-          </>
-        )}
+<section class="hero">
+  <div class="container">
+    <div class="hero__head">
+      <h1 class="hero__title">
+        {hero.headline}<span class="hero__period" aria-hidden="true"></span>
       </h1>
-
-      <p class="hero-lead">
-        {isEs
-          ? "Soy Jean Rodríguez (Santiago, Chile). Más de 5 años construyendo sistemas web críticos — hoy Tech Lead en Sonda (SII) uniendo rigor técnico, entregas predecibles y ecosistemas de IA."
-          : "I'm Jean Rodríguez (Santiago, Chile). 5+ years shipping mission-critical web systems — currently Tech Lead at Sonda (SII), combining architectural rigor, predictable delivery, and AI-native workflows."}
-      </p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">
-          <span>{hero.primaryCta}</span>
-          <Icons name="arrow-up-right" size={18} />
-        </a>
-        <a href="#contact" class="btn btn-secondary">
-          <span>{hero.secondaryCta}</span>
-          <Icons name="mail" size={18} />
-        </a>
-      </div>
-
-      <ul class="hero-socials" aria-label="Social profiles">
-        {
-          socialLinks.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="social-chip"
-                aria-label={item.ariaLabel}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-              >
-                <Icons name={iconMap[item.id]} size={15} />
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <p class="hero__subtitle">{hero.subtitle}</p>
     </div>
 
-    <!-- Dark Tactical Interactive Panel (Warm Terracotta + Cool Slate Contrast) -->
-    <aside class="hero-console" aria-label={isEs ? "Impacto técnico en producción" : "Production technical impact"}>
-      <div class="console-tabs" role="tablist">
-        {
-          tabs.map((tab, i) => (
-            <button
-              type="button"
-              role="tab"
-              class={`console-tab${i === 0 ? " is-active" : ""}`}
-              data-hero-tab={tab.id}
-              aria-selected={i === 0 ? "true" : "false"}
-            >
-              {tab.label}
-            </button>
-          ))
-        }
-      </div>
+    <div class="studio-console" data-studio-console>
+      <div class="oled-screen">
+        <div class="oled-topbar">
+          <span class="oled-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{hero.availability}</span>
+          </span>
+          <span class="mono">
+            <span data-cl-clock>--:--</span> · {hero.location}
+          </span>
+        </div>
 
-      <div class="console-body">
         {
-          tabs.map((tab, i) => (
+          hero.modes.map((mode, idx) => (
             <div
-              class={`console-panel${i === 0 ? " is-active" : ""}`}
+              class="oled-panel"
               role="tabpanel"
-              data-hero-panel={tab.id}
-              hidden={i !== 0}
+              id={`mode-panel-${mode.id}`}
+              aria-labelledby={`mode-tab-${mode.id}`}
+              data-mode-panel={mode.id}
+              hidden={idx !== 0}
             >
-              <span class="console-badge">{tab.badge}</span>
-              <h2 class="console-title">{tab.title}</h2>
-              <p class="console-summary">{tab.summary}</p>
-              <ul class="console-bullets">
-                {tab.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-              <ul class="console-stack" aria-label="Stack">
-                {tab.stack.map((s) => <li>{s}</li>)}
-              </ul>
+              <span class="oled-eyebrow">{mode.eyebrow}</span>
+              <h2 class="oled-title">{mode.title}</h2>
+              <p class="oled-body">{mode.body}</p>
+
+              <div class="oled-grid">
+                {
+                  mode.highlights.map((item) => (
+                    <div class="oled-row">
+                      <span class="oled-row__k">{item.k}</span>
+                      <span class="oled-row__v">{item.v}</span>
+                    </div>
+                  ))
+                }
+              </div>
+
+              {
+                mode.ctaLabel && mode.ctaHref && (
+                  <a class="oled-cta" href={mode.ctaHref}>
+                    {mode.ctaLabel} ↗
+                  </a>
+                )
+              }
             </div>
           ))
         }
       </div>
-    </aside>
+
+      <div class="mode-deck">
+        <span class="mode-deck__hint">{hero.modeHint}</span>
+        <div class="mode-grid" role="tablist" aria-label={hero.modeHint}>
+          {
+            hero.modes.map((mode, idx) => (
+              <button
+                type="button"
+                class="mode-btn"
+                role="tab"
+                id={`mode-tab-${mode.id}`}
+                aria-controls={`mode-panel-${mode.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-mode-btn={mode.id}
+              >
+                <span class="mode-btn__idx">0{idx + 1}</span>
+                <span class="mode-btn__label">{mode.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <script>
-  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-hero-tab]"));
-  const tabPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-panel]"));
+  const consoleEl = document.querySelector<HTMLElement>("[data-studio-console]");
+  if (consoleEl) {
+    const btns = Array.from(consoleEl.querySelectorAll<HTMLButtonElement>("[data-mode-btn]"));
+    const panels = Array.from(consoleEl.querySelectorAll<HTMLElement>("[data-mode-panel]"));
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.heroTab;
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      tabPanels.forEach((panel) => {
-        const match = panel.dataset.heroPanel === target;
-        panel.classList.toggle("is-active", match);
-        panel.hidden = !match;
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.modeBtn;
+        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        panels.forEach((p) => {
+          p.hidden = p.dataset.modePanel !== id;
+        });
       });
     });
-  });
+  }
+
+  // Live Santiago (America/Santiago) clock
+  const updateClocks = () => {
+    const now = new Date();
+    const formatted = new Intl.DateTimeFormat("es-CL", {
+      timeZone: "America/Santiago",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(now);
+    document.querySelectorAll("[data-cl-clock]").forEach((el) => {
+      el.textContent = formatted;
+    });
+  };
+  updateClocks();
+  setInterval(updateClocks, 30000);
 </script>

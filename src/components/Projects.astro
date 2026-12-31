@@ -1,325 +1,144 @@
 ---
-import Icons from "@/components/Icons.astro";
-import type { Locale, PortfolioContent } from "@/data/content";
+import type { PortfolioContent } from "@/data/content";
 import { withBase } from "@/utils/url";
 
 export interface Props {
-  lang: Locale;
   projects: PortfolioContent["projects"];
 }
 
-const { lang, projects } = Astro.props;
-const isEs = lang === "es";
-
-const statusMeta = (item: PortfolioContent["projects"]["items"][number]) => {
-  if (item.links.length > 0) {
-    return {
-      kind: "live",
-      label: isEs ? "En producción · Ver sitio" : "Live in production",
-    };
-  }
-  if (item.id === "sonda-gespad") {
-    return {
-      kind: "ongoing",
-      label: isEs ? "En curso · Código privado (NDA)" : "Ongoing · Private code (NDA)",
-    };
-  }
-  if (item.id === "gsk-ecosystem") {
-    return {
-      kind: "nda",
-      label: isEs ? "En producción · Código privado (NDA)" : "Production · Private code (NDA)",
-    };
-  }
-  return {
-    kind: "completed",
-    label: item.statusBadge || (isEs ? "Campaña finalizada" : "Completed campaign"),
-  };
-};
-
-const sondaNodes = isEs
-  ? [
-      {
-        id: "channels",
-        title: "Canales de Entrada",
-        sub: "Internet + Intranet SII",
-        detail: "Puerta de entrada unificada para contribuyentes externos (Internet) y funcionarios asignados (Intranet).",
-      },
-      {
-        id: "frontend",
-        title: "Frontend Lead",
-        sub: "Vue.js + Vuetify",
-        detail: "Arquitectura modular, librería de componentes internos, documentos de diseño técnico por hito y dirección de 3 devs.",
-      },
-      {
-        id: "backend",
-        title: "Backend & Datos",
-        sub: "Spring Boot 4 · Java 25",
-        detail: "Colaboración directa en contratos REST y persistencia híbrida sobre PostgreSQL y Oracle en transición desde SISPAD.",
-      },
-      {
-        id: "sii",
-        title: "Servicios Core SII",
-        sub: "Trámites · Documental",
-        detail: "Integración con plataformas institucionales de gestión de trámites, repositorio documental y servicios core del SII.",
-      },
-    ]
-  : [
-      {
-        id: "channels",
-        title: "Entry Channels",
-        sub: "Internet + SII Intranet",
-        detail: "Unified entry point for external taxpayers (Internet) and internal SII officials (Intranet).",
-      },
-      {
-        id: "frontend",
-        title: "Frontend Lead",
-        sub: "Vue.js + Vuetify",
-        detail: "Modular frontend architecture, milestone technical design docs, and daily leadership of a 3-developer squad.",
-      },
-      {
-        id: "backend",
-        title: "Backend & Data",
-        sub: "Spring Boot 4 · Java 25",
-        detail: "Close collaboration on REST contracts and hybrid PostgreSQL + Oracle persistence migrating from legacy SISPAD.",
-      },
-      {
-        id: "sii",
-        title: "SII Core Services",
-        sub: "Workflow · Documents",
-        detail: "Integration across institutional case management, document management, and core internal SII platforms.",
-      },
-    ];
-
-const gskNodes = isEs
-  ? [
-      {
-        id: "portals",
-        title: "Portales Multi-País",
-        sub: "10 países CARICAM + 3 Andinos",
-        detail: "Portales informativos de salud con SSR, SEO técnico y soporte bilingüe (ES/EN) compartiendo arquitectura base.",
-      },
-      {
-        id: "api",
-        title: "API Gateway",
-        sub: "AdonisJS REST + JWT",
-        detail: "Servicios backend desacoplados con autenticación JWT, control de roles y contratos compartidos entre mercados.",
-      },
-      {
-        id: "data",
-        title: "Datos & Calendario",
-        sub: "MySQL + Eventos Internos",
-        detail: "Gestión segura de contenido multi-región y calendario interno corporativo sin duplicación de código.",
-      },
-    ]
-  : [
-      {
-        id: "portals",
-        title: "Multi-Country Portals",
-        sub: "10 CARICAM + 3 Andean",
-        detail: "Health portals with SSR, technical SEO, and ES/EN localization sharing a unified component foundation.",
-      },
-      {
-        id: "api",
-        title: "API Gateway",
-        sub: "AdonisJS REST + JWT",
-        detail: "Decoupled REST services with JWT authentication, role-based access, and shared cross-market contracts.",
-      },
-      {
-        id: "data",
-        title: "Data & Calendar",
-        sub: "MySQL + Internal Events",
-        detail: "Secure multi-region content delivery and internal corporate scheduling with minimal code duplication.",
-      },
-    ];
+const { projects } = Astro.props;
+const featured = projects.items.filter((p) => p.featured);
+const compact = projects.items.filter((p) => !p.featured);
 ---
 
-<section id="projects" class="section" aria-labelledby="projects-heading">
+<section id="projects" class="section">
   <div class="container">
     <div class="section-head">
-      <div>
-        <p class="section-kicker">{isEs ? "CASOS DE ESTUDIO" : "CASE STUDIES"}</p>
-        <h2 id="projects-heading" class="section-title">{projects.heading}</h2>
-      </div>
-
-      <div class="filter-group" role="group" aria-label={projects.heading}>
-        {
-          projects.filters.map((filter, index) => (
-            <button
-              type="button"
-              class="filter-pill"
-              data-filter={filter.id}
-              aria-pressed={index === 0 ? "true" : "false"}
-            >
-              {filter.label}
-            </button>
-          ))
-        }
-      </div>
+      <span class="section-kicker section-kicker--emerald">{projects.kicker}</span>
+      <h2 class="section-title">{projects.heading}</h2>
+      <p class="section-subtitle">{projects.subtitle}</p>
     </div>
 
-    <div class="cases-stack">
+    <div class="projects-featured">
       {
-        projects.items.map((item) => {
-          const status = statusMeta(item);
-          const isInteractiveArch = item.visualType !== "screenshot";
-          const nodes = item.visualType === "architecture-sonda" ? sondaNodes : gskNodes;
-
-          return (
-            <article class="case-article" data-categories={item.categories.join(",")}>
-              <div class="case-top">
-                <div class="case-badges">
-                  <span class={`status-pill status-pill--${status.kind}`}>
-                    <span class="status-dot" aria-hidden="true"></span>
-                    {status.label}
-                  </span>
-                  <span class="case-timeframe">{item.role} · {item.timeframe}</span>
-                </div>
-
-                <h3 class="case-heading">{item.name}</h3>
-              </div>
-
-              <div class="case-grid">
-                <!-- Structured 3-Part Narrative (Challenge / Decisions / Impact) -->
-                <div class="case-narrative">
-                  <div class="case-block">
-                    <span class="case-block-label">{projects.labels.challenge}</span>
-                    <p>{item.challenge}</p>
+        featured.map((project) => (
+          <article class="project-card" data-featured-card>
+            {
+              project.layers && (
+                <div class="project-oled">
+                  <div class="layer-tabs" role="tablist" aria-label={project.name}>
+                    {
+                      project.layers.map((layer, idx) => (
+                        <button
+                          type="button"
+                          class="layer-tab"
+                          role="tab"
+                          aria-selected={idx === 0 ? "true" : "false"}
+                          data-layer-btn={layer.id}
+                        >
+                          {layer.name}
+                        </button>
+                      ))
+                    }
                   </div>
-                  <div class="case-block">
-                    <span class="case-block-label">{projects.labels.decisions}</span>
-                    <p>{item.decisions}</p>
-                  </div>
-                  <div class="case-block case-block--impact">
-                    <span class="case-block-label">{projects.labels.impact}</span>
-                    <p>{item.impact}</p>
-                  </div>
-
-                  <div class="case-footer-row">
-                    <ul class="tech-chips" aria-label={item.name}>
-                      {item.tags.map((tag) => <li>{tag}</li>)}
-                    </ul>
-
-                    {item.links.length > 0 && (
-                      <a
-                        href={item.links[0].href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-primary btn-sm"
+                  {
+                    project.layers.map((layer, idx) => (
+                      <div
+                        class="layer-panel"
+                        role="tabpanel"
+                        data-layer-panel={layer.id}
+                        hidden={idx !== 0}
                       >
-                        <span>{item.links[0].label}</span>
-                        <Icons name="arrow-up-right" size={16} />
-                      </a>
-                    )}
-                  </div>
+                        <p class="layer-panel__stack">{layer.stack}</p>
+                        <p class="layer-panel__detail">{layer.detail}</p>
+                      </div>
+                    ))
+                  }
                 </div>
+              )
+            }
 
-                <!-- Visual Column: Interactive Node Architecture OR Framed Screenshot -->
-                <div class="case-visual">
-                  {isInteractiveArch ? (
-                    <div class="node-board" data-node-board>
-                      <div class="node-board-head">
-                        <span class="node-board-tag">
-                          {isEs ? "ARQUITECTURA INTERACTIVA · HAZ CLIC EN UN NODO" : "INTERACTIVE ARCHITECTURE · CLICK ANY NODE"}
-                        </span>
-                      </div>
-
-                      <div class="node-flow" role="tablist">
-                        {
-                          nodes.map((node, idx) => {
-                            const isDefault = idx === (nodes.length === 4 ? 1 : 0);
-                            return (
-                              <>
-                                <button
-                                  type="button"
-                                  role="tab"
-                                  class={`arch-node${isDefault ? " is-selected" : ""}`}
-                                  data-node-btn={node.id}
-                                  aria-selected={isDefault ? "true" : "false"}
-                                >
-                                  <span class="arch-node-index">0{idx + 1}</span>
-                                  <span class="arch-node-title">{node.title}</span>
-                                  <span class="arch-node-sub">{node.sub}</span>
-                                </button>
-                                {idx < nodes.length - 1 && (
-                                  <span class="arch-connector" aria-hidden="true">→</span>
-                                )}
-                              </>
-                            );
-                          })
-                        }
-                      </div>
-
-                      <div class="node-inspector">
-                        {
-                          nodes.map((node, idx) => {
-                            const isDefault = idx === (nodes.length === 4 ? 1 : 0);
-                            return (
-                              <div
-                                class="node-inspector-panel"
-                                data-node-panel={node.id}
-                                hidden={!isDefault}
-                              >
-                                <p class="node-inspector-title">{node.title} — <span>{node.sub}</span></p>
-                                <p class="node-inspector-desc">{node.detail}</p>
-                              </div>
-                            );
-                          })
-                        }
-                      </div>
-                    </div>
-                  ) : (
-                    <div class="case-shot">
-                      <img
-                        src={withBase(item.image || "")}
-                        alt={item.imageAlt}
-                        width="640"
-                        height="400"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  )}
-                </div>
+            <div class="project-head">
+              <div>
+                <h3 class="project-title">{project.name}</h3>
+                <span class="project-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>{project.badge}</span>
+                </span>
               </div>
-            </article>
-          );
-        })
+              <span class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
+                {project.timeframe}
+              </span>
+            </div>
+
+            <p class="project-summary">{project.summary}</p>
+            <div class="tag-row">
+              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="projects-compact">
+      {
+        compact.map((project) => (
+          <article class="project-card">
+            {
+              project.image && (
+                <div class="project-media">
+                  <img
+                    src={withBase(project.image)}
+                    alt={project.imageAlt ?? project.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )
+            }
+
+            <div class="project-head">
+              <div>
+                <h3 class="project-title">{project.name}</h3>
+                <span class="project-badge">{project.badge}</span>
+              </div>
+              {
+                project.href && (
+                  <a
+                    class="project-link-icon"
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.linkLabel ?? "Open"} — ${project.name}`}
+                  >
+                    ↗
+                  </a>
+                )
+              }
+            </div>
+
+            <p class="project-summary">{project.summary}</p>
+            <div class="tag-row">
+              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </article>
+        ))
       }
     </div>
   </div>
 </section>
 
 <script>
-  // Category filter
-  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-pill[data-filter]"));
-  const caseArticles = Array.from(document.querySelectorAll<HTMLElement>(".case-article[data-categories]"));
+  document.querySelectorAll<HTMLElement>("[data-featured-card]").forEach((card) => {
+    const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>("[data-layer-btn]"));
+    const panels = Array.from(card.querySelectorAll<HTMLElement>("[data-layer-panel]"));
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = btn.dataset.filter || "all";
-      filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      caseArticles.forEach((card) => {
-        const cats = (card.dataset.categories || "").split(",");
-        card.hidden = !(selected === "all" || cats.includes(selected));
-      });
-    });
-  });
-
-  // Interactive Architecture Node Boards
-  document.querySelectorAll<HTMLElement>("[data-node-board]").forEach((board) => {
-    const btns = Array.from(board.querySelectorAll<HTMLButtonElement>("[data-node-btn]"));
-    const panels = Array.from(board.querySelectorAll<HTMLElement>("[data-node-panel]"));
-
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.nodeBtn;
-        btns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-selected", active);
-          b.setAttribute("aria-selected", String(active));
-        });
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.layerBtn;
+        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
         panels.forEach((p) => {
-          p.hidden = p.dataset.nodePanel !== target;
+          p.hidden = p.dataset.layerPanel !== id;
         });
       });
     });

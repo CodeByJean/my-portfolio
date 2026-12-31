@@ -1,41 +1,68 @@
 ---
-import type { Locale, PortfolioContent } from "@/data/content";
+import type { PortfolioContent } from "@/data/content";
 
 export interface Props {
-  lang: Locale;
   about: PortfolioContent["about"];
 }
 
-const { lang, about } = Astro.props;
-const isEs = lang === "es";
+const { about } = Astro.props;
 ---
 
-<section id="about" class="section" aria-labelledby="about-heading">
+<section id="about" class="section">
   <div class="container">
     <div class="section-head">
-      <div>
-        <p class="section-kicker">{isEs ? "PERFIL & CAPACIDADES" : "PROFILE & CAPABILITIES"}</p>
-        <h2 id="about-heading" class="section-title">{about.heading}</h2>
-      </div>
+      <span class="section-kicker section-kicker--orange">{about.kicker}</span>
+      <h2 class="section-title">{about.heading}</h2>
+      <p class="section-subtitle">{about.subtitle}</p>
     </div>
 
-    <div class="about-editorial-grid">
-      <div class="about-bio">
+    <div class="bento-grid">
+      <article class="bento-card bento-story">
+        <h3>{about.storyTitle}</h3>
         {about.paragraphs.map((p) => <p>{p}</p>)}
+      </article>
+
+      <div class="bento-meta">
+        <article class="bento-card">
+          <span class="bento-label">{about.locationLabel}</span>
+          <div class="clock-val" data-cl-clock>--:--</div>
+          <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+            {about.locationValue} (UTC-3)
+          </p>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-label">{about.languagesLabel}</span>
+          <p style="font-weight: 600; font-size: 1rem;">{about.languagesValue}</p>
+        </article>
       </div>
 
-      <div class="capabilities-grid">
-        {
-          about.capabilities.map((group) => (
-            <article class="cap-card">
-              <h3 class="cap-title">{group.title}</h3>
-              <ul class="cap-list">
-                {group.items.map((item) => <li>{item}</li>)}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
+      <article class="bento-card bento-timeline">
+        <span class="bento-label">{about.timelineTitle}</span>
+        <div class="timeline-list">
+          {
+            about.timeline.map((item) => (
+              <div class="timeline-row">
+                <span class="timeline-years">{item.years}</span>
+                <span class="timeline-role">
+                  {item.role} · <span style="color: var(--ink-secondary); font-weight: 500;">{item.company}</span>
+                </span>
+                <span class="timeline-note">{item.note}</span>
+              </div>
+            ))
+          }
+        </div>
+      </article>
+
+      <article class="bento-card bento-open">
+        <span class="bento-label">{about.openToLabel}</span>
+        <p style="font-size: 1.2rem; font-weight: 700; color: #ffffff; line-height: 1.3;">
+          {about.openToValue}
+        </p>
+        <a class="oled-cta" href="#contact">
+          {about.openToLabel} ↗
+        </a>
+      </article>
     </div>
   </div>
 </section>

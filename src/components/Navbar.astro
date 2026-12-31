@@ -1,5 +1,4 @@
 ---
-import Icons from "@/components/Icons.astro";
 import type { Locale, PortfolioContent } from "@/data/content";
 import { withBase } from "@/utils/url";
 
@@ -9,128 +8,79 @@ export interface Props {
 }
 
 const { lang, nav } = Astro.props;
-const homeHref = lang === "es" ? withBase("/") : withBase("/en/");
-const esHref = withBase("/");
-const enHref = withBase("/en/");
+const targetLangHref = lang === "es" ? withBase("en/") : withBase("");
+const targetLangLabel = lang === "es" ? "EN" : "ES";
 ---
 
-<header class="navbar">
-  <div class="container navbar-inner">
-    <a class="navbar-brand" href={homeHref} aria-label={nav.homeLabel}>
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">CodeByJean</span>
+<div class="nav-wrap">
+  <header class="pill-nav">
+    <a class="brand" href={lang === "es" ? withBase("") : withBase("en/")} aria-label={nav.homeLabel}>
+      <span class="brand__mark" aria-hidden="true">JR</span>
+      <span>CodeByJean</span>
     </a>
 
-    <nav class="navbar-center" aria-label="Main navigation">
-      <ul class="navbar-links">
+    <nav aria-label="Primary">
+      <ul class="nav-links">
         {
           nav.links.map((link) => (
             <li>
-              <a class="navbar-link" href={link.href} data-nav-id={link.id}>
-                {link.label}
-              </a>
+              <a href={link.href}>{link.label}</a>
             </li>
           ))
         }
       </ul>
     </nav>
 
-    <div class="navbar-right">
-      <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
-        <a
-          href={esHref}
-          class="lang-option"
-          aria-current={lang === "es" ? "true" : undefined}
-        >
-          ES
-        </a>
-        <a
-          href={enHref}
-          class="lang-option"
-          aria-current={lang === "en" ? "true" : undefined}
-        >
-          EN
-        </a>
-      </div>
-
+    <div class="nav-actions">
+      <a class="lang-btn" href={targetLangHref} aria-label={nav.langSwitchLabel}>
+        {targetLangLabel}
+      </a>
+      <a class="nav-cta" href="#contact">{nav.ctaLabel}</a>
       <button
         type="button"
-        class="navbar-toggle"
-        id="mobile-menu-toggle"
+        class="menu-btn"
+        data-menu-btn
         aria-expanded="false"
-        aria-controls="mobile-drawer"
+        aria-controls="mobile-menu"
         aria-label={nav.openMenu}
-        data-open-label={nav.openMenu}
-        data-close-label={nav.closeMenu}
       >
-        <span data-icon="open"><Icons name="menu" size={20} /></span>
-        <span data-icon="close" hidden><Icons name="x" size={20} /></span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 5.5h13M2.5 9h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
       </button>
     </div>
-  </div>
-</header>
+  </header>
+</div>
 
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <ul class="mobile-drawer-links">
-    {
-      nav.links.map((link) => (
-        <li>
-          <a class="mobile-drawer-link" href={link.href}>
-            {link.label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-
-  <div class="lang-switch" role="group" aria-label={nav.langSwitchLabel}>
-    <a href={esHref} class="lang-option" aria-current={lang === "es" ? "true" : undefined}>ES</a>
-    <a href={enHref} class="lang-option" aria-current={lang === "en" ? "true" : undefined}>EN</a>
-  </div>
+<div id="mobile-menu" class="mobile-menu" data-open="false">
+  {
+    nav.links.map((link) => (
+      <a href={link.href} data-mobile-link>
+        {link.label}
+      </a>
+    ))
+  }
+  <a href="#contact" data-mobile-link>{nav.ctaLabel}</a>
 </div>
 
 <script>
-  const toggleBtn = document.getElementById("mobile-menu-toggle");
-  const drawer = document.getElementById("mobile-drawer");
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const menu = document.getElementById("mobile-menu");
 
-  if (toggleBtn && drawer) {
-    const openIcon = toggleBtn.querySelector('[data-icon="open"]');
-    const closeIcon = toggleBtn.querySelector('[data-icon="close"]');
-    const openLabel = toggleBtn.getAttribute("data-open-label") || "Open menu";
-    const closeLabel = toggleBtn.getAttribute("data-close-label") || "Close menu";
-
-    const setMenuOpen = (isOpen: boolean) => {
-      drawer.classList.toggle("is-open", isOpen);
-      drawer.setAttribute("aria-hidden", String(!isOpen));
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
-      toggleBtn.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
-      document.body.style.overflow = isOpen ? "hidden" : "";
-      if (openIcon && closeIcon) {
-        (openIcon as HTMLElement).hidden = isOpen;
-        (closeIcon as HTMLElement).hidden = !isOpen;
-      }
+  if (btn && menu) {
+    const close = () => {
+      menu.dataset.open = "false";
+      btn.setAttribute("aria-expanded", "false");
     };
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 768 && drawer.classList.contains("is-open")) {
-        setMenuOpen(false);
-      }
+    btn.addEventListener("click", () => {
+      const open = menu.dataset.open === "true";
+      menu.dataset.open = open ? "false" : "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
     });
 
-    toggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setMenuOpen(!drawer.classList.contains("is-open"));
-    });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setMenuOpen(false);
-        toggleBtn.focus();
-      }
+    menu.querySelectorAll("[data-mobile-link]").forEach((el) => {
+      el.addEventListener("click", close);
     });
   }
 </script>

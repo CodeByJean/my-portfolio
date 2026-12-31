@@ -1,94 +1,81 @@
 ---
-import type { Locale, PortfolioContent } from "@/data/content";
+import type { PortfolioContent } from "@/data/content";
 
 export interface Props {
-  lang: Locale;
   experience: PortfolioContent["experience"];
 }
 
-const { lang, experience } = Astro.props;
-const isEs = lang === "es";
+const { experience } = Astro.props;
 ---
 
-<section id="experience" class="section section--tinted" aria-labelledby="experience-heading">
+<section id="experience" class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-header">
       <div>
-        <p class="section-kicker">{isEs ? "TRAYECTORIA & LOGROS" : "CAREER TRACK & IMPACT"}</p>
-        <h2 id="experience-heading" class="section-title">{experience.heading}</h2>
+        <h2 class="section-title">{experience.heading}</h2>
+        <p class="section-subtitle">{experience.subtitle}</p>
       </div>
-      <p class="section-sub">{experience.subtitle}</p>
     </div>
 
-    <div class="exp-interactive" data-exp-tabs>
-      <div class="exp-list" role="tablist" aria-label={experience.heading}>
-        {
-          experience.items.map((item, idx) => (
-            <button
-              type="button"
-              role="tab"
-              class={`exp-tab${idx === 0 ? " is-active" : ""}`}
-              data-exp-btn={item.id}
-              aria-selected={idx === 0 ? "true" : "false"}
-            >
-              <span class="exp-tab-years">{item.years}</span>
-              <span class="exp-tab-company">{item.company.replace(/\s*\([^)]*\)/g, "")}</span>
-              <span class="exp-tab-role">{item.position}</span>
-            </button>
-          ))
-        }
-      </div>
+    <div class="ledger" data-ledger>
+      {
+        experience.items.map((item, idx) => {
+          const isOpen = idx === 0;
+          return (
+            <article class="ledger-item">
+              <button
+                type="button"
+                class="ledger-trigger"
+                aria-expanded={isOpen ? "true" : "false"}
+                aria-controls={`exp-${item.id}`}
+                data-ledger-trigger
+                data-expand-label={experience.expandLabel}
+                data-collapse-label={experience.collapseLabel}
+              >
+                <span class="ledger-years">{item.years}</span>
+                <span>
+                  <span class="ledger-role">{item.position}</span>
+                  <span class="ledger-company">{item.company}</span>
+                </span>
+                <span class="ledger-toggle-label" data-ledger-label>
+                  {isOpen ? experience.collapseLabel : experience.expandLabel}
+                </span>
+              </button>
 
-      <div class="exp-detail-wrap">
-        {
-          experience.items.map((item, idx) => (
-            <article
-              class="exp-detail"
-              role="tabpanel"
-              data-exp-panel={item.id}
-              hidden={idx !== 0}
-            >
-              <div class="exp-detail-head">
-                <span class="exp-detail-years">{item.years}</span>
-                <h3 class="exp-detail-title">{item.position}</h3>
-                <p class="exp-detail-company">{item.company}</p>
+              <div id={`exp-${item.id}`} class="ledger-body" hidden={!isOpen}>
+                <p class="ledger-summary">{item.summary}</p>
+                <ul class="ledger-list">
+                  {item.functions.map((fn) => <li>{fn}</li>)}
+                </ul>
+                <div class="tag-row">
+                  {item.tech.map((t) => <span class="tag">{t}</span>)}
+                </div>
               </div>
-
-              <p class="exp-detail-summary">{item.summary}</p>
-
-              <ul class="exp-detail-bullets">
-                {item.functions.map((fn) => <li>{fn}</li>)}
-              </ul>
-
-              <ul class="tech-chips" aria-label={item.company}>
-                {item.tech.map((t) => <li>{t}</li>)}
-              </ul>
             </article>
-          ))
-        }
-      </div>
+          );
+        })
+      }
     </div>
   </div>
 </section>
 
 <script>
-  const expRoot = document.querySelector<HTMLElement>("[data-exp-tabs]");
-  if (expRoot) {
-    const btns = Array.from(expRoot.querySelectorAll<HTMLButtonElement>("[data-exp-btn]"));
-    const panels = Array.from(expRoot.querySelectorAll<HTMLElement>("[data-exp-panel]"));
+  document.querySelectorAll<HTMLButtonElement>("[data-ledger-trigger]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("aria-controls");
+      const panel = targetId ? document.getElementById(targetId) : null;
+      const labelEl = btn.querySelector<HTMLElement>("[data-ledger-label]");
+      if (!panel) return;
 
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.expBtn;
-        btns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.dataset.expPanel !== target;
-        });
-      });
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+      const next = !isOpen;
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      panel.hidden = !next;
+      if (labelEl) {
+        labelEl.textContent = next
+          ? (btn.dataset.collapseLabel ?? "")
+          : (btn.dataset.expandLabel ?? "");
+      }
     });
-  }
+  });
 </script>

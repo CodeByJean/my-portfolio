@@ -1,0 +1,133 @@
+---
+import type { PortfolioContent } from "@/data/content";
+
+export interface Props {
+  stack: PortfolioContent["stack"];
+}
+
+const { stack } = Astro.props;
+const allSkills = stack.categories.flatMap((cat) =>
+  cat.items.map((item) => ({ ...item, categoryId: cat.id }))
+);
+---
+
+<section id="stack" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker section-kicker--blue">{stack.kicker}</span>
+      <h2 class="section-title">{stack.heading}</h2>
+      <p class="section-subtitle">{stack.subtitle}</p>
+    </div>
+
+    <div class="stack-frame" data-stack-frame>
+      <div class="stack-cats" role="tablist" aria-label={stack.heading}>
+        {
+          stack.categories.map((cat, idx) => (
+            <button
+              type="button"
+              class="stack-cat-btn"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-cat-btn={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="stack-workspace">
+        <div>
+          {
+            stack.categories.map((cat, catIdx) => (
+              <div
+                class="skill-list"
+                data-cat-list={cat.id}
+                hidden={catIdx !== 0}
+              >
+                {
+                  cat.items.map((item, itemIdx) => (
+                    <button
+                      type="button"
+                      class="skill-btn"
+                      aria-selected={catIdx === 0 && itemIdx === 0 ? "true" : "false"}
+                      data-skill-btn={item.id}
+                    >
+                      <span>{item.name}</span>
+                      <span class="mono" style="font-size: 0.72rem; opacity: 0.65;">→</span>
+                    </button>
+                  ))
+                }
+              </div>
+            ))
+          }
+        </div>
+
+        <div>
+          {
+            allSkills.map((skill, idx) => (
+              <div
+                class="skill-detail"
+                data-skill-panel={skill.id}
+                hidden={idx !== 0}
+              >
+                <div class="skill-detail__head">
+                  <h3 class="skill-detail__title">{skill.name}</h3>
+                  <span class="skill-detail__since">
+                    {stack.sinceLabel} · {skill.since}
+                  </span>
+                </div>
+                <p class="skill-detail__summary">{skill.summary}</p>
+                <ul class="skill-detail__bullets">
+                  {skill.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+                <div class="skill-pairs">
+                  <span>{stack.pairsLabel}:</span>
+                  {skill.pairsWith.map((p) => <span class="tag">{p}</span>)}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const frame = document.querySelector<HTMLElement>("[data-stack-frame]");
+  if (frame) {
+    const catBtns = Array.from(frame.querySelectorAll<HTMLButtonElement>("[data-cat-btn]"));
+    const catLists = Array.from(frame.querySelectorAll<HTMLElement>("[data-cat-list]"));
+    const skillBtns = Array.from(frame.querySelectorAll<HTMLButtonElement>("[data-skill-btn]"));
+    const skillPanels = Array.from(frame.querySelectorAll<HTMLElement>("[data-skill-panel]"));
+
+    const selectSkill = (skillId: string) => {
+      skillBtns.forEach((b) => b.setAttribute("aria-selected", b.dataset.skillBtn === skillId ? "true" : "false"));
+      skillPanels.forEach((p) => {
+        p.hidden = p.dataset.skillPanel !== skillId;
+      });
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const catId = btn.dataset.catBtn;
+        catBtns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        catLists.forEach((list) => {
+          const match = list.dataset.catList === catId;
+          list.hidden = !match;
+          if (match) {
+            const firstBtn = list.querySelector<HTMLButtonElement>("[data-skill-btn]");
+            if (firstBtn?.dataset.skillBtn) selectSkill(firstBtn.dataset.skillBtn);
+          }
+        });
+      });
+    });
+
+    skillBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.skillBtn) selectSkill(btn.dataset.skillBtn);
+      });
+    });
+  }
+</script>

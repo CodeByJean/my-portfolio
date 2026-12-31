@@ -1,0 +1,95 @@
+---
+import type { PortfolioContent } from "@/data/content";
+
+export interface Props {
+  process: PortfolioContent["process"];
+}
+
+const { process } = Astro.props;
+---
+
+<section id="process" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker section-kicker--violet">{process.kicker}</span>
+      <h2 class="section-title">{process.heading}</h2>
+      <p class="section-subtitle">{process.subtitle}</p>
+    </div>
+
+    <div class="process-window" data-process-window>
+      <div class="process-bar">
+        <div class="window-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="process-tabs" role="tablist" aria-label={process.heading}>
+          {
+            process.phases.map((phase, idx) => (
+              <button
+                type="button"
+                class="process-tab"
+                role="tab"
+                aria-selected={idx === 0 ? "true" : "false"}
+                data-phase-btn={phase.id}
+              >
+                {phase.tabLabel}
+              </button>
+            ))
+          }
+        </div>
+
+        <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">
+          {process.windowTitle}
+        </span>
+      </div>
+
+      <div class="process-body">
+        {
+          process.phases.map((phase, idx) => (
+            <div
+              class="process-panel"
+              role="tabpanel"
+              data-phase-panel={phase.id}
+              hidden={idx !== 0}
+            >
+              <div>
+                <p class="process-tool">{phase.tool}</p>
+                <h3 class="process-headline">{phase.headline}</h3>
+                <p class="process-summary">{phase.summary}</p>
+              </div>
+
+              <div class="process-oled">
+                <ul class="process-list">
+                  {phase.deliverables.map((item) => <li>{item}</li>)}
+                </ul>
+                <div class="process-metric">
+                  {phase.metricLabel}: <strong>{phase.metricValue}</strong>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const win = document.querySelector<HTMLElement>("[data-process-window]");
+  if (win) {
+    const btns = Array.from(win.querySelectorAll<HTMLButtonElement>("[data-phase-btn]"));
+    const panels = Array.from(win.querySelectorAll<HTMLElement>("[data-phase-panel]"));
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.phaseBtn;
+        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        panels.forEach((p) => {
+          p.hidden = p.dataset.phasePanel !== id;
+        });
+      });
+    });
+  }
+</script>

@@ -1,59 +1,80 @@
 export type Locale = "es" | "en";
 
-export type ProjectCategory = "all" | "architecture" | "frontend" | "fullstack";
-
 export interface SocialLinkItem {
   id: "linkedin" | "github" | "getonboard" | "email";
   label: string;
+  handle: string;
   href: string;
   ariaLabel: string;
   external: boolean;
 }
 
-export interface ProjectLink {
-  label: string;
-  href: string;
-  variant: "primary" | "secondary";
+export interface ArchitectureLayer {
+  id: string;
+  name: string;
+  stack: string;
+  detail: string;
 }
 
 export interface ProjectCaseStudy {
   id: string;
   name: string;
   featured?: boolean;
-  visualType: "architecture-sonda" | "architecture-gsk" | "screenshot";
-  image?: string;
-  imageAlt: string;
+  badge: string;
   role: string;
   timeframe: string;
-  categories: Exclude<ProjectCategory, "all">[];
-  challenge: string;
-  decisions: string;
+  summary: string;
   impact: string;
   tags: string[];
-  statusBadge?: string;
-  links: ProjectLink[];
+  image?: string;
+  imageAlt?: string;
+  layers?: ArchitectureLayer[];
+  href?: string;
+  linkLabel?: string;
 }
 
-export interface LeadershipPillar {
-  icon: "layers" | "users" | "compass" | "zap";
-  title: string;
+export interface ProcessPhase {
+  id: string;
+  tabLabel: string;
+  tool: string;
+  headline: string;
+  summary: string;
+  deliverables: string[];
+  metricLabel: string;
+  metricValue: string;
+}
+
+export interface SkillItem {
+  id: string;
+  name: string;
+  since: string;
   summary: string;
   bullets: string[];
+  pairsWith: string[];
 }
 
-export interface ExperienceEntry {
+export interface SkillCategory {
   id: string;
-  position: string;
-  company: string;
-  years: string;
-  summary: string;
-  functions: string[];
-  tech: string[];
+  label: string;
+  items: SkillItem[];
 }
 
-export interface CapabilityGroup {
+export interface TimelineItem {
+  years: string;
+  role: string;
+  company: string;
+  note: string;
+}
+
+export interface HeroMode {
+  id: string;
+  label: string;
+  eyebrow: string;
   title: string;
-  items: string[];
+  body: string;
+  highlights: { k: string; v: string }[];
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export interface PortfolioContent {
@@ -69,72 +90,71 @@ export interface PortfolioContent {
     skipToContent: string;
     openMenu: string;
     closeMenu: string;
-    links: { href: string; label: string; id: string }[];
+    ctaLabel: string;
     langSwitchLabel: string;
+    links: { id: string; href: string; label: string }[];
   };
   hero: {
+    headline: string;
+    subtitle: string;
     availability: string;
-    eyebrow: string;
-    titleStart: string;
-    titleHighlight: string;
-    titleEnd: string;
-    description: string;
-    primaryCta: string;
-    secondaryCta: string;
-    metrics: { value: string; label: string; detail: string }[];
+    location: string;
+    modeHint: string;
+    modes: HeroMode[];
   };
   projects: {
-    eyebrow: string;
+    kicker: string;
     heading: string;
     subtitle: string;
-    filters: { id: ProjectCategory; label: string }[];
-    labels: {
-      role: string;
-      challenge: string;
-      decisions: string;
-      impact: string;
-      sondaBadge: string;
-      sondaTitle: string;
-      sondaSubtitle: string;
-      gskBadge: string;
-      gskTitle: string;
-      gskSubtitle: string;
-    };
+    layerHint: string;
     items: ProjectCaseStudy[];
   };
-  leadership: {
-    eyebrow: string;
+  process: {
+    kicker: string;
     heading: string;
     subtitle: string;
-    pillars: LeadershipPillar[];
+    windowTitle: string;
+    phases: ProcessPhase[];
   };
-  experience: {
-    eyebrow: string;
+  stack: {
+    kicker: string;
     heading: string;
     subtitle: string;
-    items: ExperienceEntry[];
+    sinceLabel: string;
+    pairsLabel: string;
+    categories: SkillCategory[];
   };
   about: {
-    eyebrow: string;
+    kicker: string;
     heading: string;
+    subtitle: string;
+    storyTitle: string;
     paragraphs: string[];
-    capabilitiesHeading: string;
-    capabilities: CapabilityGroup[];
+    locationLabel: string;
+    locationValue: string;
+    languagesLabel: string;
+    languagesValue: string;
+    timelineTitle: string;
+    timeline: TimelineItem[];
+    openToLabel: string;
+    openToValue: string;
   };
   contact: {
-    eyebrow: string;
+    kicker: string;
     heading: string;
-    description: string;
-    locationBadge: string;
+    subtitle: string;
+    composerTitle: string;
+    composerPlaceholder: string;
+    sendLabel: string;
+    quickPrompts: string[];
+    whereTitle: string;
     email: string;
     copyLabel: string;
     copiedLabel: string;
-    emailCta: string;
   };
   footer: {
-    tagline: string;
-    builtWith: string;
-    backToTop: string;
+    credit: string;
+    colophon: string;
   };
   socialLinks: SocialLinkItem[];
 }
@@ -144,834 +164,1016 @@ const EMAIL = "codebyjean@gmail.com";
 export const content: Record<Locale, PortfolioContent> = {
   es: {
     meta: {
-      title: "Jean Rodríguez | Frontend Lead & Tech Lead",
+      title: "Jean Rodríguez — Frontend Lead & Tech Lead",
       description:
-        "Frontend Lead & Tech Lead con más de 5 años de experiencia liderando arquitectura web, modernización de sistemas legacy en Sonda (SII) y entregas digitales multi-región.",
+        "Frontend Lead & Tech Lead con más de 5 años en producción. Arquitectura web, modernización de sistemas críticos en Sonda (SII) y entregas multi-región.",
       keywords:
-        "frontend lead, tech lead, arquitectura frontend, liderazgo técnico, Sonda, SII, GESPAD, Vue, Vuetify, Spring Boot, React, Astro, Chile, remoto",
+        "frontend lead, tech lead, arquitectura frontend, Sonda, SII, GESPAD, Vue, Nuxt, React, Astro, Spring Boot, Chile, remoto",
       ogLocale: "es_CL",
       jobTitle: "Frontend Lead & Tech Lead",
     },
     nav: {
-      homeLabel: "CodeByJean — Volver al inicio",
-      skipToContent: "Saltar al contenido principal",
-      openMenu: "Abrir menú de navegación",
-      closeMenu: "Cerrar menú de navegación",
-      langSwitchLabel: "Selector de idioma",
+      homeLabel: "CodeByJean — Inicio",
+      skipToContent: "Saltar al contenido",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
+      ctaLabel: "Hablemos",
+      langSwitchLabel: "Cambiar a inglés",
       links: [
-        { id: "about", href: "#about", label: "Sobre mí" },
-        { id: "experience", href: "#experience", label: "Trayectoria" },
         { id: "projects", href: "#projects", label: "Proyectos" },
-        { id: "contact", href: "#contact", label: "Contacto" },
+        { id: "process", href: "#process", label: "Proceso" },
+        { id: "stack", href: "#stack", label: "Stack" },
+        { id: "about", href: "#about", label: "Sobre mí" },
       ],
     },
     hero: {
-      availability: "Abierto a oportunidades · Frontend Lead / Tech Lead · Remoto",
-      eyebrow: "JEAN RODRÍGUEZ · SANTIAGO, CHILE",
-      titleStart: "Transformo objetivos de negocio en ",
-      titleHighlight: "arquitectura web y equipos",
-      titleEnd: " de alto rendimiento.",
-      description:
-        "Más de 5 años construyendo plataformas en producción. Actualmente lidero técnicamente en Sonda un equipo de 3 desarrolladores en la modernización de un sistema crítico para el SII (GESPAD), definiendo diseño por hito, coordinando QA, tomando decisiones clave con JP y gestionando expectativas con cliente.",
-      primaryCta: "Ver casos de estudio",
-      secondaryCta: "Contactar",
-      metrics: [
+      headline: "Software liderado con criterio hasta el último detalle",
+      subtitle:
+        "Jean Rodríguez — Frontend Lead & Tech Lead. Arquitectura web escalable, equipos alineados y entregas reales en producción.",
+      availability: "Disponible · Remoto / Híbrido",
+      location: "Santiago, CL",
+      modeHint: "Selecciona un modo",
+      modes: [
         {
-          value: "5+ años",
-          label: "Trayectoria en producción",
-          detail: "Sector público crítico (SII), agencia internacional y consultoría.",
+          id: "intro",
+          label: "Inicio",
+          eyebrow: "PERFIL ACTIVO",
+          title: "Jean Rodríguez · Frontend Lead & Tech Lead",
+          body: "Más de 5 años construyendo plataformas en producción. Hoy lidero técnicamente un equipo de 3 devs en Sonda modernizando un sistema crítico del SII.",
+          highlights: [
+            { k: "Experiencia", v: "5+ años en producción" },
+            { k: "Rol actual", v: "Líder Técnico · Sonda (SII)" },
+            { k: "Foco", v: "Arquitectura Frontend & AI-Native" },
+          ],
+          ctaLabel: "Ver proyectos",
+          ctaHref: "#projects",
         },
         {
-          value: "Tech Lead",
-          label: "Liderazgo técnico actual",
-          detail: "Liderando equipo de 3 devs en Sonda (diseño por hito, QA y JP).",
+          id: "work",
+          label: "Proyectos",
+          eyebrow: "EN PRODUCCIÓN",
+          title: "Sistemas críticos y portales multi-país",
+          body: "Desde la modernización de SISPAD a GESPAD para el SII (Internet + Intranet) hasta el ecosistema digital de GSK en más de 10 mercados.",
+          highlights: [
+            { k: "GESPAD (SII)", v: "Vue · Vuetify · Spring Boot 4 · Oracle" },
+            { k: "GSK (10+ países)", v: "Nuxt · AdonisJS · JWT · i18n" },
+            { k: "Campañas", v: "VML Academy · Reebok · Activia" },
+          ],
+          ctaLabel: "Inspeccionar casos",
+          ctaHref: "#projects",
         },
         {
-          value: "10+ mercados",
-          label: "Plataformas multi-región",
-          detail: "Portales bilingües y despliegues regionales (GSK).",
+          id: "process",
+          label: "Proceso",
+          eyebrow: "MÉTODO DE LIDERAZGO",
+          title: "Diseño técnico por hito, QA y cliente alineados",
+          body: "Redacto documentos de diseño por hito, coordino QA, tomo decisiones críticas junto al JP y estandarizo flujos de trabajo AI-Native para el equipo.",
+          highlights: [
+            { k: "Diseño", v: "Contratos UI/API claros antes de codear" },
+            { k: "Calidad", v: "Dirección técnica de QA y criterios WCAG" },
+            { k: "IA en equipo", v: "Agentes, Skills, MCP y memoria compartida" },
+          ],
+          ctaLabel: "Ver proceso",
+          ctaHref: "#process",
         },
         {
-          value: "AI-Native",
-          label: "Ecosistema agéntico",
-          detail: "Estándares de IA para equipos: agentes, skills, MCP y memoria compartida.",
+          id: "stack",
+          label: "Stack",
+          eyebrow: "HERRAMIENTAS",
+          title: "Frontend moderno con base Full Stack sólida",
+          body: "Domino el ecosistema Vue/Nuxt, React/Next y Astro, con criterio real en backend (Spring Boot, AdonisJS, Laravel) y bases de datos.",
+          highlights: [
+            { k: "Frontend", v: "Vue · Nuxt · React · Astro · TypeScript" },
+            { k: "Backend", v: "Spring Boot 4 · AdonisJS · Laravel" },
+            { k: "Datos", v: "PostgreSQL · Oracle · MySQL · MongoDB" },
+          ],
+          ctaLabel: "Explorar stack",
+          ctaHref: "#stack",
+        },
+        {
+          id: "journey",
+          label: "Trayectoria",
+          eyebrow: "2017 — 2026",
+          title: "Evolución de I+D a Liderazgo Técnico",
+          body: "Casi una década resolviendo problemas reales: infraestructura Linux, desarrollo Full Stack en agencia internacional y hoy dirección técnica en sector público crítico.",
+          highlights: [
+            { k: "2026 — Hoy", v: "Líder Técnico · Sonda (SII)" },
+            { k: "2020 — 2025", v: "Referente Técnico · VML Chile" },
+            { k: "2017 — 2020", v: "I+D & Full Stack Freelance" },
+          ],
+          ctaLabel: "Ver sobre mí",
+          ctaHref: "#about",
+        },
+        {
+          id: "contact",
+          label: "Contacto",
+          eyebrow: "DISPONIBLE",
+          title: "Abierto a roles de Frontend Lead / Tech Lead",
+          body: "Disponible para equipos remotos o híbridos desde Santiago, Chile (UTC-3). Respuesta directa por correo o LinkedIn.",
+          highlights: [
+            { k: "Correo", v: EMAIL },
+            { k: "Zona horaria", v: "Santiago, CL (UTC-3)" },
+            { k: "Modalidad", v: "Remoto / Híbrido" },
+          ],
+          ctaLabel: "Escribir ahora",
+          ctaHref: "#contact",
         },
       ],
     },
     projects: {
-      eyebrow: "01 / CASOS DE ESTUDIO",
-      heading: "Proyectos donde lideré arquitectura y entrega",
+      kicker: "TRABAJO SELECCIONADO",
+      heading: "Proyectos donde lideré arquitectura y entrega.",
       subtitle:
-        "Selección enfocada en liderazgo técnico, decisiones de arquitectura y soluciones en producción.",
-      filters: [
-        { id: "all", label: "Todos" },
-        { id: "architecture", label: "Arquitectura & Liderazgo" },
-        { id: "frontend", label: "Frontend & Performance" },
-        { id: "fullstack", label: "Full Stack" },
-      ],
-      labels: {
-        role: "Rol",
-        challenge: "Reto",
-        decisions: "Decisiones técnicas y liderazgo",
-        impact: "Impacto",
-        sondaBadge: "Proyecto insignia actual · Sector público crítico",
-        sondaTitle: "GESPAD — Modernización de SISPAD (Sonda · SII)",
-        sondaSubtitle: "Puerta de entrada para contribuyentes (Internet) y funcionarios (Intranet)",
-        gskBadge: "Arquitectura multi-región · 10+ países",
-        gskTitle: "Ecosistema Digital GSK (CARICAM · Región Andina · Calendar)",
-        gskSubtitle: "Arquitectura desacoplada Nuxt + AdonisJS + JWT",
-      },
+        "Sistemas críticos en producción, portales regionales y experiencias web de alto rendimiento.",
+      layerHint: "Toca una capa para inspeccionar",
       items: [
         {
           id: "sonda-gespad",
-          name: "GESPAD — Modernización de Sistema Legacy (Sonda · SII)",
+          name: "GESPAD — Modernización SII",
           featured: true,
-          visualType: "architecture-sonda",
-          imageAlt: "Diagrama de arquitectura de GESPAD para Internet e Intranet sobre Vue, Spring Boot, PostgreSQL y Oracle",
-          role: "Líder Técnico (Proyecto GESPAD)",
-          timeframe: "Sonda · En curso",
-          categories: ["architecture", "frontend", "fullstack"],
-          challenge:
-            "Modernizar el sistema legacy SISPAD hacia GESPAD (Gestión de Peticiones Administrativas) para el Servicio de Impuestos Internos (SII), operando como puerta de entrada tanto para contribuyentes (Internet) como para funcionarios asignados (Intranet).",
-          decisions:
-            "Lidero un equipo de 3 personas asumiendo la arquitectura frontend en Vue + Vuetify y colaborando activamente con el backend (Spring Boot 4, Java 25, PostgreSQL y Oracle) e integraciones con múltiples servicios core del SII (gestión de trámites, gestión documental y plataformas internas). Redacto los documentos de diseño técnico de cada hito, dirijo la coordinación con QA y actores del proyecto, tomo decisiones críticas de implementación junto al JP, llevo la comunicación directa con el cliente y lidero la adopción de un ecosistema agéntico estandarizado (agentes, skills, MCP y memoria compartida) para multiplicar la productividad.",
+          badge: "EN CURSO · NDA",
+          role: "Líder Técnico (3 devs)",
+          timeframe: "Sonda · 2026",
+          summary:
+            "Modernización del sistema legacy SISPAD hacia GESPAD para el Servicio de Impuestos Internos, operando en Internet (contribuyentes) e Intranet (funcionarios).",
           impact:
-            "Entregas por hito alineadas a alcance, reducción de riesgos técnicos en la transición del legacy y coordinación fluida entre cliente, JP, QA y desarrollo.",
+            "Entregas por hito alineadas a alcance y coordinación fluida entre cliente, JP, QA y desarrollo.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
-          statusBadge: "En curso · Código privado (NDA)",
-          links: [],
+          layers: [
+            {
+              id: "ui",
+              name: "Portales Internet & Intranet",
+              stack: "Vue.js · Vuetify · TypeScript",
+              detail:
+                "Arquitectura frontend compartida para contribuyentes y funcionarios, con componentes reutilizables y validación estricta.",
+            },
+            {
+              id: "core",
+              name: "Backend & Servicios Core SII",
+              stack: "Spring Boot 4 · Java 25 · PostgreSQL · Oracle",
+              detail:
+                "Contratos API e integración directa con servicios transversales de trámites y gestión documental del SII.",
+            },
+            {
+              id: "lead",
+              name: "Diseño por Hito & AI-Native",
+              stack: "Design Docs · QA · JP · Agentes/MCP",
+              detail:
+                "Documentación técnica por hito, dirección de QA, negociación con cliente y flujo agéntico estandarizado para la célula.",
+            },
+          ],
         },
         {
           id: "gsk-ecosystem",
-          name: "Ecosistema GSK — Portales de Salud Multi-País & Calendario Interno",
-          featured: false,
-          visualType: "architecture-gsk",
-          imageAlt: "Diagrama de arquitectura multi-región para el ecosistema GSK",
-          role: "Referente Técnico & Desarrollador Full Stack",
-          timeframe: "VML Chile",
-          categories: ["architecture", "frontend", "fullstack"],
-          challenge:
-            "Desplegar portales informativos de salud y herramientas internas para múltiples mercados de Latinoamérica y el Caribe (10 países en CARICAM y 3 en Región Andina) con soporte bilingüe (ES/EN) y gestión segura de eventos internos.",
-          decisions:
-            "Consolidé una arquitectura modular en Vue/Nuxt orientada a SEO/SSR e i18n, conectada a APIs REST en AdonisJS con autenticación JWT y MySQL, estandarizando componentes reutilizables entre mercados.",
+          name: "Ecosistema Digital GSK",
+          featured: true,
+          badge: "PRODUCCIÓN · NDA",
+          role: "Referente Técnico & Full Stack",
+          timeframe: "VML Chile · 10+ países",
+          summary:
+            "Portales informativos de salud y calendario interno para 10+ mercados de CARICAM y Región Andina con soporte bilingüe ES/EN.",
           impact:
-            "Unificación tecnológica en 10+ países, menor duplicación de código entre portales regionales y operación segura de calendarios internos.",
+            "Base tecnológica unificada en 10+ países, menor duplicación de código y operación segura de eventos.",
           tags: ["Vue.js", "Nuxt", "AdonisJS", "JWT", "MySQL", "i18n ES/EN"],
-          statusBadge: "Código privado · NDA",
-          links: [],
+          layers: [
+            {
+              id: "ssr",
+              name: "Portales Multi-País SSR",
+              stack: "Vue.js · Nuxt · i18n",
+              detail:
+                "Núcleo modular orientado a SEO/SSR para desplegar portales regionales en 10 países de CARICAM y 3 de Región Andina.",
+            },
+            {
+              id: "api",
+              name: "API REST & Calendario JWT",
+              stack: "AdonisJS · JWT · MySQL",
+              detail:
+                "Servicios desacoplados con autenticación JWT para contenidos regionales y gestión segura de eventos internos.",
+            },
+          ],
         },
         {
           id: "vml-academy",
           name: "VML Academy",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_vml_academy.webp",
-          imageAlt: "Captura del sitio web VML Academy",
-          role: "Frontend & Full Stack Developer",
+          badge: "EN PRODUCCIÓN",
+          role: "Full Stack Developer",
           timeframe: "VML Chile",
-          categories: ["frontend", "fullstack"],
-          challenge:
-            "Crear la plataforma digital del programa de formación de VML Chile para postulaciones de estudiantes universitarios y jóvenes profesionales.",
-          decisions:
-            "Implementé la interfaz en React con persistencia en MongoDB y despliegue continuo en Vercel, priorizando claridad del flujo de postulación y estabilidad en picos de tráfico.",
-          impact:
-            "Plataforma activa en producción para captación y gestión de nuevas generaciones de talento digital.",
-          tags: ["React", "JavaScript", "CSS", "MongoDB", "Vercel"],
-          links: [
-            {
-              label: "Ver en producción",
-              href: "https://www.vmlacademy.cl/",
-              variant: "primary",
-            },
-          ],
+          summary:
+            "Plataforma de postulaciones para el programa de formación de talento digital de VML Chile.",
+          impact: "Flujo estable en picos de tráfico universitario.",
+          tags: ["React", "MongoDB", "Vercel"],
+          image: "images/screenshots/screenshot_vml_academy.webp",
+          imageAlt: "Captura de VML Academy",
+          href: "https://www.vmlacademy.cl/",
+          linkLabel: "Visitar sitio",
         },
         {
           id: "reebok-lollapalooza",
           name: "Reebok Lollapalooza",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
-          imageAlt: "Captura de la landing page Reebok Lollapalooza",
-          role: "Lead Frontend Implementation",
+          badge: "CAMPAÑA",
+          role: "Lead Frontend",
           timeframe: "VML Chile",
-          categories: ["frontend", "architecture"],
-          challenge:
-            "Lanzar una experiencia promocional de alto impacto visual y carga ultrarrápida para campaña masiva de Lollapalooza en tiempo acotado.",
-          decisions:
-            "Elegí Astro + Tailwind CSS para entregar HTML estático con mínimo JavaScript en cliente, asegurando tiempos de carga inmediatos desde dispositivos móviles.",
-          impact:
-            "Entrega puntual para campaña masiva con alta fluidez móvil y excelente rendimiento percibido.",
-          tags: ["Astro", "Tailwind CSS", "JavaScript"],
-          statusBadge: "Campaña finalizada",
-          links: [],
+          summary:
+            "Landing promocional de carga ultrarrápida para campaña masiva con Astro y mínimo JS en cliente.",
+          impact: "Carga inmediata en dispositivos móviles.",
+          tags: ["Astro", "Tailwind CSS", "JS"],
+          image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
+          imageAlt: "Captura de Reebok Lollapalooza",
         },
         {
           id: "activia-bienestar",
           name: "Activia — Test de Bienestar",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_test_bienestar_activia.webp",
-          imageAlt: "Captura del Test de Bienestar para Activia",
+          badge: "EN PRODUCCIÓN",
           role: "Full Stack Developer",
           timeframe: "VML Chile",
-          categories: ["fullstack", "frontend"],
-          challenge:
-            "Construir un test interactivo de hábitos de bienestar conectado a almacenamiento confiable de respuestas y resultados personalizados.",
-          decisions:
-            "Diseñé el flujo paso a paso en JavaScript nativo optimizado integrado con una API ligera en PHP + Slim Framework y MySQL.",
-          impact:
-            "Experiencia interactiva estable en campaña nacional sin sobrecarga de dependencias externas.",
-          tags: ["JavaScript", "PHP", "Slim Framework", "MySQL", "HTML/CSS"],
-          links: [
+          summary:
+            "Test interactivo paso a paso en JS nativo conectado a una API ligera en PHP + Slim y MySQL.",
+          impact: "Campaña nacional estable sin dependencias pesadas.",
+          tags: ["JavaScript", "PHP", "Slim", "MySQL"],
+          image: "images/screenshots/screenshot_test_bienestar_activia.webp",
+          imageAlt: "Captura de Activia Test de Bienestar",
+          href: "https://www.activiachile.cl/evalua-tu-flora/test.html",
+          linkLabel: "Visitar sitio",
+        },
+      ],
+    },
+    process: {
+      kicker: "CÓMO TRABAJO",
+      heading: "De requerimiento complejo a software predecible.",
+      subtitle:
+        "Un proceso probado en sistemas críticos donde arquitectura, equipo y negocio hablan el mismo idioma.",
+      windowTitle: "workflow — GESPAD / Producción",
+      phases: [
+        {
+          id: "arch",
+          tabLabel: "01 Arquitectura",
+          tool: "Design Docs · Contratos",
+          headline: "Definir contratos antes de escribir código",
+          summary:
+            "Cada hito arranca con un documento de diseño técnico claro: límites de componentes, contratos API con backend y riesgos identificados temprano.",
+          deliverables: [
+            "Documento de diseño técnico por hito aprobado con JP",
+            "Contratos claros entre UI, estado y servicios backend",
+            "Prevención de deuda técnica y estándares WCAG / CWV",
+          ],
+          metricLabel: "Foco",
+          metricValue: "Cero ambigüedad técnica al iniciar sprint",
+        },
+        {
+          id: "lead",
+          tabLabel: "02 Liderazgo & QA",
+          tool: "Célula · QA · Cliente",
+          headline: "Desbloquear al equipo y proteger el alcance",
+          summary:
+            "Dirección técnica diaria de desarrolladores, code reviews constructivos, acompañamiento directo a QA y negociación transparente con el cliente.",
+          deliverables: [
+            "Code reviews enfocados en arquitectura y legibilidad",
+            "Validación temprana de casos borde junto a QA",
+            "Comunicación directa con cliente y JP para reducir riesgos",
+          ],
+          metricLabel: "Resultado",
+          metricValue: "Hitos entregados sin sorpresas en certificación",
+        },
+        {
+          id: "ai",
+          tabLabel: "03 Flujo AI-Native",
+          tool: "Agentes · Skills · MCP",
+          headline: "Multiplicar velocidad sin perder rigor",
+          summary:
+            "Diseño estándares de ingeniería asistida por IA para equipos: agentes especializados, skills, servidores MCP y memoria compartida guiada por specs.",
+          deliverables: [
+            "Ecosistema compartido de agentes, skills y reglas de proyecto",
+            "Memoria persistente para decisiones de arquitectura",
+            "Mentoría práctica para que la IA amplifique criterio humano",
+          ],
+          metricLabel: "Impacto",
+          metricValue: "Mayor velocidad con calidad auditada",
+        },
+      ],
+    },
+    stack: {
+      kicker: "STACK & CAPACIDADES",
+      heading: "Las herramientas en las que confío en producción.",
+      subtitle:
+        "Selecciona una categoría y explora cada capacidad con contexto real de uso.",
+      sinceLabel: "En producción",
+      pairsLabel: "Se combina con",
+      categories: [
+        {
+          id: "frontend",
+          label: "Frontend",
+          items: [
             {
-              label: "Ver en producción",
-              href: "https://www.activiachile.cl/evalua-tu-flora/test.html",
-              variant: "primary",
+              id: "vue",
+              name: "Vue.js & Nuxt",
+              since: "2021 — Hoy",
+              summary:
+                "Mi stack principal para aplicaciones complejas, portales SSR multi-región y modernización de sistemas críticos.",
+              bullets: [
+                "Arquitectura frontend de GESPAD (Vue + Vuetify) para Internet e Intranet del SII.",
+                "Portales multi-país en Nuxt con SEO/SSR e i18n para 10+ mercados de GSK.",
+                "Sistemas de componentes reutilizables y formularios complejos validados.",
+              ],
+              pairsWith: ["TypeScript", "Vuetify", "Spring Boot", "AdonisJS"],
+            },
+            {
+              id: "astro",
+              name: "Astro",
+              since: "2023 — Hoy",
+              summary:
+                "Arquitectura orientada a contenido y performance extremo con cero sobrecarga innecesaria de JavaScript.",
+              bullets: [
+                "Campañas masivas como Reebok Lollapalooza con carga instantánea móvil.",
+                "Arquitectura de islas, HTML semántico y Core Web Vitals al máximo.",
+                "Este mismo portfolio corre en Astro 5 puro (0 KB React runtime).",
+              ],
+              pairsWith: ["CSS Architecture", "TypeScript", "Tailwind CSS"],
+            },
+            {
+              id: "react",
+              name: "React & Next.js",
+              since: "2021 — Hoy",
+              summary:
+                "Construcción de interfaces interactivas, plataformas de postulación y aplicaciones SPA/SSR escalables.",
+              bullets: [
+                "Plataforma VML Academy en producción sobre React + MongoDB + Vercel.",
+                "Patrones container-presentational, composición limpia y accesibilidad.",
+                "Integración fluida con APIs REST y despliegues continuos.",
+              ],
+              pairsWith: ["TypeScript", "Next.js", "Vercel", "MongoDB"],
+            },
+          ],
+        },
+        {
+          id: "backend",
+          label: "Backend",
+          items: [
+            {
+              id: "spring",
+              name: "Spring Boot 4 & Java 25",
+              since: "2026 — Hoy",
+              summary:
+                "Colaboración directa en backend empresarial, contratos API e integración con bases de datos corporativas.",
+              bullets: [
+                "Integración con servicios core del SII (trámites y gestión documental).",
+                "Trabajo conjunto sobre PostgreSQL y Oracle en modernización legacy.",
+                "Alineación de contratos DTO/API para desbloquear entregas frontend.",
+              ],
+              pairsWith: ["PostgreSQL", "Oracle", "Vue.js"],
+            },
+            {
+              id: "node-php",
+              name: "AdonisJS & Laravel",
+              since: "2019 — Hoy",
+              summary:
+                "APIs REST seguras, autenticación JWT y servicios backend pragmáticos en Node.js y PHP.",
+              bullets: [
+                "Backend de portales y calendario interno GSK con AdonisJS + JWT + MySQL.",
+                "APIs ligeras en PHP/Slim y plataformas completas en Laravel.",
+                "Modelado relacional, seguridad y despliegue en producción.",
+              ],
+              pairsWith: ["MySQL", "JWT", "Nuxt", "Linux"],
+            },
+          ],
+        },
+        {
+          id: "leadership",
+          label: "Liderazgo",
+          items: [
+            {
+              id: "tech-lead",
+              name: "Dirección Técnica & JP",
+              since: "2024 — Hoy",
+              summary:
+                "Puente real entre negocio, Jefatura de Proyecto, QA y equipo de ingeniería.",
+              bullets: [
+                "Liderazgo actual de célula de 3 desarrolladores en Sonda (GESPAD).",
+                "Autoría de documentos de diseño técnico por hito.",
+                "Negociación constructiva con cliente para gestionar expectativas y riesgos.",
+              ],
+              pairsWith: ["QA", "Design Docs", "Mentoría"],
+            },
+            {
+              id: "qa-mentoring",
+              name: "Mentoría & Calidad",
+              since: "2022 — Hoy",
+              summary:
+                "Elevar el estándar del equipo con revisiones útiles, criterios claros y cero ego.",
+              bullets: [
+                "Code reviews orientados a arquitectura, mantenibilidad y accesibilidad.",
+                "Coordinación directa con QA para validar criterios de aceptación.",
+                "Acompañamiento diario para destrabar bloqueos técnicos.",
+              ],
+              pairsWith: ["WCAG AA+", "Core Web Vitals", "Git"],
+            },
+          ],
+        },
+        {
+          id: "ai",
+          label: "AI-Native",
+          items: [
+            {
+              id: "agentic",
+              name: "Ecosistemas Agénticos",
+              since: "2025 — Hoy",
+              summary:
+                "Estandarización de flujos de desarrollo con IA para equipos de ingeniería reales.",
+              bullets: [
+                "Configuración de agentes, skills, plugins y servidores MCP compartidos.",
+                "Memoria persistente de decisiones técnicas para mantener contexto entre sesiones.",
+                "Capacitación práctica para multiplicar productividad sin perder control arquitectónico.",
+              ],
+              pairsWith: ["MCP", "Specs", "Code Review"],
             },
           ],
         },
       ],
     },
-    leadership: {
-      eyebrow: "02 / PROPUESTA DE LIDERAZGO",
-      heading: "Cómo aporto valor como Frontend Lead / Tech Lead",
-      subtitle:
-        "Más allá de escribir código, mi foco es multiplicar la efectividad del equipo, alinear al cliente y reducir la fricción técnica.",
-      pillars: [
-        {
-          icon: "layers",
-          title: "Arquitectura Frontend & Diseño Técnico",
-          summary:
-            "Elaboración de documentos de diseño técnico por hito, estándares de componentes compartidos y alineación directa con la arquitectura backend.",
-          bullets: [
-            "Definición de contratos claros entre UI, estado y servicios/APIs.",
-            "Selección pragmática del stack y prevención temprana de deuda técnica.",
-          ],
-        },
-        {
-          icon: "users",
-          title: "Liderazgo de Equipo & Coordinación QA",
-          summary:
-            "Dirección técnica cotidiana de células de desarrollo, articulando el trabajo entre desarrolladores, QA y distintos actores del proyecto.",
-          bullets: [
-            "Code reviews constructivos, desbloqueo técnico diario y mentoría cercana.",
-            "Acompañamiento a QA para validar criterios de aceptación y casos borde.",
-          ],
-        },
-        {
-          icon: "compass",
-          title: "Gestión con JP & Negociación con Cliente",
-          summary:
-            "Comunicación activa, colaborativa y constructiva con cliente y Jefatura de Proyecto para negociar expectativas y minimizar riesgos.",
-          bullets: [
-            "Toma de decisiones críticas de implementación con respaldo total del JP.",
-            "Traducción de requerimientos complejos en hitos alcanzables y predecibles.",
-          ],
-        },
-        {
-          icon: "zap",
-          title: "Ingeniería Agéntica & Adopción de IA en Equipos",
-          summary:
-            "Diseño de estándares y ecosistemas de desarrollo con IA para multiplicar la velocidad de entrega sin sacrificar arquitectura, performance ni accesibilidad.",
-          bullets: [
-            "Estandarización de memoria compartida, agentes, skills, plugins y servidores MCP para equipos.",
-            "Capacitación y mentoría práctica para guiar a desarrolladores en flujos guiados por specs, Core Web Vitals y calidad en producción.",
-          ],
-        },
-      ],
-    },
-    experience: {
-      eyebrow: "03 / TRAYECTORIA",
-      heading: "Experiencia laboral",
-      subtitle:
-        "Evolución desde ingeniería I+D y Full Stack hasta liderazgo técnico en modernizaciones de alto impacto.",
-      items: [
-        {
-          id: "sonda",
-          position: "Desarrollador de Software · Líder Técnico (Proyecto GESPAD)",
-          company: "Sonda (Cliente: SII — Servicio de Impuestos Internos)",
-          years: "Enero 2026 — Actualidad",
-          summary:
-            "Modernización del sistema legacy SISPAD hacia GESPAD (Gestión de Peticiones Administrativas), puerta de entrada para contribuyentes vía Internet y funcionarios vía Intranet.",
-          functions: [
-            "Liderazgo técnico de un equipo de 3 personas en el proyecto GESPAD, tomando decisiones críticas de implementación junto al Jefe de Proyecto (JP).",
-            "Responsable principal de la arquitectura y desarrollo frontend (Vue + Vuetify), colaborando activamente con backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) para cumplir los alcances de cada hito.",
-            "Colaboración directa en integraciones con múltiples servicios core del SII (gestión de trámites, gestión documental y ecosistemas internos).",
-            "Creación del documento de diseño técnico para cada hito y dirección técnica de QA y actores involucrados en el proyecto.",
-            "Definición de un ecosistema estándar de desarrollo agéntico con IA (memoria compartida, agentes, skills, plugins y MCP), guiando al equipo para multiplicar la productividad manteniendo rigor técnico.",
-            "Comunicación activa, colaborativa y constructiva con el cliente para alcanzar acuerdos, negociar expectativas y minimizar riesgos.",
-          ],
-          tech: [
-            "Vue.js",
-            "Vuetify",
-            "Spring Boot 4",
-            "Java 25",
-            "PostgreSQL",
-            "Oracle",
-          ],
-        },
-        {
-          id: "vml-chile",
-          position: "Desarrollador Full Stack & Referente Técnico",
-          company: "VML Chile",
-          years: "Diciembre 2020 — Julio 2025",
-          summary:
-            "Más de 4 años y medio en agencia digital desarrollando e impulsando técnicamente plataformas web y campañas para marcas de alto alcance.",
-          functions: [
-            "Liderazgo técnico y autogestión de proyectos web de pequeña y mediana escala, coordinando decisiones de arquitectura y tiempos de entrega.",
-            "Diseño y desarrollo de arquitecturas frontend modernas con Astro, Tailwind CSS, Vue/Nuxt y React.",
-            "Implementación de servicios backend y APIs REST seguras con AdonisJS, PHP, Laravel y Slim Framework.",
-            "Colaboración directa con equipos multidisciplinarios (UX/UI, QA, cuentas y producto) bajo metodologías ágiles.",
-          ],
-          tech: [
-            "Astro",
-            "React",
-            "Vue.js / Nuxt",
-            "Tailwind CSS",
-            "JavaScript",
-            "AdonisJS",
-            "PHP / Laravel",
-            "Slim Framework",
-          ],
-        },
-        {
-          id: "psicologia-chile",
-          position: "Desarrollador Full Stack Freelance",
-          company: "Psicología Chile",
-          years: "Junio 2020 — Diciembre 2020",
-          summary:
-            "Modernización de plataforma de salud digital enfocada en reservas y consultas psicológicas online.",
-          functions: [
-            "Evolución y mantenimiento del sistema de agendamiento y sesiones online en producción.",
-            "Desarrollo de nuevas funcionalidades orientadas a reducir fricción de reserva y mejorar el rendimiento.",
-            "Creación de landing page optimizada para conectar tráfico orgánico con el flujo de agendamiento.",
-          ],
-          tech: ["PHP", "Laravel", "JavaScript", "HTML", "CSS"],
-        },
-        {
-          id: "kuantum",
-          position: "Desarrollador Full Stack Freelance",
-          company: "Kuantum",
-          years: "Agosto 2019 — Mayo 2020",
-          summary:
-            "Desarrollo de software a medida para clientes corporativos y entidades gubernamentales.",
-          functions: [
-            "Diseño y desarrollo de dashboards analíticos para visualización de datos de medidores inteligentes.",
-            "Construcción de aplicaciones de gestión y filtrado avanzado de catálogos entre usuarios y vendedores.",
-          ],
-          tech: ["PHP", "Laravel", "JavaScript", "MySQL", "HTML", "CSS"],
-        },
-        {
-          id: "america-veintiuno",
-          position: "Ingeniero de Investigación y Desarrollo",
-          company: "América Veintiuno",
-          years: "Marzo 2017 — Junio 2019",
-          summary:
-            "Base sólida en infraestructura Linux, evaluación tecnológica e implementación de soluciones open source.",
-          functions: [
-            "Investigación, evaluación e implementación de herramientas open source adaptadas a requerimientos de negocio.",
-            "Configuración y personalización de plataformas de gestión de proyectos y seguimiento de tickets/bugs.",
-          ],
-          tech: ["PHP", "Laravel", "Linux", "MySQL", "Apache"],
-        },
-      ],
-    },
     about: {
-      eyebrow: "04 / PERFIL & STACK",
-      heading: "Sobre mí y capacidades técnicas",
+      kicker: "SOBRE MÍ",
+      heading: "Ingeniería con criterio y vocación de equipo.",
+      subtitle:
+        "Autodidacta, pragmático y obsesionado con que el software funcione bien para las personas que lo usan y las que lo mantienen.",
+      storyTitle: "Dónde se cruzan arquitectura y liderazgo.",
       paragraphs: [
-        "Soy Jean Rodríguez, ingeniero de software autodidacta con más de 5 años de trayectoria en producción. Actualmente en Sonda lidero técnicamente un equipo de 3 desarrolladores en la modernización de SISPAD hacia GESPAD para el SII, combinando arquitectura frontend, documentación técnica por hito, coordinación con QA y relación directa con cliente junto al JP.",
-        "Busco dar el salto formal hacia una posición de Frontend Lead o Tech Lead donde pueda consolidar estas responsabilidades: definir arquitectura escalable, elevar los estándares de ingeniería y construir acuerdos técnicos sólidos entre negocio, producto y equipo.",
+        "Empecé en I+D y servidores Linux, pasé más de 4 años construyendo plataformas multi-país en agencia internacional y hoy lidero técnicamente la modernización de un sistema crítico en Sonda para el SII.",
+        "Busco roles de Frontend Lead o Tech Lead donde pueda definir arquitectura clara, elevar el estándar técnico del equipo y construir acuerdos reales entre producto y negocio.",
       ],
-      capabilitiesHeading: "Mapa de capacidades",
-      capabilities: [
-        {
-          title: "Frontend & Arquitectura",
-          items: [
-            "Vue.js, Vuetify, Nuxt, React, Next.js, Astro",
-            "TypeScript, JavaScript ES+, HTML5 semántico",
-            "Tailwind CSS, Design Systems, CSS Architecture",
-            "Core Web Vitals, SSR/SSG, Accesibilidad (WCAG)",
-          ],
-        },
-        {
-          title: "Backend & Datos",
-          items: [
-            "Spring Boot 4, Java 25, Node.js, AdonisJS",
-            "APIs REST, JWT Auth, PHP (Laravel, Slim)",
-            "PostgreSQL, Oracle, MySQL, MongoDB",
-            "Linux, Apache, Vercel, GitHub Actions CI/CD",
-          ],
-        },
-        {
-          title: "Liderazgo & Delivery",
-          items: [
-            "Liderazgo de células técnicas y mentoría",
-            "Documentos de diseño técnico por hito",
-            "Ecosistema de IA para equipos (agentes, skills, plugins, MCP y memoria compartida)",
-            "Coordinación de QA, JP y stakeholders",
-            "Negociación de expectativas y gestión de riesgos",
-          ],
-        },
+      locationLabel: "Ubicación",
+      locationValue: "Santiago, Chile",
+      languagesLabel: "Idiomas",
+      languagesValue: "Español (Nativo) · Inglés (Profesional)",
+      timelineTitle: "Recorrido",
+      timeline: [
+        { years: "2026 — Hoy", role: "Líder Técnico", company: "Sonda (SII)", note: "Célula de 3 devs · GESPAD" },
+        { years: "2020 — 2025", role: "Referente Técnico & Full Stack", company: "VML Chile", note: "GSK 10+ países · Campañas" },
+        { years: "2019 — 2020", role: "Full Stack Freelance", company: "Psicología Chile & Kuantum", note: "Salud digital & Dashboards" },
+        { years: "2017 — 2019", role: "Ingeniero de I+D", company: "América Veintiuno", note: "Linux · Open Source" },
       ],
+      openToLabel: "Disponible para",
+      openToValue: "Frontend Lead / Tech Lead · Remoto o Híbrido",
     },
     contact: {
-      eyebrow: "05 / CONTACTO",
-      heading: "¿Buscas un Frontend Lead o Tech Lead para tu equipo?",
-      description:
-        "Estoy abierto a conversar sobre oportunidades remotas o híbridas donde pueda liderar arquitectura frontend, ordenar procesos técnicos y potenciar equipos de desarrollo.",
-      locationBadge: "Santiago, Chile (UTC-3) · Remoto / Híbrido",
+      kicker: "CONTACTO",
+      heading: "Escríbeme directo.",
+      subtitle:
+        "¿Buscas un Frontend Lead o Tech Lead para ordenar arquitectura y acelerar tu equipo? Conversemos.",
+      composerTitle: "Mensaje rápido a Jean",
+      composerPlaceholder: "Cuéntame sobre el rol o proyecto...",
+      sendLabel: "Abrir correo",
+      quickPrompts: [
+        "Buscamos Frontend Lead / Tech Lead",
+        "Hablemos 15 min esta semana",
+        "Tengo un proyecto de arquitectura web",
+      ],
+      whereTitle: "DÓNDE ENCONTRARME",
       email: EMAIL,
-      copyLabel: "Copiar correo",
-      copiedLabel: "¡Correo copiado!",
-      emailCta: "Enviar correo",
+      copyLabel: "Copiar",
+      copiedLabel: "Copiado",
     },
     footer: {
-      tagline: "Frontend Lead & Tech Lead · Arquitectura Web & Liderazgo Técnico",
-      builtWith: "Construido con Astro puro (0 KB React runtime).",
-      backToTop: "Volver arriba",
+      credit: "Construido en Astro 5 puro (0 KB React runtime) · Santiago, Chile",
+      colophon: "CODEBYJEAN · 2026",
     },
     socialLinks: [
       {
         id: "linkedin",
         label: "LinkedIn",
+        handle: "/in/codebyjean",
         href: "https://www.linkedin.com/in/codebyjean/",
-        ariaLabel: "Perfil de LinkedIn (se abre en una nueva pestaña)",
+        ariaLabel: "LinkedIn (nueva pestaña)",
         external: true,
       },
       {
         id: "github",
         label: "GitHub",
+        handle: "@CodeByJean",
         href: "https://github.com/CodeByJean",
-        ariaLabel: "Perfil de GitHub (se abre en una nueva pestaña)",
+        ariaLabel: "GitHub (nueva pestaña)",
         external: true,
       },
       {
         id: "getonboard",
         label: "Get on Board",
+        handle: "jean-rodriguez",
         href: "https://www.getonbrd.com/p/jean-rodriguez-4634",
-        ariaLabel: "Perfil de Get on Board (se abre en una nueva pestaña)",
+        ariaLabel: "Get on Board (nueva pestaña)",
         external: true,
       },
       {
         id: "email",
         label: "Email",
+        handle: EMAIL,
         href: `mailto:${EMAIL}`,
-        ariaLabel: "Enviar correo electrónico a Jean Rodríguez",
+        ariaLabel: "Enviar correo a Jean Rodríguez",
         external: false,
       },
     ],
   },
   en: {
     meta: {
-      title: "Jean Rodríguez | Frontend Lead & Tech Lead",
+      title: "Jean Rodríguez — Frontend Lead & Tech Lead",
       description:
-        "Frontend Lead & Tech Lead with 5+ years of experience leading web architecture, legacy system modernization at Sonda (SII), and multi-region digital deliveries.",
+        "Frontend Lead & Tech Lead with 5+ years in production. Web architecture, mission-critical modernization at Sonda (SII), and multi-region deliveries.",
       keywords:
-        "frontend lead, tech lead, frontend architecture, technical leadership, Sonda, SII, GESPAD, Vue, Vuetify, Spring Boot, React, Astro, Chile, remote",
+        "frontend lead, tech lead, frontend architecture, Sonda, SII, GESPAD, Vue, Nuxt, React, Astro, Spring Boot, Chile, remote",
       ogLocale: "en_US",
       jobTitle: "Frontend Lead & Tech Lead",
     },
     nav: {
-      homeLabel: "CodeByJean — Back to top",
-      skipToContent: "Skip to main content",
-      openMenu: "Open navigation menu",
-      closeMenu: "Close navigation menu",
-      langSwitchLabel: "Language switcher",
+      homeLabel: "CodeByJean — Home",
+      skipToContent: "Skip to content",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      ctaLabel: "Say hello",
+      langSwitchLabel: "Switch to Spanish",
       links: [
-        { id: "about", href: "#about", label: "About" },
-        { id: "experience", href: "#experience", label: "Work" },
         { id: "projects", href: "#projects", label: "Projects" },
-        { id: "contact", href: "#contact", label: "Contacts" },
+        { id: "process", href: "#process", label: "Process" },
+        { id: "stack", href: "#stack", label: "Stack" },
+        { id: "about", href: "#about", label: "About" },
       ],
     },
     hero: {
-      availability: "Open to opportunities · Frontend Lead / Tech Lead · Remote",
-      eyebrow: "JEAN RODRÍGUEZ · SANTIAGO, CHILE",
-      titleStart: "Turning business goals into ",
-      titleHighlight: "scalable web architecture & high-performing",
-      titleEnd: " teams.",
-      description:
-        "5+ years shipping production web platforms. Currently serving as Tech Lead on the GESPAD project at Sonda for a 3-developer team modernizing a mission-critical public system for Chile's IRS (SII), authoring milestone design docs, directing QA, making critical decisions with the PM, and managing client expectations.",
-      primaryCta: "Explore case studies",
-      secondaryCta: "Get in touch",
-      metrics: [
+      headline: "Software led with craft down to the last detail",
+      subtitle:
+        "Jean Rodríguez — Frontend Lead & Tech Lead. Scalable web architecture, aligned squads, and real production delivery.",
+      availability: "Available · Remote / Hybrid",
+      location: "Santiago, CL",
+      modeHint: "Select a mode",
+      modes: [
         {
-          value: "5+ years",
-          label: "Production experience",
-          detail: "Mission-critical public sector (SII), global agency & consulting.",
+          id: "intro",
+          label: "Intro",
+          eyebrow: "ACTIVE PROFILE",
+          title: "Jean Rodríguez · Frontend Lead & Tech Lead",
+          body: "5+ years shipping production web platforms. Currently leading a 3-developer squad at Sonda modernizing a mission-critical system for Chile's IRS (SII).",
+          highlights: [
+            { k: "Experience", v: "5+ years in production" },
+            { k: "Current role", v: "Tech Lead · Sonda (SII)" },
+            { k: "Focus", v: "Frontend Architecture & AI-Native" },
+          ],
+          ctaLabel: "View projects",
+          ctaHref: "#projects",
         },
         {
-          value: "Tech Lead",
-          label: "Current project leadership",
-          detail: "Leading a 3-dev team at Sonda (milestone specs, QA & PM).",
+          id: "work",
+          label: "Projects",
+          eyebrow: "IN PRODUCTION",
+          title: "Mission-critical systems & multi-country portals",
+          body: "From modernizing SISPAD into GESPAD for Chile's SII (Internet + Intranet) to powering GSK's digital ecosystem across 10+ markets.",
+          highlights: [
+            { k: "GESPAD (SII)", v: "Vue · Vuetify · Spring Boot 4 · Oracle" },
+            { k: "GSK (10+ markets)", v: "Nuxt · AdonisJS · JWT · i18n" },
+            { k: "Campaigns", v: "VML Academy · Reebok · Activia" },
+          ],
+          ctaLabel: "Inspect work",
+          ctaHref: "#projects",
         },
         {
-          value: "10+ markets",
-          label: "Multi-region platforms",
-          detail: "Bilingual portals and regional rollouts (GSK).",
+          id: "process",
+          label: "Process",
+          eyebrow: "LEADERSHIP METHOD",
+          title: "Milestone design docs, QA & client alignment",
+          body: "I author milestone technical design docs, direct QA, make critical calls alongside the PM, and standardize AI-Native workflows for the team.",
+          highlights: [
+            { k: "Design", v: "Clear UI/API contracts before coding" },
+            { k: "Quality", v: "QA direction & WCAG standards" },
+            { k: "Team AI", v: "Agents, Skills, MCP & shared memory" },
+          ],
+          ctaLabel: "See process",
+          ctaHref: "#process",
         },
         {
-          value: "AI-Native",
-          label: "Agentic ecosystem",
-          detail: "Team AI standards: agents, skills, MCP & shared memory.",
+          id: "stack",
+          label: "Stack",
+          eyebrow: "TOOLKIT",
+          title: "Modern frontend backed by Full Stack depth",
+          body: "Deep hands-on experience in Vue/Nuxt, React/Next, and Astro, paired with real backend fluency (Spring Boot, AdonisJS, Laravel).",
+          highlights: [
+            { k: "Frontend", v: "Vue · Nuxt · React · Astro · TypeScript" },
+            { k: "Backend", v: "Spring Boot 4 · AdonisJS · Laravel" },
+            { k: "Data", v: "PostgreSQL · Oracle · MySQL · MongoDB" },
+          ],
+          ctaLabel: "Explore stack",
+          ctaHref: "#stack",
+        },
+        {
+          id: "journey",
+          label: "Journey",
+          eyebrow: "2017 — 2026",
+          title: "From R&D Engineer to Technical Leadership",
+          body: "Nearly a decade solving real engineering problems: Linux infrastructure, global agency platforms, and mission-critical public-sector modernization.",
+          highlights: [
+            { k: "2026 — Now", v: "Tech Lead · Sonda (SII)" },
+            { k: "2020 — 2025", v: "Technical Lead · VML Chile" },
+            { k: "2017 — 2020", v: "R&D & Full Stack Freelance" },
+          ],
+          ctaLabel: "Read about me",
+          ctaHref: "#about",
+        },
+        {
+          id: "contact",
+          label: "Contact",
+          eyebrow: "AVAILABLE",
+          title: "Open to Frontend Lead / Tech Lead roles",
+          body: "Available for remote or hybrid teams from Santiago, Chile (UTC-3). Direct response via email or LinkedIn.",
+          highlights: [
+            { k: "Email", v: EMAIL },
+            { k: "Timezone", v: "Santiago, CL (UTC-3)" },
+            { k: "Setup", v: "Remote / Hybrid" },
+          ],
+          ctaLabel: "Write now",
+          ctaHref: "#contact",
         },
       ],
     },
     projects: {
-      eyebrow: "01 / CASE STUDIES",
-      heading: "Selected work where I led architecture & delivery",
+      kicker: "SELECTED WORK",
+      heading: "Projects where I led architecture and delivery.",
       subtitle:
-        "Case studies focused on technical leadership, architectural trade-offs, and production impact.",
-      filters: [
-        { id: "all", label: "All" },
-        { id: "architecture", label: "Architecture & Lead" },
-        { id: "frontend", label: "Frontend & Performance" },
-        { id: "fullstack", label: "Full Stack" },
-      ],
-      labels: {
-        role: "Role",
-        challenge: "Challenge",
-        decisions: "Technical & leadership decisions",
-        impact: "Impact",
-        sondaBadge: "Current Flagship Project · Mission-critical public sector",
-        sondaTitle: "GESPAD — SISPAD Legacy Modernization (Sonda · SII)",
-        sondaSubtitle: "Unified entry point for taxpayers (Internet) & tax officials (Intranet)",
-        gskBadge: "Multi-region architecture · 10+ countries",
-        gskTitle: "GSK Digital Ecosystem (CARICAM · Andean Region · Calendar)",
-        gskSubtitle: "Decoupled Nuxt + AdonisJS + JWT architecture",
-      },
+        "Mission-critical systems in production, regional portals, and high-performance web experiences.",
+      layerHint: "Tap a layer to inspect",
       items: [
         {
           id: "sonda-gespad",
-          name: "GESPAD — Legacy System Modernization (Sonda · SII)",
+          name: "GESPAD — SII Modernization",
           featured: true,
-          visualType: "architecture-sonda",
-          imageAlt: "GESPAD architecture diagram for Internet and Intranet on Vue, Spring Boot, PostgreSQL and Oracle",
-          role: "Tech Lead (GESPAD Project)",
-          timeframe: "Sonda · Ongoing",
-          categories: ["architecture", "frontend", "fullstack"],
-          challenge:
-            "Modernize the legacy SISPAD system into GESPAD (Administrative Requests Management) for Chile's Internal Revenue Service (SII), serving as the core entry point for taxpayers over the Internet and assigned officials via Intranet.",
-          decisions:
-            "Leading a 3-engineer team while owning frontend architecture (Vue + Vuetify) and collaborating closely with backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) and integrations across multiple core SII services (case/workflow management, document management, and internal institutional platforms). I author technical design documents for each milestone, direct QA and project stakeholders, make critical implementation decisions alongside the PM, manage client expectations, and drive an internal agentic AI standard (agents, skills, MCP & shared memory) to multiply delivery velocity.",
+          badge: "IN PROGRESS · NDA",
+          role: "Tech Lead (3 devs)",
+          timeframe: "Sonda · 2026",
+          summary:
+            "Modernizing the legacy SISPAD platform into GESPAD for Chile's IRS (SII), serving both Internet (taxpayers) and Intranet (officers) portals.",
           impact:
-            "On-scope milestone execution, reduced technical risk during legacy transition, and tight alignment across client, PM, QA, and engineering.",
+            "Scope-aligned milestone deliveries and smooth alignment across client, PM, QA, and engineering.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
-          statusBadge: "Ongoing · Private code (NDA)",
-          links: [],
+          layers: [
+            {
+              id: "ui",
+              name: "Internet & Intranet Portals",
+              stack: "Vue.js · Vuetify · TypeScript",
+              detail:
+                "Shared frontend architecture powering taxpayer and internal officer portals with reusable components and strict validation.",
+            },
+            {
+              id: "core",
+              name: "Backend & SII Core Services",
+              stack: "Spring Boot 4 · Java 25 · PostgreSQL · Oracle",
+              detail:
+                "API contracts and direct integration with core SII case-management and document services.",
+            },
+            {
+              id: "lead",
+              name: "Milestone Design & AI-Native",
+              stack: "Design Docs · QA · PM · Agents/MCP",
+              detail:
+                "Milestone technical design docs, QA direction, client negotiation, and standardized agentic workflows for the squad.",
+            },
+          ],
         },
         {
           id: "gsk-ecosystem",
-          name: "GSK Ecosystem — Multi-Country Health Portals & Internal Calendar",
-          featured: false,
-          visualType: "architecture-gsk",
-          imageAlt: "Multi-region architecture diagram for the GSK digital ecosystem",
-          role: "Technical Lead & Full Stack Developer",
-          timeframe: "VML Chile",
-          categories: ["architecture", "frontend", "fullstack"],
-          challenge:
-            "Ship patient health portals and internal scheduling tools across Latin America & the Caribbean (10 countries in CARICAM and 3 in the Andean region) with ES/EN localization and secure event management.",
-          decisions:
-            "Standardized a modular Vue/Nuxt architecture for SEO/SSR and i18n portals paired with AdonisJS REST APIs, JWT authentication, and MySQL, maximizing component reuse across markets.",
+          name: "GSK Digital Ecosystem",
+          featured: true,
+          badge: "BUILT & SHIPPED · NDA",
+          role: "Technical Lead & Full Stack",
+          timeframe: "VML Chile · 10+ countries",
+          summary:
+            "Health information portals and internal event calendar across 10+ CARICAM and Andean markets with full ES/EN bilingual support.",
           impact:
-            "Unified technical foundation across 10+ countries, reduced cross-market code duplication, and secured internal event operations.",
+            "Unified tech foundation across 10+ countries, lower code duplication, and secure event operations.",
           tags: ["Vue.js", "Nuxt", "AdonisJS", "JWT", "MySQL", "i18n ES/EN"],
-          statusBadge: "Private code · NDA",
-          links: [],
+          layers: [
+            {
+              id: "ssr",
+              name: "Multi-Country SSR Portals",
+              stack: "Vue.js · Nuxt · i18n",
+              detail:
+                "Modular SEO/SSR core powering regional portals across 10 CARICAM countries and 3 Andean markets.",
+            },
+            {
+              id: "api",
+              name: "REST API & JWT Calendar",
+              stack: "AdonisJS · JWT · MySQL",
+              detail:
+                "Decoupled services with JWT authentication managing regional content and secure internal event calendars.",
+            },
+          ],
         },
         {
           id: "vml-academy",
           name: "VML Academy",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_vml_academy.webp",
-          imageAlt: "Screenshot of VML Academy web application",
-          role: "Frontend & Full Stack Developer",
+          badge: "BUILT & SHIPPED",
+          role: "Full Stack Developer",
           timeframe: "VML Chile",
-          categories: ["frontend", "fullstack"],
-          challenge:
-            "Build the digital platform for VML Chile's training program to handle applications from university students and young professionals.",
-          decisions:
-            "Implemented the React frontend backed by MongoDB and deployed on Vercel, focusing on application flow clarity and stability during traffic spikes.",
-          impact:
-            "Production platform actively supporting talent intake and onboarding for new digital cohorts.",
-          tags: ["React", "JavaScript", "CSS", "MongoDB", "Vercel"],
-          links: [
-            {
-              label: "Live site",
-              href: "https://www.vmlacademy.cl/",
-              variant: "primary",
-            },
-          ],
+          summary:
+            "Application platform for VML Chile's digital talent program built with React and MongoDB.",
+          impact: "Reliable flow during university traffic peaks.",
+          tags: ["React", "MongoDB", "Vercel"],
+          image: "images/screenshots/screenshot_vml_academy.webp",
+          imageAlt: "Screenshot of VML Academy",
+          href: "https://www.vmlacademy.cl/",
+          linkLabel: "Visit live",
         },
         {
           id: "reebok-lollapalooza",
           name: "Reebok Lollapalooza",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
-          imageAlt: "Screenshot of Reebok Lollapalooza campaign landing page",
-          role: "Lead Frontend Implementation",
+          badge: "CAMPAIGN",
+          role: "Lead Frontend",
           timeframe: "VML Chile",
-          categories: ["frontend", "architecture"],
-          challenge:
-            "Launch a high-impact promotional campaign page for Lollapalooza under tight agency timelines with instant mobile load times.",
-          decisions:
-            "Selected Astro + Tailwind CSS to deliver static HTML with minimal client-side JavaScript, ensuring fast rendering on mobile networks.",
-          impact:
-            "On-time campaign launch with smooth mobile responsiveness and strong perceived performance.",
-          tags: ["Astro", "Tailwind CSS", "JavaScript"],
-          statusBadge: "Completed campaign",
-          links: [],
+          summary:
+            "Ultra-fast festival promotional landing built with Astro and minimal client JavaScript.",
+          impact: "Instant mobile load performance.",
+          tags: ["Astro", "Tailwind CSS", "JS"],
+          image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
+          imageAlt: "Screenshot of Reebok Lollapalooza",
         },
         {
           id: "activia-bienestar",
-          name: "Activia — Wellness Assessment",
-          visualType: "screenshot",
-          image: "images/screenshots/screenshot_test_bienestar_activia.webp",
-          imageAlt: "Screenshot of Activia interactive wellness test",
+          name: "Activia — Wellness Test",
+          badge: "BUILT & SHIPPED",
           role: "Full Stack Developer",
           timeframe: "VML Chile",
-          categories: ["fullstack", "frontend"],
-          challenge:
-            "Build an interactive wellness assessment with personalized results and reliable response persistence for a national brand campaign.",
-          decisions:
-            "Engineered a lightweight multi-step vanilla JavaScript UI connected to a PHP Slim Framework API and MySQL database.",
-          impact:
-            "Reliable national campaign experience with zero unnecessary frontend framework overhead.",
-          tags: ["JavaScript", "PHP", "Slim Framework", "MySQL", "HTML/CSS"],
-          links: [
+          summary:
+            "Step-by-step interactive test in vanilla JS connected to a lightweight PHP + Slim & MySQL API.",
+          impact: "Stable nationwide campaign with zero heavy dependencies.",
+          tags: ["JavaScript", "PHP", "Slim", "MySQL"],
+          image: "images/screenshots/screenshot_test_bienestar_activia.webp",
+          imageAlt: "Screenshot of Activia Wellness Test",
+          href: "https://www.activiachile.cl/evalua-tu-flora/test.html",
+          linkLabel: "Visit live",
+        },
+      ],
+    },
+    process: {
+      kicker: "HOW I WORK",
+      heading: "From complex requirements to predictable software.",
+      subtitle:
+        "A battle-tested method for mission-critical systems where architecture, squad, and business speak one language.",
+      windowTitle: "workflow — GESPAD / Production",
+      phases: [
+        {
+          id: "arch",
+          tabLabel: "01 Architecture",
+          tool: "Design Docs · Contracts",
+          headline: "Define contracts before writing code",
+          summary:
+            "Every milestone starts with a clear technical design document: component boundaries, backend API contracts, and risks surfaced early.",
+          deliverables: [
+            "Milestone technical design doc aligned with PM",
+            "Clear contracts across UI, state, and backend services",
+            "Early technical-debt prevention & WCAG / CWV standards",
+          ],
+          metricLabel: "Focus",
+          metricValue: "Zero technical ambiguity at sprint kickoff",
+        },
+        {
+          id: "lead",
+          tabLabel: "02 Leadership & QA",
+          tool: "Squad · QA · Client",
+          headline: "Unblock the squad and protect scope",
+          summary:
+            "Daily technical leadership, constructive code reviews, hands-on QA coordination, and transparent negotiation with the client.",
+          deliverables: [
+            "Architecture-first code reviews and daily mentoring",
+            "Early edge-case validation alongside QA",
+            "Direct client & PM communication to minimize risks",
+          ],
+          metricLabel: "Outcome",
+          metricValue: "Predictable milestones without certification surprises",
+        },
+        {
+          id: "ai",
+          tabLabel: "03 AI-Native Flow",
+          tool: "Agents · Skills · MCP",
+          headline: "Multiply velocity without losing rigor",
+          summary:
+            "Standardizing AI-assisted engineering for real squads: specialized agents, skills, MCP servers, and spec-driven shared memory.",
+          deliverables: [
+            "Shared ecosystem of agents, skills, and project rules",
+            "Persistent architectural memory across sessions",
+            "Hands-on mentoring so AI amplifies human judgment",
+          ],
+          metricLabel: "Impact",
+          metricValue: "Higher delivery speed with audited quality",
+        },
+      ],
+    },
+    stack: {
+      kicker: "STACK & CAPABILITIES",
+      heading: "The tools I rely on in production.",
+      subtitle:
+        "Pick a category and inspect each capability with real production context.",
+      sinceLabel: "In production",
+      pairsLabel: "Pairs with",
+      categories: [
+        {
+          id: "frontend",
+          label: "Frontend",
+          items: [
             {
-              label: "Live site",
-              href: "https://www.activiachile.cl/evalua-tu-flora/test.html",
-              variant: "primary",
+              id: "vue",
+              name: "Vue.js & Nuxt",
+              since: "2021 — Now",
+              summary:
+                "My primary stack for complex apps, multi-region SSR portals, and mission-critical modernizations.",
+              bullets: [
+                "Frontend architecture for GESPAD (Vue + Vuetify) across SII Internet & Intranet.",
+                "Multi-country Nuxt portals with SEO/SSR and i18n for 10+ GSK markets.",
+                "Reusable component systems and complex validated forms.",
+              ],
+              pairsWith: ["TypeScript", "Vuetify", "Spring Boot", "AdonisJS"],
+            },
+            {
+              id: "astro",
+              name: "Astro",
+              since: "2023 — Now",
+              summary:
+                "Content-focused architecture and extreme performance with zero unnecessary client JavaScript.",
+              bullets: [
+                "High-traffic campaigns like Reebok Lollapalooza with instant mobile loads.",
+                "Islands architecture, semantic HTML, and top Core Web Vitals.",
+                "This portfolio runs on pure Astro 5 (0 KB React runtime).",
+              ],
+              pairsWith: ["CSS Architecture", "TypeScript", "Tailwind CSS"],
+            },
+            {
+              id: "react",
+              name: "React & Next.js",
+              since: "2021 — Now",
+              summary:
+                "Interactive interfaces, application platforms, and scalable SPA/SSR web apps.",
+              bullets: [
+                "VML Academy platform in production on React + MongoDB + Vercel.",
+                "Container-presentational patterns, clean composition, and accessibility.",
+                "Seamless REST API integration and continuous deployment.",
+              ],
+              pairsWith: ["TypeScript", "Next.js", "Vercel", "MongoDB"],
+            },
+          ],
+        },
+        {
+          id: "backend",
+          label: "Backend",
+          items: [
+            {
+              id: "spring",
+              name: "Spring Boot 4 & Java 25",
+              since: "2026 — Now",
+              summary:
+                "Hands-on enterprise backend collaboration, API contracts, and corporate database integration.",
+              bullets: [
+                "Integration with core SII services (case & document management).",
+                "Working across PostgreSQL and Oracle in legacy modernization.",
+                "DTO/API contract alignment to keep frontend delivery unblocked.",
+              ],
+              pairsWith: ["PostgreSQL", "Oracle", "Vue.js"],
+            },
+            {
+              id: "node-php",
+              name: "AdonisJS & Laravel",
+              since: "2019 — Now",
+              summary:
+                "Secure REST APIs, JWT authentication, and pragmatic backend services in Node.js and PHP.",
+              bullets: [
+                "GSK regional portals & internal calendar backend on AdonisJS + JWT + MySQL.",
+                "Lightweight PHP/Slim APIs and full Laravel platforms.",
+                "Relational modeling, security, and production deployments.",
+              ],
+              pairsWith: ["MySQL", "JWT", "Nuxt", "Linux"],
+            },
+          ],
+        },
+        {
+          id: "leadership",
+          label: "Leadership",
+          items: [
+            {
+              id: "tech-lead",
+              name: "Tech Leadership & PM",
+              since: "2024 — Now",
+              summary:
+                "Real bridge between business, Project Management, QA, and engineering.",
+              bullets: [
+                "Leading a 3-developer squad at Sonda (GESPAD).",
+                "Authoring milestone technical design documents.",
+                "Constructive client negotiation to align scope and reduce risk.",
+              ],
+              pairsWith: ["QA", "Design Docs", "Mentoring"],
+            },
+            {
+              id: "qa-mentoring",
+              name: "Mentoring & Quality",
+              since: "2022 — Now",
+              summary:
+                "Raising team standards with useful reviews, clear criteria, and zero ego.",
+              bullets: [
+                "Architecture-focused code reviews and maintainability.",
+                "Direct QA coordination to validate acceptance criteria.",
+                "Daily hands-on unblocking for developers.",
+              ],
+              pairsWith: ["WCAG AA+", "Core Web Vitals", "Git"],
+            },
+          ],
+        },
+        {
+          id: "ai",
+          label: "AI-Native",
+          items: [
+            {
+              id: "agentic",
+              name: "Agentic Ecosystems",
+              since: "2025 — Now",
+              summary:
+                "Standardizing AI-assisted engineering workflows for real production squads.",
+              bullets: [
+                "Shared agents, skills, plugins, and MCP server setups.",
+                "Persistent architectural memory across sessions.",
+                "Hands-on mentoring to multiply velocity without losing control.",
+              ],
+              pairsWith: ["MCP", "Specs", "Code Review"],
             },
           ],
         },
       ],
     },
-    leadership: {
-      eyebrow: "02 / LEADERSHIP VALUE",
-      heading: "How I add value as a Frontend Lead / Tech Lead",
-      subtitle:
-        "Beyond writing code, my focus is multiplying team effectiveness, aligning stakeholders, and removing technical friction.",
-      pillars: [
-        {
-          icon: "layers",
-          title: "Frontend Architecture & Technical Design",
-          summary:
-            "Authoring milestone technical design documents, shared component standards, and close alignment with backend architecture.",
-          bullets: [
-            "Clear contracts across UI, state management, and REST/data layers.",
-            "Pragmatic stack decisions and proactive tech-debt prevention.",
-          ],
-        },
-        {
-          icon: "users",
-          title: "Team Leadership & QA Coordination",
-          summary:
-            "Day-to-day technical leadership for engineering squads, coordinating developers, QA, and project stakeholders.",
-          bullets: [
-            "Constructive code reviews, daily unblocking, and hands-on mentoring.",
-            "Partnering with QA on acceptance criteria, edge cases, and release quality.",
-          ],
-        },
-        {
-          icon: "compass",
-          title: "PM Alignment & Client Negotiation",
-          summary:
-            "Active, collaborative, and constructive client communication alongside the Project Manager to align expectations and minimize risk.",
-          bullets: [
-            "Trusted by the PM to make critical architectural and implementation calls.",
-            "Translating complex requirements into realistic, predictable milestones.",
-          ],
-        },
-        {
-          icon: "zap",
-          title: "Agentic Engineering & Team AI Enablement",
-          summary:
-            "Designing AI development standards and ecosystems that multiply team delivery velocity without compromising architecture, performance, or accessibility.",
-          bullets: [
-            "Standardizing shared memory, agents, skills, plugins, and MCP servers across engineering teams.",
-            "Hands-on enablement and mentoring to guide developers through spec-driven workflows, Core Web Vitals, and production quality.",
-          ],
-        },
-      ],
-    },
-    experience: {
-      eyebrow: "03 / CAREER TRACK",
-      heading: "Work experience",
-      subtitle:
-        "Progression from R&D and Full Stack engineering to technical leadership on high-impact modernizations.",
-      items: [
-        {
-          id: "sonda",
-          position: "Software Developer · Tech Lead (GESPAD Project)",
-          company: "Sonda (Client: SII — Chilean IRS)",
-          years: "January 2026 — Present",
-          summary:
-            "Leading the modernization of legacy SISPAD into GESPAD (Administrative Requests Management), the entry point for taxpayers (Internet) and officials (Intranet).",
-          functions: [
-            "Technical lead for a 3-developer team on the GESPAD project, entrusted by the Project Manager to make critical architectural and implementation decisions.",
-            "Primary owner of frontend architecture (Vue + Vuetify) while actively collaborating with backend (Spring Boot 4, Java 25, PostgreSQL, Oracle) to meet milestone scope.",
-            "Active collaboration on integrations with multiple core SII institutional services (workflow/case management, document management, and internal platforms).",
-            "Authored technical design documents per milestone and directed QA and cross-functional project stakeholders.",
-            "Defined a standardized agentic AI development ecosystem (shared memory, agents, skills, plugins & MCP), coaching the team to multiply productivity with architectural rigor.",
-            "Led active, constructive client communication to reach agreements, negotiate expectations, and mitigate delivery risks.",
-          ],
-          tech: [
-            "Vue.js",
-            "Vuetify",
-            "Spring Boot 4",
-            "Java 25",
-            "PostgreSQL",
-            "Oracle",
-          ],
-        },
-        {
-          id: "vml-chile",
-          position: "Full Stack Developer & Technical Lead (Internal)",
-          company: "VML Chile",
-          years: "December 2020 — July 2025",
-          summary:
-            "4.5+ years in a global digital agency architecting and delivering web platforms and regional campaigns.",
-          functions: [
-            "Technical leadership and autonomous ownership of small and mid-scale web projects, driving architectural decisions and delivery timelines.",
-            "Designed and built modern frontend architectures with Astro, Tailwind CSS, Vue/Nuxt, and React.",
-            "Implemented backend services and secure REST APIs using AdonisJS, PHP, Laravel, and Slim Framework.",
-            "Partnered directly with multidisciplinary teams (UX/UI, QA, account & product) in agile workflows.",
-          ],
-          tech: [
-            "Astro",
-            "React",
-            "Vue.js / Nuxt",
-            "Tailwind CSS",
-            "JavaScript",
-            "AdonisJS",
-            "PHP / Laravel",
-            "Slim Framework",
-          ],
-        },
-        {
-          id: "psicologia-chile",
-          position: "Freelance Full Stack Developer",
-          company: "Psicología Chile",
-          years: "June 2020 — December 2020",
-          summary:
-            "Modernized a digital healthcare platform focused on online psychological consultations.",
-          functions: [
-            "Maintained and evolved the production appointment scheduling and online session platform.",
-            "Shipped new features aimed at reducing booking friction and improving overall system performance.",
-            "Built a conversion-focused landing page connecting organic visitors to the booking flow.",
-          ],
-          tech: ["PHP", "Laravel", "JavaScript", "HTML", "CSS"],
-        },
-        {
-          id: "kuantum",
-          position: "Freelance Full Stack Developer",
-          company: "Kuantum",
-          years: "August 2019 — May 2020",
-          summary:
-            "Custom software engineering for private-sector clients and government institutions.",
-          functions: [
-            "Designed and developed analytical dashboards to visualize telemetry data from smart meters.",
-            "Built catalog management and advanced filtering applications connecting buyers and sellers.",
-          ],
-          tech: ["PHP", "Laravel", "JavaScript", "MySQL", "HTML", "CSS"],
-        },
-        {
-          id: "america-veintiuno",
-          position: "Research and Development Engineer",
-          company: "América Veintiuno",
-          years: "March 2017 — June 2019",
-          summary:
-            "Foundational engineering experience in Linux infrastructure, R&D, and open-source integration.",
-          functions: [
-            "Researched, tested, and deployed open-source tools tailored to diverse client workflows.",
-            "Customized project management and bug/ticket tracking platforms for enterprise teams.",
-          ],
-          tech: ["PHP", "Laravel", "Linux", "MySQL", "Apache"],
-        },
-      ],
-    },
     about: {
-      eyebrow: "04 / PROFILE & STACK",
-      heading: "About me & core capabilities",
+      kicker: "ABOUT",
+      heading: "Engineering with judgment and a team-first mindset.",
+      subtitle:
+        "Self-taught, pragmatic, and focused on building software that works great for both users and the engineers maintaining it.",
+      storyTitle: "Where architecture meets leadership.",
       paragraphs: [
-        "I'm Jean Rodríguez, a self-taught software engineer with over 5 years of experience shipping production web systems. Currently at Sonda, I serve as Tech Lead on the GESPAD project for a 3-person team modernizing SISPAD for Chile's Internal Revenue Service (SII)—owning frontend architecture, authoring milestone technical design docs, directing QA, and managing client expectations alongside the PM.",
-        "I am now ready to step into a formal Frontend Lead or Tech Lead role where I can bring architectural clarity, elevate engineering standards, and align business, product, and engineering teams toward reliable delivery.",
+        "I started in R&D and Linux infrastructure, spent 4.5 years shipping multi-country platforms at a global agency, and now serve as Tech Lead modernizing a mission-critical system at Sonda for Chile's IRS (SII).",
+        "I am looking for Frontend Lead or Tech Lead roles where I can set clear architectural standards, mentor developers, and build solid technical alignment with product and business.",
       ],
-      capabilitiesHeading: "Capability matrix",
-      capabilities: [
-        {
-          title: "Frontend & Architecture",
-          items: [
-            "Vue.js, Vuetify, Nuxt, React, Next.js, Astro",
-            "TypeScript, Modern JavaScript, Semantic HTML",
-            "Tailwind CSS, Design Systems, CSS Architecture",
-            "Core Web Vitals, SSR/SSG, Accessibility (WCAG)",
-          ],
-        },
-        {
-          title: "Backend & Data",
-          items: [
-            "Spring Boot 4, Java 25, Node.js, AdonisJS",
-            "REST APIs, JWT Auth, PHP (Laravel, Slim)",
-            "PostgreSQL, Oracle, MySQL, MongoDB",
-            "Linux, Apache, Vercel, GitHub Actions CI/CD",
-          ],
-        },
-        {
-          title: "Leadership & Delivery",
-          items: [
-            "Engineering squad leadership & mentoring",
-            "Milestone technical design documents",
-            "Team AI ecosystem (agents, skills, plugins, MCP & shared memory)",
-            "QA, PM & cross-stakeholder coordination",
-            "Client expectation & risk management",
-          ],
-        },
+      locationLabel: "Based in",
+      locationValue: "Santiago, Chile",
+      languagesLabel: "Speaks",
+      languagesValue: "Spanish (Native) · English (Professional)",
+      timelineTitle: "Timeline",
+      timeline: [
+        { years: "2026 — Now", role: "Tech Lead", company: "Sonda (SII)", note: "3-dev squad · GESPAD" },
+        { years: "2020 — 2025", role: "Tech Lead & Full Stack", company: "VML Chile", note: "GSK 10+ markets · Campaigns" },
+        { years: "2019 — 2020", role: "Full Stack Freelance", company: "Psicología Chile & Kuantum", note: "Digital health & Dashboards" },
+        { years: "2017 — 2019", role: "R&D Engineer", company: "América Veintiuno", note: "Linux · Open Source" },
       ],
+      openToLabel: "Open to",
+      openToValue: "Frontend Lead / Tech Lead · Remote or Hybrid",
     },
     contact: {
-      eyebrow: "05 / CONTACT",
-      heading: "Looking for a Frontend Lead or Tech Lead?",
-      description:
-        "I'm open to remote or hybrid opportunities where I can lead frontend architecture, establish sustainable engineering practices, and help product teams ship faster with confidence.",
-      locationBadge: "Santiago, Chile (UTC-3) · Remote / Hybrid",
+      kicker: "CONTACT",
+      heading: "Write to me.",
+      subtitle:
+        "Looking for a Frontend Lead or Tech Lead to sharpen architecture and accelerate your team? Let's talk.",
+      composerTitle: "Quick message to Jean",
+      composerPlaceholder: "Tell me about the role or project...",
+      sendLabel: "Open email",
+      quickPrompts: [
+        "Hiring Frontend Lead / Tech Lead",
+        "Let's chat 15 min this week",
+        "Web architecture project inquiry",
+      ],
+      whereTitle: "WHERE TO FIND ME",
       email: EMAIL,
-      copyLabel: "Copy email",
-      copiedLabel: "Email copied!",
-      emailCta: "Send email",
+      copyLabel: "Copy",
+      copiedLabel: "Copied",
     },
     footer: {
-      tagline: "Frontend Lead & Tech Lead · Web Architecture & Technical Leadership",
-      builtWith: "Built with pure Astro (0 KB React runtime).",
-      backToTop: "Back to top",
+      credit: "Built with pure Astro 5 (0 KB React runtime) · Santiago, Chile",
+      colophon: "CODEBYJEAN · 2026",
     },
     socialLinks: [
       {
         id: "linkedin",
         label: "LinkedIn",
+        handle: "/in/codebyjean",
         href: "https://www.linkedin.com/in/codebyjean/",
-        ariaLabel: "LinkedIn profile (opens in a new tab)",
+        ariaLabel: "LinkedIn (opens in new tab)",
         external: true,
       },
       {
         id: "github",
         label: "GitHub",
+        handle: "@CodeByJean",
         href: "https://github.com/CodeByJean",
-        ariaLabel: "GitHub profile (opens in a new tab)",
+        ariaLabel: "GitHub (opens in new tab)",
         external: true,
       },
       {
         id: "getonboard",
         label: "Get on Board",
+        handle: "jean-rodriguez",
         href: "https://www.getonbrd.com/p/jean-rodriguez-4634",
-        ariaLabel: "Get on Board profile (opens in a new tab)",
+        ariaLabel: "Get on Board (opens in new tab)",
         external: true,
       },
       {
         id: "email",
         label: "Email",
+        handle: EMAIL,
         href: `mailto:${EMAIL}`,
-        ariaLabel: "Send an email to Jean Rodríguez",
+        ariaLabel: "Send email to Jean Rodríguez",
         external: false,
       },
     ],

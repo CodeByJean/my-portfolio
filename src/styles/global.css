@@ -2958,3 +2958,13 @@ body::after {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Skip hero intro replay on intra-session language switch */
+html.intro-done .hero__title,
+html.intro-done .hero__subtitle,
+html.intro-done .impact-sim-tray,
+html.intro-done .impact-sim,
+html.intro-done .impact-sim .sim-btn,
+html.intro-done .impact-sim__progress i {
+  animation: none !important;
+}

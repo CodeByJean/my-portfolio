@@ -119,6 +119,21 @@ const personSchema = {
     <meta name="twitter:image:alt" content="Jean Rodríguez — Frontend Lead & Tech Lead" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("intro-seen")) {
+          document.documentElement.classList.add("intro-done");
+        } else {
+          sessionStorage.setItem("intro-seen", "1");
+        }
+      } catch (e) {}
+    </script>
+    <script
+      type="speculationrules"
+      set:html={JSON.stringify({
+        prerender: [{ where: { selector_matches: ".lang-seg__opt" }, eagerness: "moderate" }],
+      })}
+    />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{skipLabel}</a>

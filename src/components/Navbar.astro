@@ -141,7 +141,8 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
     trackSel: string,
     indSel: string,
     itemSel: string,
-    activeSel: string
+    activeSel: string,
+    hoverMoves = true
   ) => {
     const track = document.querySelector<HTMLElement>(trackSel);
     const ind = track?.querySelector<HTMLElement>(indSel);
@@ -170,17 +171,23 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
     };
 
     syncActive(true);
-    items.forEach((item) => {
-      item.addEventListener("mouseenter", () => moveTo(item));
-      item.addEventListener("focus", () => moveTo(item));
-    });
-    track.addEventListener("mouseleave", () => syncActive());
+    if (hoverMoves) {
+      items.forEach((item) => {
+        item.addEventListener("mouseenter", () => moveTo(item));
+        item.addEventListener("focus", () => moveTo(item));
+      });
+      track.addEventListener("mouseleave", () => syncActive());
+    } else {
+      items.forEach((item) => {
+        item.addEventListener("click", () => moveTo(item));
+      });
+    }
     window.addEventListener("resize", () => syncActive(true), { passive: true });
     window.addEventListener("nav:active", () => syncActive());
   };
 
-  setupTrack("[data-nav-track]", "[data-nav-indicator]", ".nav-links a", '.nav-links a[aria-current="true"]');
-  setupTrack("[data-lang-track]", "[data-lang-indicator]", ".lang-seg__opt", '.lang-seg__opt[data-active="true"]');
+  setupTrack("[data-nav-track]", "[data-nav-indicator]", ".nav-links a", '.nav-links a[aria-current="true"]', true);
+  setupTrack("[data-lang-track]", "[data-lang-indicator]", ".lang-seg__opt", '.lang-seg__opt[data-active="true"]', false);
 
   if (btn && menu) {
     const close = () => {

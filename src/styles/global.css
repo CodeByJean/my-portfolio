@@ -2918,3 +2918,43 @@ body::after {
     display: none;
   }
 }
+
+/* Smooth Cross-Document View Transitions (ES <-> EN without flash) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease);
+}
+
+.pill-nav {
+  view-transition-name: pill-nav;
+}
+
+.lang-indicator {
+  view-transition-name: lang-pill;
+}
+
+::view-transition-group(lang-pill) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+.lang-seg__opt {
+  transition: color var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+
+.lang-seg__opt[data-active="false"]:hover {
+  color: var(--coral-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(lang-pill) {
+    animation-duration: 0.01ms !important;
+  }
+}

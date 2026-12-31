@@ -159,6 +159,7 @@ const personSchema = {
           var active = Object.keys(map).filter(function (id) { return vis[id]; })[0];
           links.forEach(function (a) { a.removeAttribute('aria-current'); });
           if (active) map[active].setAttribute('aria-current', 'true');
+          window.dispatchEvent(new CustomEvent('nav:active'));
         }, { rootMargin: '-30% 0px -60% 0px' });
         Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
       })();

@@ -49,7 +49,8 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
       </svg>
     </a>
 
-    <nav aria-label="Primary">
+    <nav aria-label="Primary" class="nav-track" data-nav-track>
+      <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
       <ul class="nav-links">
         <li>
           <a href={`${homeHref}#projects`} data-key="p">
@@ -73,7 +74,8 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
     </nav>
 
     <div class="nav-actions">
-      <div class="lang-segmented" role="group" aria-label={nav.langSwitchLabel}>
+      <div class="lang-segmented" role="group" aria-label={nav.langSwitchLabel} data-lang-track>
+        <span class="lang-indicator" data-lang-indicator aria-hidden="true"></span>
         <a
           class="lang-seg__opt"
           href={esHref}
@@ -133,6 +135,52 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
 
   const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
   const menu = document.getElementById("mobile-menu");
+
+  // Fluid sliding indicator for nav-links and lang-segmented
+  const setupTrack = (
+    trackSel: string,
+    indSel: string,
+    itemSel: string,
+    activeSel: string
+  ) => {
+    const track = document.querySelector<HTMLElement>(trackSel);
+    const ind = track?.querySelector<HTMLElement>(indSel);
+    if (!track || !ind) return;
+    const items = Array.from(track.querySelectorAll<HTMLElement>(itemSel));
+
+    const moveTo = (el: HTMLElement | null, instant = false) => {
+      if (!el) {
+        ind.classList.remove("is-visible");
+        return;
+      }
+      const tr = track.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (instant) ind.style.transition = "none";
+      ind.style.setProperty("--x", `${er.left - tr.left}px`);
+      ind.style.setProperty("--w", `${er.width}px`);
+      ind.classList.add("is-visible");
+      if (instant) {
+        void ind.offsetWidth;
+        ind.style.transition = "";
+      }
+    };
+
+    const syncActive = (instant = false) => {
+      moveTo(track.querySelector<HTMLElement>(activeSel), instant);
+    };
+
+    syncActive(true);
+    items.forEach((item) => {
+      item.addEventListener("mouseenter", () => moveTo(item));
+      item.addEventListener("focus", () => moveTo(item));
+    });
+    track.addEventListener("mouseleave", () => syncActive());
+    window.addEventListener("resize", () => syncActive(true), { passive: true });
+    window.addEventListener("nav:active", () => syncActive());
+  };
+
+  setupTrack("[data-nav-track]", "[data-nav-indicator]", ".nav-links a", '.nav-links a[aria-current="true"]');
+  setupTrack("[data-lang-track]", "[data-lang-indicator]", ".lang-seg__opt", '.lang-seg__opt[data-active="true"]');
 
   if (btn && menu) {
     const close = () => {

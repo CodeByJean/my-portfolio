@@ -123,5 +123,57 @@ const personSchema = {
   <body>
     <a class="skip-link" href="#main-content">{skipLabel}</a>
     <slot />
+    <script is:inline>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('js');
+        setTimeout(function () { document.documentElement.classList.add('intro-done'); }, 1800);
+        var sel = '.section-head, .project-card, .v-item, .n8n-node, .where-row, .about-sticky';
+        var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        els.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) return;
+          var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+          el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 70 + 'ms');
+          el.setAttribute('data-reveal', '');
+          io.observe(el);
+        });
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href*="#"]'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').split('#')[1]] = a; });
+        var vis = {};
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+          var active = Object.keys(map).filter(function (id) { return vis[id]; })[0];
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          if (active) map[active].setAttribute('aria-current', 'true');
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+      })();
+    </script>
+    <script is:inline>
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        var a = document.querySelector('.nav-links a[data-key="' + e.key.toLowerCase() + '"]');
+        if (!a) return;
+        var id = a.getAttribute('href').split('#')[1];
+        var el = id && document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + id); }
+      });
+    </script>
   </body>
 </html>

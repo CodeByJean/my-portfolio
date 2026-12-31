@@ -59,6 +59,11 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fast: 160ms;
   --base: 260ms;
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 120ms;
+  --dur-hover: 400ms;
+  --dur-enter: 700ms;
 }
 
 *,
@@ -208,7 +213,7 @@ h4 {
    Section Rhythm
    ========================================================= */
 .section {
-  padding: 88px 0;
+  padding: 96px 0;
   scroll-margin-top: 96px;
 }
 
@@ -233,9 +238,9 @@ h4 {
 .section-kicker--orange { color: var(--accent-orange); }
 
 .section-title {
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
   margin-bottom: 12px;
 }
 
@@ -465,10 +470,10 @@ h4 {
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 5.4vw, 4.2rem);
-  font-weight: 800;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-weight: 600;
   letter-spacing: -0.04em;
-  line-height: 1.03;
+  line-height: 1.04;
   margin-bottom: 16px;
 }
 
@@ -986,7 +991,7 @@ h4 {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+  transition: border-color var(--fast) var(--ease), transform var(--dur-hover) var(--ease-spring), box-shadow var(--dur-hover) var(--ease);
 }
 
 .project-card[hidden] {
@@ -995,8 +1000,13 @@ h4 {
 
 .project-card:hover {
   border-color: var(--accent-blue);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  transform: translateY(-4px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 26px 44px -20px rgba(15, 23, 42, 0.3);
+}
+
+.project-card:active {
+  transform: translateY(-2px) scale(0.985);
+  transition-duration: var(--dur-press);
 }
 
 .project-slate {
@@ -1973,5 +1983,101 @@ h4 {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   Motion: hero intro + scroll reveal (CSS-only choreography)
+   ========================================================= */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes heroDrop {
+  from { opacity: 0; transform: translate(-8px, -22px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title { animation: heroDrop 800ms var(--ease) 100ms backwards; }
+  .hero__subtitle { animation: heroDrop 800ms var(--ease) 220ms backwards; }
+  .impact-sim { animation: heroDrop 900ms var(--ease) 340ms backwards; }
+  .impact-sim .sim-btn { animation: rise var(--dur-enter) var(--ease) backwards; }
+  .impact-sim .sim-btn:nth-child(1) { animation-delay: 560ms; }
+  .impact-sim .sim-btn:nth-child(2) { animation-delay: 640ms; }
+  .impact-sim .sim-btn:nth-child(3) { animation-delay: 720ms; }
+  .sim-panel:not([hidden]) .sim-step { animation: panelIn 260ms var(--ease) backwards; }
+  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step { animation: heroDrop 800ms var(--ease) backwards; }
+  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(1) { animation-delay: 700ms; }
+  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(2) { animation-delay: 800ms; }
+  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(3) { animation-delay: 900ms; }
+
+  html.js [data-reveal]:not(.is-in) { opacity: 0; }
+  html.js [data-reveal].is-in {
+    animation: rise var(--dur-enter) var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+.btn-action:active,
+.nav-cta:active,
+.sim-btn:active,
+.filter-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-press);
+}
+
+.nav-links a[aria-current="true"] {
+  background: var(--tint-blue);
+  color: var(--accent-blue);
+}
+
+/* Nav tooltips with keyboard shortcut hints */
+.nav-links a[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease), transform 260ms var(--ease-spring);
+}
+
+.nav-links a[data-tip]:hover::after,
+.nav-links a[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 300ms;
+}
+
+@media (hover: none) {
+  .nav-links a[data-tip]::after { display: none; }
+}
+
+/* Featured project: first card spans both columns in grid view (desktop) */
+@media (min-width: 961px) {
+  .projects-grid[data-view="grid"] .project-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(320px, 0.45fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+    padding: 24px;
+  }
+
+  .projects-grid[data-view="grid"] .project-card:first-child .project-slate,
+  .projects-grid[data-view="grid"] .project-card:first-child .project-media {
+    grid-row: 1 / -1;
+  }
+
+  .projects-grid[data-view="grid"] .project-card:first-child .project-title {
+    font-size: 1.5rem;
   }
 }

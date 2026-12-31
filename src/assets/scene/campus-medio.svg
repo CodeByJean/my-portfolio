@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <style>
+    .mid-roof { fill: var(--border-strong, #CBD5E1); }
+    .mid-fascia { fill: #94A3B8; }
+    .mid-wall-light { fill: var(--ink-muted, #64748B); }
+    .mid-wall-dark { fill: var(--ink-secondary, #475569); }
+    .mid-glass { fill: #334155; }
+    .mid-mullion { stroke: #94A3B8; stroke-width: 1.5; }
+    .mid-bridge-glass { fill: #94A3B8; fill-opacity: 0.45; }
+  </style>
+
+  <!-- Ala izquierda en perspectiva (Oficinas Tech Campus) -->
+  <g>
+    <polygon class="mid-roof" points="58,158 205,134 205,144 58,167" />
+    <polygon class="mid-fascia" points="58,167 205,144 205,156 58,178" />
+    <polygon class="mid-wall-dark" points="78,175 205,156 205,420 78,420" />
+    <polygon class="mid-glass" points="92,190 194,174 194,200 92,215" />
+    <polygon class="mid-glass" points="92,232 194,218 194,244 92,257" />
+    <polygon class="mid-glass" points="92,274 194,262 194,288 92,299" />
+
+    <polygon class="mid-roof" points="205,134 568,176 568,185 205,144" />
+    <polygon class="mid-fascia" points="205,144 568,185 568,197 205,156" />
+    <polygon class="mid-wall-light" points="205,156 532,193 532,420 205,420" />
+
+    <polygon class="mid-glass" points="222,174 422,196 422,222 222,201" />
+    <line class="mid-mullion" x1="272" y1="179" x2="272" y2="206" />
+    <line class="mid-mullion" x1="322" y1="185" x2="322" y2="211" />
+    <line class="mid-mullion" x1="372" y1="190" x2="372" y2="216" />
+
+    <polygon class="mid-glass" points="222,218 422,238 422,264 222,245" />
+    <line class="mid-mullion" x1="272" y1="223" x2="272" y2="250" />
+    <line class="mid-mullion" x1="322" y1="228" x2="322" y2="254" />
+    <line class="mid-mullion" x1="372" y1="233" x2="372" y2="259" />
+
+    <polygon class="mid-glass" points="222,262 422,280 422,306 222,289" />
+    <line class="mid-mullion" x1="272" y1="267" x2="272" y2="294" />
+    <line class="mid-mullion" x1="322" y1="271" x2="322" y2="298" />
+    <line class="mid-mullion" x1="372" y1="275" x2="372" y2="302" />
+
+    <polygon class="mid-glass" points="434,197 518,206 518,325 434,325" />
+    <line class="mid-mullion" x1="462" y1="200" x2="462" y2="325" />
+    <line class="mid-mullion" x1="490" y1="203" x2="490" y2="325" />
+    <line class="mid-mullion" x1="434" y1="236" x2="518" y2="244" />
+    <line class="mid-mullion" x1="434" y1="276" x2="518" y2="283" />
+  </g>
+
+  <!-- Módulo conector intermedio izquierdo + Puente acristalado central -->
+  <g>
+    <rect class="mid-fascia" x="512" y="218" width="166" height="9" />
+    <rect class="mid-wall-dark" x="518" y="227" width="154" height="193" />
+    <rect class="mid-glass" x="586" y="242" width="72" height="18" rx="1" />
+    <line class="mid-mullion" x1="610" y1="242" x2="610" y2="260" />
+    <line class="mid-mullion" x1="634" y1="242" x2="634" y2="260" />
+
+    <rect class="mid-glass" x="586" y="272" width="72" height="18" rx="1" />
+    <line class="mid-mullion" x1="610" y1="272" x2="610" y2="290" />
+    <line class="mid-mullion" x1="634" y1="272" x2="634" y2="290" />
+
+    <rect class="mid-roof" x="672" y="256" width="144" height="5" />
+    <rect class="mid-bridge-glass" x="672" y="261" width="144" height="22" />
+    <rect class="mid-wall-dark" x="672" y="283" width="144" height="7" />
+    <line class="mid-mullion" x1="696" y1="261" x2="696" y2="283" />
+    <line class="mid-mullion" x1="720" y1="261" x2="720" y2="283" />
+    <line class="mid-mullion" x1="744" y1="261" x2="744" y2="283" />
+    <line class="mid-mullion" x1="768" y1="261" x2="768" y2="283" />
+    <line class="mid-mullion" x1="792" y1="261" x2="792" y2="283" />
+
+    <rect class="mid-fascia" x="810" y="218" width="125" height="9" />
+    <rect class="mid-wall-light" x="816" y="227" width="115" height="193" />
+    <rect class="mid-glass" x="828" y="242" width="84" height="18" rx="1" />
+    <line class="mid-mullion" x1="856" y1="242" x2="856" y2="260" />
+    <line class="mid-mullion" x1="884" y1="242" x2="884" y2="260" />
+
+    <rect class="mid-glass" x="828" y="272" width="84" height="18" rx="1" />
+    <line class="mid-mullion" x1="856" y1="272" x2="856" y2="290" />
+    <line class="mid-mullion" x1="884" y1="272" x2="884" y2="290" />
+  </g>
+
+  <!-- Ala derecha en perspectiva (Pabellón Principal) -->
+  <g>
+    <polygon class="mid-roof" points="808,176 1235,128 1235,138 808,185" />
+    <polygon class="mid-fascia" points="808,185 1235,138 1235,150 808,197" />
+    <polygon class="mid-wall-light" points="835,194 1235,150 1235,420 835,420" />
+
+    <polygon class="mid-glass" points="852,208 946,198 946,325 852,325" />
+    <line class="mid-mullion" x1="883" y1="205" x2="883" y2="325" />
+    <line class="mid-mullion" x1="914" y1="201" x2="914" y2="325" />
+    <line class="mid-mullion" x1="852" y1="244" x2="946" y2="235" />
+    <line class="mid-mullion" x1="852" y1="283" x2="946" y2="275" />
+
+    <polygon class="mid-glass" points="962,196 1216,168 1216,196 962,222" />
+    <line class="mid-mullion" x1="1025" y1="189" x2="1025" y2="215" />
+    <line class="mid-mullion" x1="1088" y1="182" x2="1088" y2="209" />
+    <line class="mid-mullion" x1="1152" y1="175" x2="1152" y2="202" />
+
+    <polygon class="mid-glass" points="962,238 1216,212 1216,240 962,264" />
+    <line class="mid-mullion" x1="1025" y1="231" x2="1025" y2="257" />
+    <line class="mid-mullion" x1="1088" y1="225" x2="1088" y2="251" />
+    <line class="mid-mullion" x1="1152" y1="218" x2="1152" y2="245" />
+
+    <polygon class="mid-glass" points="962,280 1216,256 1216,284 962,306" />
+    <line class="mid-mullion" x1="1025" y1="273" x2="1025" y2="299" />
+    <line class="mid-mullion" x1="1088" y1="268" x2="1088" y2="294" />
+    <line class="mid-mullion" x1="1152" y1="262" x2="1152" y2="288" />
+
+    <polygon class="mid-roof" points="1235,128 1388,154 1388,163 1235,138" />
+    <polygon class="mid-fascia" points="1235,138 1388,163 1388,175 1235,150" />
+    <polygon class="mid-wall-dark" points="1235,150 1368,172 1368,420 1235,420" />
+    <polygon class="mid-glass" points="1248,168 1354,185 1354,210 1248,194" />
+    <polygon class="mid-glass" points="1248,212 1354,228 1354,253 1248,238" />
+    <polygon class="mid-glass" points="1248,256 1354,271 1354,296 1248,282" />
+  </g>
+
+  <!-- Base unificadora del plano medio -->
+  <rect class="mid-wall-dark" x="0" y="310" width="1440" height="110" />
+</svg>

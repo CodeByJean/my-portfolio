@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <style>
+    .bg-pavilion { fill: var(--border, #E2E8F0); }
+    .bg-trim { fill: var(--border-strong, #CBD5E1); }
+    .bg-window { fill: var(--bg-canvas, #F6F8FB); opacity: 0.75; }
+  </style>
+
+  <!-- Pabellón lejano izquierdo 1 -->
+  <g opacity="0.85">
+    <polygon class="bg-trim" points="0,165 155,152 162,160 0,173" />
+    <polygon class="bg-pavilion" points="0,173 148,161 148,320 0,320" />
+    <rect class="bg-window" x="14" y="186" width="118" height="10" rx="1" />
+    <rect class="bg-window" x="14" y="206" width="118" height="10" rx="1" />
+    <rect class="bg-window" x="14" y="226" width="118" height="10" rx="1" />
+  </g>
+
+  <!-- Pabellón lejano izquierdo 2 (centro-izquierda) -->
+  <g opacity="0.9">
+    <rect class="bg-trim" x="235" y="158" width="150" height="7" rx="1" />
+    <rect class="bg-pavilion" x="245" y="165" width="130" height="155" />
+    <rect class="bg-trim" x="200" y="188" width="45" height="5" />
+    <rect class="bg-pavilion" x="204" y="193" width="41" height="127" />
+    <rect class="bg-window" x="260" y="178" width="100" height="9" rx="1" />
+    <rect class="bg-window" x="260" y="196" width="100" height="9" rx="1" />
+    <rect class="bg-window" x="260" y="214" width="100" height="9" rx="1" />
+    <rect class="bg-window" x="214" y="204" width="22" height="8" rx="1" />
+    <rect class="bg-window" x="214" y="220" width="22" height="8" rx="1" />
+  </g>
+
+  <!-- Conector / puente acristalado central muy lejano -->
+  <g opacity="0.65">
+    <rect class="bg-trim" x="560" y="205" width="320" height="5" />
+    <rect class="bg-pavilion" x="570" y="210" width="300" height="110" />
+    <rect class="bg-window" x="590" y="222" width="260" height="8" rx="1" />
+  </g>
+
+  <!-- Pabellón lejano derecho 1 (centro-derecha tipo rotonda/campus) -->
+  <g opacity="0.9">
+    <path class="bg-trim" d="M985 162 Q1080 148 1175 162 L1175 170 Q1080 156 985 170 Z" />
+    <rect class="bg-pavilion" x="995" y="166" width="170" height="154" />
+    <rect class="bg-window" x="1012" y="180" width="136" height="9" rx="1" />
+    <rect class="bg-window" x="1012" y="198" width="136" height="9" rx="1" />
+    <rect class="bg-window" x="1012" y="216" width="136" height="9" rx="1" />
+  </g>
+
+  <!-- Pabellón lejano derecho 2 (extremo derecho) -->
+  <g opacity="0.85">
+    <rect class="bg-trim" x="1265" y="148" width="95" height="7" rx="1" />
+    <rect class="bg-pavilion" x="1272" y="155" width="82" height="165" />
+    <polygon class="bg-trim" points="1354,170 1440,178 1440,185 1354,177" />
+    <polygon class="bg-pavilion" points="1354,177 1440,185 1440,320 1354,320" />
+    <rect class="bg-window" x="1284" y="168" width="58" height="9" rx="1" />
+    <rect class="bg-window" x="1284" y="186" width="58" height="9" rx="1" />
+    <rect class="bg-window" x="1284" y="204" width="58" height="9" rx="1" />
+    <rect class="bg-window" x="1368" y="194" width="58" height="9" rx="1" />
+    <rect class="bg-window" x="1368" y="212" width="58" height="9" rx="1" />
+  </g>
+
+  <!-- Base unificadora del horizonte -->
+  <rect class="bg-pavilion" x="0" y="255" width="1440" height="65" />
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <filter id="cobalt-glow" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .fg-roof-top { fill: #475569; }
+    .fg-fascia { fill: #334155; }
+    .fg-wall-lit { fill: var(--slate-bg, #1E293B); }
+    .fg-wall-dark { fill: var(--ink, #0F172A); }
+    .fg-glass { fill: #0B1120; }
+    .fg-mullion { stroke: #334155; stroke-width: 1.5; }
+    .fg-accent-bar { stroke: var(--accent-blue, #2563EB); stroke-width: 2.5; stroke-linecap: round; }
+    .fg-live-led { fill: var(--live, #10B981); }
+  </style>
+
+  <!-- 1. PABELLÓN PRINCIPAL IZQUIERDO -->
+  <g>
+    <polygon class="fg-roof-top" points="-20,178 148,144 148,153 -20,187" />
+    <polygon class="fg-fascia" points="-20,187 148,153 148,166 -20,200" />
+    <polygon class="fg-wall-lit" points="0,196 148,166 148,480 0,480" />
+
+    <polygon class="fg-glass" points="0,214 134,186 134,234 0,260" />
+    <line class="fg-mullion" x1="44" y1="205" x2="44" y2="251" />
+    <line class="fg-mullion" x1="89" y1="195" x2="89" y2="243" />
+    <line class="fg-accent-bar" x1="6" y1="246" x2="128" y2="221" filter="url(#cobalt-glow)" />
+
+    <polygon class="fg-glass" points="0,280 134,254 134,302 0,326" />
+    <line class="fg-mullion" x1="44" y1="271" x2="44" y2="318" />
+    <line class="fg-mullion" x1="89" y1="262" x2="89" y2="310" />
+    <line class="fg-accent-bar" x1="6" y1="312" x2="128" y2="289" filter="url(#cobalt-glow)" />
+
+    <polygon class="fg-roof-top" points="148,144 432,196 432,205 148,153" />
+    <polygon class="fg-fascia" points="148,153 432,205 432,218 148,166" />
+    <polygon class="fg-wall-dark" points="148,166 398,212 398,480 148,480" />
+
+    <polygon class="fg-glass" points="164,186 382,226 382,272 164,234" />
+    <line class="fg-mullion" x1="218" y1="196" x2="218" y2="243" />
+    <line class="fg-mullion" x1="273" y1="206" x2="273" y2="253" />
+    <line class="fg-mullion" x1="328" y1="216" x2="328" y2="262" />
+    <line class="fg-accent-bar" x1="170" y1="223" x2="376" y2="260" filter="url(#cobalt-glow)" />
+
+    <polygon class="fg-glass" points="164,254 382,292 382,338 164,302" />
+    <line class="fg-mullion" x1="218" y1="263" x2="218" y2="311" />
+    <line class="fg-mullion" x1="273" y1="273" x2="273" y2="320" />
+    <line class="fg-mullion" x1="328" y1="282" x2="328" y2="329" />
+    <line class="fg-accent-bar" x1="170" y1="291" x2="376" y2="326" filter="url(#cobalt-glow)" />
+
+    <rect class="fg-glass" x="164" y="362" width="44" height="118" />
+    <rect class="fg-glass" x="224" y="368" width="44" height="112" />
+    <rect class="fg-glass" x="284" y="374" width="44" height="106" />
+    <rect class="fg-glass" x="344" y="380" width="40" height="100" />
+  </g>
+
+  <!-- 2. MÓDULO INTERMEDIO IZQUIERDO -->
+  <g>
+    <polygon class="fg-roof-top" points="398,274 562,254 562,262 398,282" />
+    <polygon class="fg-fascia" points="398,282 562,262 562,272 398,292" />
+    <polygon class="fg-wall-lit" points="398,292 562,272 562,480 398,480" />
+
+    <polygon class="fg-roof-top" points="562,254 648,274 648,282 562,262" />
+    <polygon class="fg-fascia" points="562,262 648,282 648,292 562,272" />
+    <polygon class="fg-wall-dark" points="562,272 648,292 648,480 562,480" />
+
+    <polygon class="fg-glass" points="412,306 548,289 548,324 412,340" />
+    <line class="fg-mullion" x1="456" y1="301" x2="456" y2="335" />
+    <line class="fg-mullion" x1="502" y1="295" x2="502" y2="329" />
+    <line class="fg-accent-bar" x1="418" y1="330" x2="542" y2="315" />
+
+    <rect class="fg-fascia" x="648" y="324" width="132" height="8" />
+    <rect class="fg-wall-dark" x="648" y="332" width="132" height="148" />
+    <rect class="fg-glass" x="660" y="346" width="108" height="22" />
+    <line class="fg-mullion" x1="696" y1="346" x2="696" y2="368" />
+    <line class="fg-mullion" x1="732" y1="346" x2="732" y2="368" />
+  </g>
+
+  <!-- 3. MÓDULO INTERMEDIO DERECHO -->
+  <g>
+    <polygon class="fg-roof-top" points="780,274 888,254 888,262 780,282" />
+    <polygon class="fg-fascia" points="780,282 888,262 888,272 780,292" />
+    <polygon class="fg-wall-dark" points="780,292 888,272 888,480 780,480" />
+
+    <polygon class="fg-roof-top" points="888,254 1038,274 1038,282 888,262" />
+    <polygon class="fg-fascia" points="888,262 1038,282 1038,292 888,272" />
+    <polygon class="fg-wall-lit" points="888,272 1038,292 1038,480 888,480" />
+
+    <circle class="fg-live-led" cx="946" cy="296" r="3" />
+
+    <polygon class="fg-glass" points="902,312 1024,328 1024,362 902,347" />
+    <line class="fg-mullion" x1="942" y1="317" x2="942" y2="352" />
+    <line class="fg-mullion" x1="984" y1="323" x2="984" y2="357" />
+    <line class="fg-accent-bar" x1="908" y1="338" x2="1018" y2="352" />
+  </g>
+
+  <!-- 4. PABELLÓN PRINCIPAL DERECHO -->
+  <g>
+    <polygon class="fg-roof-top" points="996,196 1304,140 1304,149 996,205" />
+    <polygon class="fg-fascia" points="996,205 1304,149 1304,162 996,218" />
+    <polygon class="fg-wall-dark" points="1032,212 1304,162 1304,480 1032,480" />
+
+    <polygon class="fg-glass" points="1048,226 1288,182 1288,230 1048,272" />
+    <line class="fg-mullion" x1="1108" y1="215" x2="1108" y2="261" />
+    <line class="fg-mullion" x1="1168" y1="204" x2="1168" y2="251" />
+    <line class="fg-mullion" x1="1228" y1="193" x2="1228" y2="240" />
+    <line class="fg-accent-bar" x1="1054" y1="260" x2="1282" y2="219" filter="url(#cobalt-glow)" />
+
+    <polygon class="fg-glass" points="1048,292 1288,250 1288,298 1048,338" />
+    <line class="fg-mullion" x1="1108" y1="281" x2="1108" y2="328" />
+    <line class="fg-mullion" x1="1168" y1="271" x2="1168" y2="317" />
+    <line class="fg-mullion" x1="1228" y1="260" x2="1228" y2="307" />
+    <line class="fg-accent-bar" x1="1054" y1="326" x2="1282" y2="287" filter="url(#cobalt-glow)" />
+
+    <rect class="fg-glass" x="1048" y="380" width="44" height="100" />
+    <rect class="fg-glass" x="1108" y="374" width="44" height="106" />
+    <rect class="fg-glass" x="1168" y="368" width="44" height="112" />
+    <rect class="fg-glass" x="1228" y="362" width="48" height="118" />
+
+    <polygon class="fg-roof-top" points="1304,140 1460,172 1460,181 1304,149" />
+    <polygon class="fg-fascia" points="1304,149 1460,181 1460,194 1304,162" />
+    <polygon class="fg-wall-lit" points="1304,162 1460,194 1460,480 1304,480" />
+
+    <polygon class="fg-glass" points="1318,182 1446,208 1446,254 1318,230" />
+    <line class="fg-mullion" x1="1360" y1="191" x2="1360" y2="238" />
+    <line class="fg-mullion" x1="1404" y1="200" x2="1404" y2="246" />
+    <line class="fg-accent-bar" x1="1324" y1="219" x2="1440" y2="242" filter="url(#cobalt-glow)" />
+
+    <polygon class="fg-glass" points="1318,250 1446,274 1446,320 1318,298" />
+    <line class="fg-mullion" x1="1360" y1="258" x2="1360" y2="305" />
+    <line class="fg-mullion" x1="1404" y1="266" x2="1404" y2="313" />
+    <line class="fg-accent-bar" x1="1324" y1="287" x2="1440" y2="309" filter="url(#cobalt-glow)" />
+  </g>
+
+  <!-- Base sólida de anclaje inferior -->
+  <rect class="fg-wall-dark" x="0" y="425" width="1440" height="55" />
+</svg>

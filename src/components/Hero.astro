@@ -1,182 +1,295 @@
 ---
-import { Image } from "astro:assets";
-import heroImg from "@/assets/image_hero.webp";
 import type { Locale, PortfolioContent } from "@/data/content";
+import { withBase } from "@/utils/url";
 
 export interface Props {
   lang: Locale;
   hero: PortfolioContent["hero"];
 }
 
-const { lang, hero } = Astro.props;
-
-const scenarios = lang === "es"
-  ? [
-      {
-        id: "legacy",
-        label: "Sistema legacy bloqueado",
-        context: "Cómo abordo una modernización crítica sin detener la operación:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Mapa de contratos & riesgos", desc: "Auditoría del legacy, documento de diseño por hito y acuerdos de alcance con JP y cliente." },
-          { day: "DÍAS 31–60", title: "Núcleo modular en producción", desc: "Arquitectura frontend escalable (Vue/React/Astro) integrada por contratos claros con backend." },
-          { day: "DÍAS 61–90", title: "Entrega predecible & QA Gate", desc: "Criterios de aceptación automatizados y equipo entregando hitos sin sorpresas en certificación." },
-        ],
-      },
-      {
-        id: "team",
-        label: "Equipo sin estándares",
-        context: "Cómo ordeno una célula frontend para multiplicar calidad y velocidad:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Baseline técnico & Code Reviews", desc: "Reglas claras de arquitectura, accesibilidad WCAG y revisiones enfocadas en mantenibilidad." },
-          { day: "DÍAS 31–60", title: "Sistema compartido & Mentoría", desc: "Componentes reutilizables, eliminación de deuda repetitiva y desbloqueo diario a desarrolladores." },
-          { day: "DÍAS 61–90", title: "Autonomía & velocidad sostenida", desc: "Menor tiempo de onboarding y entregas alineadas entre UX, QA, producto y negocio." },
-        ],
-      },
-      {
-        id: "ai",
-        label: "Adopción de IA sin rigor",
-        context: "Cómo estandarizo flujos AI-Native reales para equipos de ingeniería:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Ecosistema compartido", desc: "Definición de agentes, skills, reglas de proyecto y servidores MCP versionados en el repo." },
-          { day: "DÍAS 31–60", title: "Memoria & Specs guiadas", desc: "Decisiones de arquitectura persistentes para que la IA respete patrones y no invente código." },
-          { day: "DÍAS 61–90", title: "Productividad con criterio humano", desc: "Mentoría práctica al equipo para acelerar entregas manteniendo auditoría y Core Web Vitals." },
-        ],
-      },
-    ]
-  : [
-      {
-        id: "legacy",
-        label: "Blocked legacy system",
-        context: "How I lead a mission-critical modernization without stalling operations:",
-        steps: [
-          { day: "DAYS 1–30", title: "Contract & risk mapping", desc: "Legacy audit, milestone technical design doc, and clear scope alignment with PM and client." },
-          { day: "DAYS 31–60", title: "Modular core in production", desc: "Scalable frontend architecture (Vue/React/Astro) aligned via explicit backend API contracts." },
-          { day: "DAYS 61–90", title: "Predictable delivery & QA Gate", desc: "Clear acceptance criteria and a squad shipping milestones with zero certification surprises." },
-        ],
-      },
-      {
-        id: "team",
-        label: "Squad without standards",
-        context: "How I structure a frontend squad to raise both quality and velocity:",
-        steps: [
-          { day: "DAYS 1–30", title: "Technical baseline & reviews", desc: "Clear architecture rules, WCAG accessibility standards, and constructive code reviews." },
-          { day: "DAYS 31–60", title: "Shared system & mentoring", desc: "Reusable components, removing repetitive debt, and daily hands-on unblocking." },
-          { day: "DAYS 61–90", title: "Sustained team autonomy", desc: "Faster onboarding and aligned delivery across UX, QA, product, and business." },
-        ],
-      },
-      {
-        id: "ai",
-        label: "Chaotic AI adoption",
-        context: "How I standardize real AI-Native workflows for engineering teams:",
-        steps: [
-          { day: "DAYS 1–30", title: "Shared agentic ecosystem", desc: "Versioned agents, skills, project rules, and MCP servers shared across the squad." },
-          { day: "DAYS 31–60", title: "Memory & spec-driven flow", desc: "Persistent architectural decisions so AI follows team patterns instead of drifting." },
-          { day: "DAYS 61–90", title: "Velocity with human judgment", desc: "Hands-on mentoring to ship faster while preserving code quality and Core Web Vitals." },
-        ],
-      },
-    ];
+const { lang } = Astro.props;
+const sunSrc = withBase("assets/sol-lenguajes.svg");
+const horizonSrc = withBase("assets/campus-horizonte.svg");
+const midSrc = withBase("assets/campus-medio.svg");
+const fgSrc = withBase("assets/campus-primer-plano.svg");
 ---
 
-<section class="hero">
-  <div class="container">
-    <div class="hero__head">
-      <h1 class="hero__title">
-        {hero.headline}<span class="hero__period" aria-hidden="true"></span>
-      </h1>
-      <p class="hero__subtitle">{hero.subtitle}</p>
-    </div>
+<section class="hero-stage" data-hero-stage aria-label={lang === "es" ? "Portada CodeByJean" : "CodeByJean Hero"}>
+  <!-- Capa 01: Plano Arquitectónico + Red de Nodos Viva -->
+  <div class="hero-layer hero-layer--canvas" data-parallax="0.55">
+    <canvas id="blueprint-canvas" class="blueprint-canvas" aria-hidden="true"></canvas>
+  </div>
 
-    <div class="impact-sim" data-impact-sim>
-      <div class="impact-sim__bar">
-        <div class="impact-sim__id">
-          <Image
-            class="impact-sim__avatar"
-            src={heroImg}
-            alt="Jean Rodríguez"
-            width={76}
-            height={76}
-            loading="eager"
-          />
-          <div>
-            <strong style="font-size: 0.92rem; display: block;">Jean Rodríguez</strong>
-            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
-              {lang === "es" ? "Simulador de impacto 30 · 60 · 90 días" : "30 · 60 · 90 Day Impact Simulator"}
-            </span>
-          </div>
-        </div>
+  <!-- Capa 02: Sol Constelación de Lenguajes -->
+  <div class="hero-layer hero-layer--sun" data-parallax="0.48">
+    <img src={sunSrc} alt="" class="sun-svg" aria-hidden="true" decoding="async" />
+  </div>
 
-        <span class="mono" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--ink-secondary);">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>{hero.availability}</span>
-          <span>·</span>
-          <span data-cl-clock>--:--</span>
-        </span>
-      </div>
+  <!-- Capa 03: Campus Horizonte Lejano -->
+  <div class="hero-layer hero-layer--horizon" data-parallax="0.34">
+    <img src={horizonSrc} alt="" class="campus-svg campus-svg--horizon" aria-hidden="true" decoding="async" />
+  </div>
 
-      <div class="impact-sim__scenarios" role="tablist" aria-label="Scenarios">
-        {
-          scenarios.map((s, idx) => (
-            <button
-              type="button"
-              class="sim-btn"
-              role="tab"
-              aria-selected={idx === 0 ? "true" : "false"}
-              data-sim-btn={s.id}
-            >
-              {s.label}
-            </button>
-          ))
-        }
-      </div>
+  <!-- Capa 04: Titular Principal Focal -->
+  <div class="hero-layer hero-layer--title" data-parallax="0.26">
+    <h1 class="hero-display">
+      <span>FULL-STACK &amp;</span>
+      <span>PRODUCT BUILDER</span>
+    </h1>
+  </div>
 
-      {
-        scenarios.map((s, idx) => (
-          <div class="sim-panel" role="tabpanel" data-sim-panel={s.id} hidden={idx !== 0}>
-            <p style="font-size: 0.92rem; color: var(--ink-secondary);">{s.context}</p>
-            <div class="sim-grid">
-              {
-                s.steps.map((step) => (
-                  <div class="sim-step">
-                    <span class="sim-step__day">{step.day}</span>
-                    <h2 class="sim-step__title">{step.title}</h2>
-                    <p class="sim-step__desc">{step.desc}</p>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        ))
-      }
-    </div>
+  <!-- Capa 05A: Campus Plano Medio -->
+  <div class="hero-layer hero-layer--mid" data-parallax="0.14">
+    <img src={midSrc} alt="" class="campus-svg campus-svg--mid" aria-hidden="true" decoding="async" />
+  </div>
+
+  <!-- Capa 05B: Campus Primer Plano (anclado al fondo, sube a velocidad 1x natural) -->
+  <div class="hero-layer hero-layer--fg" data-parallax="0">
+    <img src={fgSrc} alt="" class="campus-svg campus-svg--fg" aria-hidden="true" decoding="async" />
   </div>
 </section>
 
 <script>
-  const sim = document.querySelector<HTMLElement>("[data-impact-sim]");
-  if (sim) {
-    const btns = Array.from(sim.querySelectorAll<HTMLButtonElement>("[data-sim-btn]"));
-    const panels = Array.from(sim.querySelectorAll<HTMLElement>("[data-sim-panel]"));
+  const stage = document.querySelector<HTMLElement>("[data-hero-stage]");
+  const canvas = document.getElementById("blueprint-canvas") as HTMLCanvasElement | null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarse = window.matchMedia("(pointer: coarse)").matches;
 
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.simBtn;
-        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-        panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
+  // 1. Parallax con requestAnimationFrame + lerp + IntersectionObserver
+  if (stage && !reducedMotion) {
+    const layers = Array.from(stage.querySelectorAll<HTMLElement>("[data-parallax]")).map((el) => ({
+      el,
+      speed: Number(el.dataset.parallax ?? 0) * (isCoarse ? 0.5 : 1),
+      current: 0,
+    }));
+
+    let inView = true;
+    let rafId = 0;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView && !rafId) tick();
+      },
+      { threshold: 0 }
+    );
+    io.observe(stage);
+
+    const tick = () => {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
+      const scrollY = Math.max(0, window.scrollY);
+      layers.forEach((layer) => {
+        if (layer.speed === 0) return;
+        const target = scrollY * layer.speed;
+        layer.current += (target - layer.current) * 0.12;
+        layer.el.style.transform = `translate3d(0, ${layer.current.toFixed(2)}px, 0)`;
       });
-    });
+      rafId = requestAnimationFrame(tick);
+    };
+    tick();
   }
 
-  const updateClocks = () => {
-    const formatted = new Intl.DateTimeFormat("es-CL", {
-      timeZone: "America/Santiago",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(new Date());
-    document.querySelectorAll("[data-cl-clock]").forEach((el) => {
-      el.textContent = formatted;
-    });
-  };
-  updateClocks();
-  setInterval(updateClocks, 30000);
+  // 2. Capa 01: Plano Arquitectónico + Red de Nodos Viva (<canvas>)
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      let step = 60;
+      let nodes: { x: number; y: number }[] = [];
+
+      interface TracePath {
+        pts: { x: number; y: number }[];
+        color: string;
+        born: number;
+        life: number;
+      }
+
+      let traces: TracePath[] = [];
+      let lastSpawn = 0;
+      let nextSpawnDelay = 900;
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth || window.innerWidth;
+        height = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        step = width < 768 ? 80 : 60;
+        nodes = [];
+        for (let x = step; x < width; x += step) {
+          for (let y = step; y < height; y += step) {
+            nodes.push({ x, y });
+          }
+        }
+      };
+
+      const dirs = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+        [1, 1],
+        [-1, 1],
+        [1, -1],
+        [-1, -1],
+      ];
+
+      const spawnTrace = (now: number) => {
+        if (nodes.length < 8 || traces.length >= 4) return;
+        const cols = Math.max(1, Math.floor((width - step) / step));
+        const rows = Math.max(1, Math.floor((height - step) / step));
+        let cx = 1 + Math.floor(Math.random() * cols);
+        let cy = 1 + Math.floor(Math.random() * rows);
+        const pts: { x: number; y: number }[] = [{ x: cx * step, y: cy * step }];
+        const segs = 6 + Math.floor(Math.random() * 5);
+        let prevDir = dirs[Math.floor(Math.random() * dirs.length)];
+
+        for (let s = 0; s < segs; s++) {
+          // 60% keep direction or turn gently for irregular blueprint lines
+          const dir = Math.random() < 0.45 ? prevDir : dirs[Math.floor(Math.random() * dirs.length)];
+          const nx = Math.max(1, Math.min(cols, cx + dir[0]));
+          const ny = Math.max(1, Math.min(rows, cy + dir[1]));
+          if (nx !== cx || ny !== cy) {
+            cx = nx;
+            cy = ny;
+            pts.push({ x: cx * step, y: cy * step });
+            prevDir = dir;
+          }
+        }
+
+        if (pts.length < 3) return;
+        const color = Math.random() < 0.25 ? "#10B981" : "#2563EB";
+        traces.push({ pts, color, born: now, life: 4600 + Math.random() * 1800 });
+      };
+
+      const drawBaseGrid = () => {
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        for (let x = step; x < width; x += step) {
+          ctx.moveTo(x + 0.5, 0);
+          ctx.lineTo(x + 0.5, height);
+        }
+        for (let y = step; y < height; y += step) {
+          ctx.moveTo(0, y + 0.5);
+          ctx.lineTo(width, y + 0.5);
+        }
+        ctx.stroke();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if ((i + Math.floor(n.y / step)) % 3 === 0) {
+            ctx.strokeStyle = "#CBD5E1";
+            ctx.beginPath();
+            ctx.moveTo(n.x - 3, n.y);
+            ctx.lineTo(n.x + 3, n.y);
+            ctx.moveTo(n.x, n.y - 3);
+            ctx.lineTo(n.x, n.y + 3);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = "#CBD5E1";
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      };
+
+      const render = (now: number) => {
+        drawBaseGrid();
+
+        if (!reducedMotion) {
+          if (now - lastSpawn > nextSpawnDelay) {
+            spawnTrace(now);
+            lastSpawn = now;
+            nextSpawnDelay = 1100 + Math.random() * 900;
+          }
+
+          traces = traces.filter((tr) => now - tr.born < tr.life);
+
+          for (const tr of traces) {
+            const t = (now - tr.born) / tr.life;
+            const totalSegs = tr.pts.length - 1;
+            const headPos = Math.min(totalSegs, t * (totalSegs + 1.4));
+            const tailPos = Math.max(0, headPos - 3.2);
+            const fade = t < 0.12 ? t / 0.12 : t > 0.8 ? (1 - t) / 0.2 : 1;
+
+            ctx.save();
+            ctx.strokeStyle = tr.color;
+            ctx.lineWidth = 1.25;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+
+            for (let i = 0; i < totalSegs; i++) {
+              const segStart = Math.max(i, tailPos);
+              const segEnd = Math.min(i + 1, headPos);
+              if (segEnd <= segStart) continue;
+
+              const a = tr.pts[i];
+              const b = tr.pts[i + 1];
+              const f0 = segStart - i;
+              const f1 = segEnd - i;
+              const x0 = a.x + (b.x - a.x) * f0;
+              const y0 = a.y + (b.y - a.y) * f0;
+              const x1 = a.x + (b.x - a.x) * f1;
+              const y1 = a.y + (b.y - a.y) * f1;
+
+              const localAlpha = ((segEnd - tailPos) / 3.2) * 0.42 * fade;
+              ctx.globalAlpha = Math.max(0, localAlpha);
+              ctx.beginPath();
+              ctx.moveTo(x0, y0);
+              ctx.lineTo(x1, y1);
+              ctx.stroke();
+
+              // Punto sutil en cada nodo visitado
+              if (segEnd >= i + 0.95) {
+                ctx.fillStyle = tr.color;
+                ctx.globalAlpha = Math.max(0, localAlpha * 0.9);
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // Cabeza luminosa sutil viajando por el trazo
+            if (headPos < totalSegs) {
+              const hi = Math.floor(headPos);
+              const hf = headPos - hi;
+              const a = tr.pts[hi];
+              const b = tr.pts[hi + 1];
+              if (a && b) {
+                const hx = a.x + (b.x - a.x) * hf;
+                const hy = a.y + (b.y - a.y) * hf;
+                ctx.fillStyle = tr.color;
+                ctx.globalAlpha = Math.max(0, 0.65 * fade);
+                ctx.beginPath();
+                ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            ctx.restore();
+          }
+
+          requestAnimationFrame(render);
+        }
+      };
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      if (reducedMotion) {
+        drawBaseGrid();
+      } else {
+        requestAnimationFrame(render);
+      }
+    }
+  }
 </script>

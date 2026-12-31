@@ -24,6 +24,7 @@ export interface ProjectCaseStudy {
   role: string;
   timeframe: string;
   summary: string;
+  decisions?: string;
   impact: string;
   tags: string[];
   image?: string;
@@ -296,6 +297,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "Sonda · 2026",
           summary:
             "Modernización del sistema legacy SISPAD hacia GESPAD para el Servicio de Impuestos Internos, operando en Internet (contribuyentes) e Intranet (funcionarios).",
+          decisions:
+            "Lidero una célula de 3 devs asumiendo la arquitectura Vue + Vuetify y coordinando contratos con Spring Boot 4, PostgreSQL y Oracle. Redacto los design docs por hito, dirijo QA y estandaricé un flujo AI-Native con agentes, skills y MCP.",
           impact:
             "Entregas por hito alineadas a alcance y coordinación fluida entre cliente, JP, QA y desarrollo.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
@@ -332,6 +335,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile · 10+ países",
           summary:
             "Portales informativos de salud y calendario interno para 10+ mercados de CARICAM y Región Andina con soporte bilingüe ES/EN.",
+          decisions:
+            "Consolidé una arquitectura modular en Vue/Nuxt orientada a SEO/SSR e i18n, conectada a APIs REST en AdonisJS con JWT y MySQL, estandarizando componentes reutilizables entre mercados.",
           impact:
             "Base tecnológica unificada en 10+ países, menor duplicación de código y operación segura de eventos.",
           tags: ["Vue.js", "Nuxt", "AdonisJS", "JWT", "MySQL", "i18n ES/EN"],
@@ -360,6 +365,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Plataforma de postulaciones para el programa de formación de talento digital de VML Chile.",
+          decisions:
+            "Implementé la interfaz en React con persistencia en MongoDB y despliegue continuo en Vercel, priorizando claridad del flujo de postulación y estabilidad en picos de tráfico.",
           impact: "Flujo estable en picos de tráfico universitario.",
           tags: ["React", "MongoDB", "Vercel"],
           image: "images/screenshots/screenshot_vml_academy.webp",
@@ -375,6 +382,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Landing promocional de carga ultrarrápida para campaña masiva con Astro y mínimo JS en cliente.",
+          decisions:
+            "Elegí Astro + Tailwind CSS para entregar HTML estático con mínimo JavaScript en cliente, asegurando tiempos de carga inmediatos desde dispositivos móviles.",
           impact: "Carga inmediata en dispositivos móviles.",
           tags: ["Astro", "Tailwind CSS", "JS"],
           image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
@@ -388,6 +397,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Test interactivo paso a paso en JS nativo conectado a una API ligera en PHP + Slim y MySQL.",
+          decisions:
+            "Diseñé el flujo paso a paso en JavaScript nativo optimizado integrado con una API ligera en PHP + Slim Framework y MySQL para resultados personalizados.",
           impact: "Campaña nacional estable sin dependencias pesadas.",
           tags: ["JavaScript", "PHP", "Slim", "MySQL"],
           image: "images/screenshots/screenshot_test_bienestar_activia.webp",
@@ -804,6 +815,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "Sonda · 2026",
           summary:
             "Modernizing the legacy SISPAD platform into GESPAD for Chile's IRS (SII), serving both Internet (taxpayers) and Intranet (officers) portals.",
+          decisions:
+            "Leading a 3-dev squad owning the Vue + Vuetify architecture while aligning contracts with Spring Boot 4, PostgreSQL, and Oracle. Authoring milestone design docs, directing QA, and standardizing an AI-Native agent/MCP workflow.",
           impact:
             "Scope-aligned milestone deliveries and smooth alignment across client, PM, QA, and engineering.",
           tags: ["Vue.js", "Vuetify", "Spring Boot 4", "Java 25", "PostgreSQL", "Oracle"],
@@ -840,6 +853,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile · 10+ countries",
           summary:
             "Health information portals and internal event calendar across 10+ CARICAM and Andean markets with full ES/EN bilingual support.",
+          decisions:
+            "Consolidated a modular Vue/Nuxt architecture focused on SEO/SSR and i18n, paired with AdonisJS REST APIs, JWT auth, and MySQL, standardizing reusable components across markets.",
           impact:
             "Unified tech foundation across 10+ countries, lower code duplication, and secure event operations.",
           tags: ["Vue.js", "Nuxt", "AdonisJS", "JWT", "MySQL", "i18n ES/EN"],
@@ -868,6 +883,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Application platform for VML Chile's digital talent program built with React and MongoDB.",
+          decisions:
+            "Built the React interface with MongoDB persistence and continuous Vercel deployments, prioritizing a clear application flow and stability during traffic spikes.",
           impact: "Reliable flow during university traffic peaks.",
           tags: ["React", "MongoDB", "Vercel"],
           image: "images/screenshots/screenshot_vml_academy.webp",
@@ -883,6 +900,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Ultra-fast festival promotional landing built with Astro and minimal client JavaScript.",
+          decisions:
+            "Chose Astro + Tailwind CSS to ship static HTML with minimal client JS, ensuring instant load times on mobile networks during a high-traffic festival campaign.",
           impact: "Instant mobile load performance.",
           tags: ["Astro", "Tailwind CSS", "JS"],
           image: "images/screenshots/screenshot_reebok_lollapalooza.webp",
@@ -896,6 +915,8 @@ export const content: Record<Locale, PortfolioContent> = {
           timeframe: "VML Chile",
           summary:
             "Step-by-step interactive test in vanilla JS connected to a lightweight PHP + Slim & MySQL API.",
+          decisions:
+            "Designed the step-by-step flow in optimized vanilla JavaScript backed by a lightweight PHP + Slim Framework and MySQL API for reliable personalized results.",
           impact: "Stable nationwide campaign with zero heavy dependencies.",
           tags: ["JavaScript", "PHP", "Slim", "MySQL"],
           image: "images/screenshots/screenshot_test_bienestar_activia.webp",

@@ -1,13 +1,60 @@
 ---
-import type { PortfolioContent } from "@/data/content";
+import type { Locale, PortfolioContent } from "@/data/content";
 
 export interface Props {
+  lang: Locale;
   contact: PortfolioContent["contact"];
   footer: PortfolioContent["footer"];
   socialLinks: PortfolioContent["socialLinks"];
 }
 
-const { contact, footer, socialLinks } = Astro.props;
+const { lang, contact, footer, socialLinks } = Astro.props;
+
+const qaItems = lang === "es"
+  ? [
+      {
+        id: "role",
+        q: "¿Qué rol buscas?",
+        a: "Busco posiciones de Frontend Lead o Tech Lead (remoto o híbrido desde Santiago, UTC-3) donde pueda definir arquitectura web, mentorear desarrolladores y alinear entregas con producto y negocio.",
+      },
+      {
+        id: "lead",
+        q: "¿Cómo lideras un equipo?",
+        a: "Redacto documentos de diseño técnico por hito antes de codear, hago code reviews enfocados en arquitectura, coordino directamente con QA y tomo decisiones críticas junto al JP y el cliente.",
+      },
+      {
+        id: "ai",
+        q: "¿Cómo usas IA en equipo?",
+        a: "Estandarizo flujos AI-Native con agentes, skills, servidores MCP y memoria compartida para multiplicar la velocidad sin sacrificar calidad, accesibilidad ni control arquitectónico.",
+      },
+      {
+        id: "avail",
+        q: "Disponibilidad y contacto",
+        a: "Abierto a conversar esta semana. Puedes copiar mi correo en un clic o escribirme directo por LinkedIn.",
+      },
+    ]
+  : [
+      {
+        id: "role",
+        q: "What role are you looking for?",
+        a: "I am looking for Frontend Lead or Tech Lead roles (remote or hybrid from Santiago, UTC-3) where I can own web architecture, mentor developers, and align delivery with product and business.",
+      },
+      {
+        id: "lead",
+        q: "How do you lead a squad?",
+        a: "I author milestone technical design docs before coding, run architecture-focused code reviews, coordinate directly with QA, and make critical calls alongside the PM and client.",
+      },
+      {
+        id: "ai",
+        q: "How do you use AI with teams?",
+        a: "I standardize AI-Native workflows with agents, skills, MCP servers, and shared memory to multiply velocity without sacrificing quality, accessibility, or architectural rigor.",
+      },
+      {
+        id: "avail",
+        q: "Availability & contact",
+        a: "Open to chat this week. Copy my email in one click or reach out directly on LinkedIn.",
+      },
+    ];
 ---
 
 <section id="contact" class="section">
@@ -19,30 +66,31 @@ const { contact, footer, socialLinks } = Astro.props;
     </div>
 
     <div class="contact-grid">
-      <form class="composer" data-composer data-email={contact.email}>
-        <h3 class="composer__title">{contact.composerTitle}</h3>
+      <div class="qa-box" data-qa-box>
+        <span class="bento-label" style="color: var(--accent-blue);">
+          {lang === "es" ? "CONSULTA RÁPIDA PARA RECLUTADORES" : "QUICK RECRUITER Q&A"}
+        </span>
 
-        <div class="composer__chips">
+        <div class="qa-chips" role="group" aria-label="Quick questions">
           {
-            contact.quickPrompts.map((prompt) => (
-              <button type="button" class="prompt-chip" data-prompt-chip={prompt}>
-                {prompt}
+            qaItems.map((item, idx) => (
+              <button
+                type="button"
+                class="qa-chip"
+                data-qa-btn={item.id}
+                data-qa-answer={item.a}
+                aria-pressed={idx === 0 ? "true" : "false"}
+              >
+                {item.q}
               </button>
             ))
           }
         </div>
 
-        <textarea
-          class="composer__input"
-          data-composer-input
-          placeholder={contact.composerPlaceholder}
-          aria-label={contact.composerTitle}
-        ></textarea>
-
-        <button type="submit" class="composer__send">
-          {contact.sendLabel} ↗
-        </button>
-      </form>
+        <div class="qa-answer" data-qa-output aria-live="polite">
+          {qaItems[0]?.a}
+        </div>
+      </div>
 
       <div class="where-list">
         <span class="bento-label" style="padding: 0 4px;">{contact.whereTitle}</span>
@@ -88,31 +136,24 @@ const { contact, footer, socialLinks } = Astro.props;
 </section>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="container">
     <p>{footer.credit}</p>
-    <p class="footer-colophon">{footer.colophon}</p>
+    <p class="mono" style="font-size: 0.75rem; margin-top: 6px;">{footer.colophon}</p>
   </div>
 </footer>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("[data-composer]");
-  const input = form?.querySelector<HTMLTextAreaElement>("[data-composer-input]");
+  const qaBox = document.querySelector<HTMLElement>("[data-qa-box]");
+  const qaOutput = qaBox?.querySelector<HTMLElement>("[data-qa-output]");
+  const qaBtns = Array.from(qaBox?.querySelectorAll<HTMLButtonElement>("[data-qa-btn]") ?? []);
 
-  form?.querySelectorAll<HTMLButtonElement>("[data-prompt-chip]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      if (input) {
-        input.value = chip.dataset.promptChip ?? "";
-        input.focus();
+  qaBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      qaBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (qaOutput && btn.dataset.qaAnswer) {
+        qaOutput.textContent = btn.dataset.qaAnswer;
       }
     });
-  });
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = form.dataset.email ?? "";
-    const body = encodeURIComponent(input?.value.trim() || "Hola Jean, me gustaría conversar sobre una oportunidad.");
-    const subject = encodeURIComponent("Contacto desde CodeByJean");
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
   });
 
   const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");

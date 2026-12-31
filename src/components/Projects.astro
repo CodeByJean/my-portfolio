@@ -1,14 +1,41 @@
 ---
-import type { PortfolioContent } from "@/data/content";
+import type { Locale, PortfolioContent } from "@/data/content";
 import { withBase } from "@/utils/url";
 
 export interface Props {
+  lang: Locale;
   projects: PortfolioContent["projects"];
 }
 
-const { projects } = Astro.props;
-const featured = projects.items.filter((p) => p.featured);
-const compact = projects.items.filter((p) => !p.featured);
+const { lang, projects } = Astro.props;
+const prefix = lang === "es" ? "" : "en/";
+const allProjectsHref = withBase(`${prefix}projects/`);
+
+const homeProjects = projects.items.slice(0, 3);
+const caseHref = (id: string) => {
+  const slug = id === "sonda-gespad" ? "gespad" : "gsk";
+  return withBase(`${prefix}projects/${slug}/`);
+};
+
+const getCats = (id: string) => {
+  if (id === "sonda-gespad" || id === "gsk-ecosystem") return "architecture,frontend,fullstack";
+  if (id === "reebok-lollapalooza") return "frontend,architecture";
+  return "frontend,fullstack";
+};
+
+const filters = lang === "es"
+  ? [
+      { id: "all", label: "Todos" },
+      { id: "architecture", label: "Arquitectura" },
+      { id: "frontend", label: "Frontend" },
+      { id: "fullstack", label: "Full Stack" },
+    ]
+  : [
+      { id: "all", label: "All" },
+      { id: "architecture", label: "Architecture" },
+      { id: "frontend", label: "Frontend" },
+      { id: "fullstack", label: "Full Stack" },
+    ];
 ---
 
 <section id="projects" class="section">
@@ -19,14 +46,87 @@ const compact = projects.items.filter((p) => !p.featured);
       <p class="section-subtitle">{projects.subtitle}</p>
     </div>
 
-    <div class="projects-featured">
+    <div class="projects-toolbar">
+      <div class="filter-group" role="group" aria-label={projects.heading}>
+        {
+          filters.map((f, idx) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-btn={f.id}
+              aria-pressed={idx === 0 ? "true" : "false"}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="view-btn" data-view-btn="grid" aria-pressed="true">Grid</button>
+          <button type="button" class="view-btn" data-view-btn="list" aria-pressed="false">
+            {lang === "es" ? "Lista" : "List"}
+          </button>
+        </div>
+        <a class="btn-action" href={allProjectsHref}>
+          {lang === "es" ? "Ver todos →" : "All projects →"}
+        </a>
+      </div>
+    </div>
+
+    <div class="projects-grid" data-projects-grid data-view="grid">
       {
-        featured.map((project) => (
-          <article class="project-card" data-featured-card>
+        homeProjects.map((project) => (
+          <article
+            class="project-card"
+            data-project-card
+            data-categories={getCats(project.id)}
+            data-featured-card={project.featured ? "true" : undefined}
+          >
             {
-              project.layers && (
-                <div class="project-oled">
-                  <div class="layer-tabs" role="tablist" aria-label={project.name}>
+              project.layers ? (
+                <div class="project-slate">
+                  <div class="arch-diagram">
+                    {
+                      project.id === "sonda-gespad" ? (
+                        <svg viewBox="0 0 460 104" role="img" aria-label={project.name}>
+                          <path class="arch-wire" d="M138 52 H166 M294 52 H322" />
+                          <g class="arch-node" data-svg-node="ui" data-active="true" tabindex="0" role="button">
+                            <rect x="8" y="18" width="130" height="68" rx="8" />
+                            <text x="73" y="45" text-anchor="middle">INTERNET / INTRANET</text>
+                            <text x="73" y="64" text-anchor="middle" opacity="0.75">Vue + Vuetify</text>
+                          </g>
+                          <g class="arch-node" data-svg-node="core" data-active="false" tabindex="0" role="button">
+                            <rect x="166" y="18" width="128" height="68" rx="8" />
+                            <text x="230" y="45" text-anchor="middle">SPRING BOOT 4</text>
+                            <text x="230" y="64" text-anchor="middle" opacity="0.75">SII Core · PG/Oracle</text>
+                          </g>
+                          <g class="arch-node" data-svg-node="lead" data-active="false" tabindex="0" role="button">
+                            <rect x="322" y="18" width="130" height="68" rx="8" />
+                            <text x="387" y="45" text-anchor="middle">DESIGN & AI-NATIVE</text>
+                            <text x="387" y="64" text-anchor="middle" opacity="0.75">Docs · QA · MCP</text>
+                          </g>
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 460 104" role="img" aria-label={project.name}>
+                          <path class="arch-wire" d="M206 52 H254" />
+                          <g class="arch-node" data-svg-node="ssr" data-active="true" tabindex="0" role="button">
+                            <rect x="18" y="18" width="188" height="68" rx="8" />
+                            <text x="112" y="45" text-anchor="middle">10+ MARKETS PORTALS</text>
+                            <text x="112" y="64" text-anchor="middle" opacity="0.75">Nuxt SSR · i18n ES/EN</text>
+                          </g>
+                          <g class="arch-node" data-svg-node="api" data-active="false" tabindex="0" role="button">
+                            <rect x="254" y="18" width="188" height="68" rx="8" />
+                            <text x="348" y="45" text-anchor="middle">REST API & CALENDAR</text>
+                            <text x="348" y="64" text-anchor="middle" opacity="0.75">AdonisJS · JWT · MySQL</text>
+                          </g>
+                        </svg>
+                      )
+                    }
+                  </div>
+
+                  <div class="layer-tabs" role="tablist">
                     {
                       project.layers.map((layer, idx) => (
                         <button
@@ -43,83 +143,52 @@ const compact = projects.items.filter((p) => !p.featured);
                   </div>
                   {
                     project.layers.map((layer, idx) => (
-                      <div
-                        class="layer-panel"
-                        role="tabpanel"
-                        data-layer-panel={layer.id}
-                        hidden={idx !== 0}
-                      >
+                      <div class="layer-panel" role="tabpanel" data-layer-panel={layer.id} hidden={idx !== 0}>
                         <p class="layer-panel__stack">{layer.stack}</p>
                         <p class="layer-panel__detail">{layer.detail}</p>
                       </div>
                     ))
                   }
                 </div>
-              )
-            }
-
-            <div class="project-head">
-              <div>
-                <h3 class="project-title">{project.name}</h3>
-                <span class="project-badge">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span>{project.badge}</span>
-                </span>
-              </div>
-              <span class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
-                {project.timeframe}
-              </span>
-            </div>
-
-            <p class="project-summary">{project.summary}</p>
-            <div class="tag-row">
-              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="projects-compact">
-      {
-        compact.map((project) => (
-          <article class="project-card">
-            {
-              project.image && (
-                <div class="project-media">
-                  <img
-                    src={withBase(project.image)}
-                    alt={project.imageAlt ?? project.name}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )
-            }
-
-            <div class="project-head">
-              <div>
-                <h3 class="project-title">{project.name}</h3>
-                <span class="project-badge">{project.badge}</span>
-              </div>
-              {
-                project.href && (
-                  <a
-                    class="project-link-icon"
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.linkLabel ?? "Open"} — ${project.name}`}
-                  >
-                    ↗
-                  </a>
+              ) : (
+                project.image && (
+                  <div class="project-media">
+                    <img src={withBase(project.image)} alt={project.imageAlt ?? project.name} loading="lazy" decoding="async" />
+                  </div>
                 )
-              }
+              )
+            }
+
+            <div>
+              <span class="project-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>{project.badge}</span>
+              </span>
+              <h3 class="project-title" style="margin-top: 6px;">{project.name}</h3>
             </div>
 
             <p class="project-summary">{project.summary}</p>
-            <div class="tag-row">
-              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+
+            <div class="project-footer">
+              <div class="tag-row">
+                {project.tags.slice(0, 4).map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+
+              <div class="project-actions-bar">
+                {
+                  project.featured ? (
+                    <a class="btn-action" href={caseHref(project.id)}>
+                      {lang === "es" ? "Ver caso de estudio →" : "Read case study →"}
+                    </a>
+                  ) : project.href ? (
+                    <a class="btn-action" href={project.href} target="_blank" rel="noopener noreferrer">
+                      {project.linkLabel ?? (lang === "es" ? "Visitar sitio" : "Visit live")} ↗
+                    </a>
+                  ) : (
+                    <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">{project.timeframe}</span>
+                  )
+                }
+              </div>
             </div>
           </article>
         ))
@@ -129,17 +198,50 @@ const compact = projects.items.filter((p) => !p.featured);
 </section>
 
 <script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-card]"));
+  const grid = document.querySelector<HTMLElement>("[data-projects-grid]");
+  const viewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-view-btn]"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.filterBtn ?? "all";
+      filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      cards.forEach((card) => {
+        const cats = (card.dataset.categories ?? "").split(",");
+        card.hidden = cat !== "all" && !cats.includes(cat);
+      });
+    });
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.viewBtn ?? "grid";
+      viewBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      if (grid) grid.dataset.view = mode;
+    });
+  });
+
   document.querySelectorAll<HTMLElement>("[data-featured-card]").forEach((card) => {
     const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>("[data-layer-btn]"));
     const panels = Array.from(card.querySelectorAll<HTMLElement>("[data-layer-panel]"));
+    const svgNodes = Array.from(card.querySelectorAll<SVGGElement>("[data-svg-node]"));
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.layerBtn;
-        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
-        panels.forEach((p) => {
-          p.hidden = p.dataset.layerPanel !== id;
-        });
+    const activate = (id: string | undefined) => {
+      if (!id) return;
+      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.layerBtn === id ? "true" : "false"));
+      panels.forEach((p) => { p.hidden = p.dataset.layerPanel !== id; });
+      svgNodes.forEach((n) => { n.dataset.active = n.dataset.svgNode === id ? "true" : "false"; });
+    };
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => activate(tab.dataset.layerBtn)));
+    svgNodes.forEach((node) => {
+      node.addEventListener("click", () => activate(node.dataset.svgNode));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate(node.dataset.svgNode);
+        }
       });
     });
   });

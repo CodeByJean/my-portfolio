@@ -1,94 +1,178 @@
 ---
-import type { PortfolioContent } from "@/data/content";
+import type { Locale, PortfolioContent } from "@/data/content";
 
 export interface Props {
+  lang?: Locale;
   process: PortfolioContent["process"];
 }
 
 const { process } = Astro.props;
+const isEs = process.kicker === "CÓMO TRABAJO";
+
+const nodes = isEs
+  ? [
+      {
+        id: "req",
+        step: "01",
+        title: "Requerimiento",
+        actor: "Cliente · JP",
+        summary: "Aterrizo objetivos de negocio, restricciones NDA/regulatorias y alcance real del hito antes de estimar.",
+        output: "Alcance acordado sin ambigüedad",
+      },
+      {
+        id: "doc",
+        step: "02",
+        title: "Design Doc",
+        actor: "Tech Lead",
+        summary: "Redacto el documento de diseño técnico por hito: arquitectura de componentes, contratos API y riesgos tempranos.",
+        output: "Diseño aprobado con JP y equipo",
+      },
+      {
+        id: "arch",
+        step: "03",
+        title: "Arquitectura",
+        actor: "Frontend · Backend",
+        summary: "Defino estándares de UI, estado, accesibilidad WCAG y contratos DTO con backend (Vue/Nuxt, React, Astro, Spring Boot).",
+        output: "Base escalable y mantenible",
+      },
+      {
+        id: "ai",
+        step: "04",
+        title: "AI-Native / MCP",
+        actor: "Célula + Agentes",
+        summary: "Estandarizo agentes, skills, servidores MCP y memoria compartida para multiplicar velocidad con revisión humana.",
+        output: "Entrega acelerada con rigor",
+      },
+      {
+        id: "qa",
+        step: "05",
+        title: "QA Gate",
+        actor: "QA · Code Review",
+        summary: "Dirijo la validación de casos borde, criterios de aceptación y Core Web Vitals antes de pasar a certificación.",
+        output: "Cero sorpresas en certificación",
+      },
+      {
+        id: "prod",
+        step: "06",
+        title: "Producción",
+        actor: "Deploy · Cliente",
+        summary: "Despliegue controlado, monitoreo y retroalimentación directa con cliente para planificar el siguiente hito.",
+        output: "Software vivo en producción",
+      },
+    ]
+  : [
+      {
+        id: "req",
+        step: "01",
+        title: "Discovery",
+        actor: "Client · PM",
+        summary: "Align business goals, NDA/regulatory constraints, and real milestone scope before committing estimates.",
+        output: "Unambiguous milestone scope",
+      },
+      {
+        id: "doc",
+        step: "02",
+        title: "Design Doc",
+        actor: "Tech Lead",
+        summary: "Author the milestone technical design document: component boundaries, API contracts, and early risk mitigation.",
+        output: "Approved blueprint for the squad",
+      },
+      {
+        id: "arch",
+        step: "03",
+        title: "Architecture",
+        actor: "Frontend · Backend",
+        summary: "Set UI, state, WCAG accessibility, and backend DTO standards across Vue/Nuxt, React, Astro, and Spring Boot.",
+        output: "Scalable, maintainable core",
+      },
+      {
+        id: "ai",
+        step: "04",
+        title: "AI-Native / MCP",
+        actor: "Squad + Agents",
+        summary: "Standardize agents, skills, MCP servers, and shared memory to multiply velocity under human review.",
+        output: "High velocity with engineering rigor",
+      },
+      {
+        id: "qa",
+        step: "05",
+        title: "QA Gate",
+        actor: "QA · Code Review",
+        summary: "Direct edge-case validation, acceptance criteria, and Core Web Vitals checks prior to certification.",
+        output: "Zero certification surprises",
+      },
+      {
+        id: "prod",
+        step: "06",
+        title: "Production",
+        actor: "Deploy · Client",
+        summary: "Controlled rollout, monitoring, and direct client feedback loop to shape the next milestone.",
+        output: "Living software in production",
+      },
+    ];
 ---
 
 <section id="process" class="section">
   <div class="container">
     <div class="section-head">
-      <span class="section-kicker section-kicker--violet">{process.kicker}</span>
+      <span class="section-kicker">{process.kicker}</span>
       <h2 class="section-title">{process.heading}</h2>
       <p class="section-subtitle">{process.subtitle}</p>
     </div>
 
-    <div class="process-window" data-process-window>
-      <div class="process-bar">
-        <div class="window-dots" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <div class="process-tabs" role="tablist" aria-label={process.heading}>
-          {
-            process.phases.map((phase, idx) => (
-              <button
-                type="button"
-                class="process-tab"
-                role="tab"
-                aria-selected={idx === 0 ? "true" : "false"}
-                data-phase-btn={phase.id}
-              >
-                {phase.tabLabel}
-              </button>
-            ))
-          }
-        </div>
-
-        <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">
-          {process.windowTitle}
-        </span>
-      </div>
-
-      <div class="process-body">
+    <div class="n8n-canvas" data-n8n-canvas>
+      <div class="n8n-flow" role="tablist" aria-label={process.heading}>
         {
-          process.phases.map((phase, idx) => (
-            <div
-              class="process-panel"
-              role="tabpanel"
-              data-phase-panel={phase.id}
-              hidden={idx !== 0}
+          nodes.map((node, idx) => (
+            <button
+              type="button"
+              class="n8n-node"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-n8n-node={node.id}
             >
-              <div>
-                <p class="process-tool">{phase.tool}</p>
-                <h3 class="process-headline">{phase.headline}</h3>
-                <p class="process-summary">{phase.summary}</p>
-              </div>
-
-              <div class="process-oled">
-                <ul class="process-list">
-                  {phase.deliverables.map((item) => <li>{item}</li>)}
-                </ul>
-                <div class="process-metric">
-                  {phase.metricLabel}: <strong>{phase.metricValue}</strong>
-                </div>
-              </div>
-            </div>
+              <span class="n8n-node__step">{node.step} · {node.actor}</span>
+              <span class="n8n-node__title">{node.title}</span>
+            </button>
           ))
         }
       </div>
+
+      {
+        nodes.map((node, idx) => (
+          <div class="n8n-inspector" role="tabpanel" data-n8n-panel={node.id} hidden={idx !== 0}>
+            <div>
+              <span class="mono" style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 600;">
+                NODE {node.step} — {node.title.toUpperCase()}
+              </span>
+              <p style="margin-top: 8px; color: var(--ink-secondary); font-size: 0.98rem;">
+                {node.summary}
+              </p>
+            </div>
+            <div class="n8n-inspector__meta">
+              <span class="bento-label">{isEs ? "Actores" : "Actors"}</span>
+              <strong>{node.actor}</strong>
+              <span class="bento-label" style="margin-top: 6px;">{isEs ? "Entregable" : "Output"}</span>
+              <strong style="color: var(--accent-blue);">{node.output}</strong>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <script>
-  const win = document.querySelector<HTMLElement>("[data-process-window]");
-  if (win) {
-    const btns = Array.from(win.querySelectorAll<HTMLButtonElement>("[data-phase-btn]"));
-    const panels = Array.from(win.querySelectorAll<HTMLElement>("[data-phase-panel]"));
+  const canvas = document.querySelector<HTMLElement>("[data-n8n-canvas]");
+  if (canvas) {
+    const btns = Array.from(canvas.querySelectorAll<HTMLButtonElement>("[data-n8n-node]"));
+    const panels = Array.from(canvas.querySelectorAll<HTMLElement>("[data-n8n-panel]"));
 
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.phaseBtn;
+        const id = btn.dataset.n8nNode;
         btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-        panels.forEach((p) => {
-          p.hidden = p.dataset.phasePanel !== id;
-        });
+        panels.forEach((p) => { p.hidden = p.dataset.n8nPanel !== id; });
       });
     });
   }

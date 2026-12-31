@@ -8,34 +8,82 @@ export interface Props {
 }
 
 const { lang, nav } = Astro.props;
-const targetLangHref = lang === "es" ? withBase("en/") : withBase("");
-const targetLangLabel = lang === "es" ? "EN" : "ES";
+const esHref = withBase("");
+const enHref = withBase("en/");
+const homeHref = lang === "es" ? esHref : enHref;
+const projectsPageHref = lang === "es" ? withBase("projects/") : withBase("en/projects/");
 ---
 
 <div class="nav-wrap">
   <header class="pill-nav">
-    <a class="brand" href={lang === "es" ? withBase("") : withBase("en/")} aria-label={nav.homeLabel}>
-      <span class="brand__mark" aria-hidden="true">JR</span>
-      <span>CodeByJean</span>
+    <a class="brand" href={homeHref} aria-label={nav.homeLabel}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 52" height="28" fill="none" aria-hidden="true">
+        <g transform="translate(2, 2)">
+          <path
+            d="M27 25V20C27 17.7909 25.2091 16 23 16H11C8.79086 16 7 17.7909 7 20V36C7 38.2091 8.79086 40 11 40H23C25.2091 40 27 38.2091 27 36V32"
+            stroke="var(--ink, #0F172A)"
+            stroke-width="5.2"
+            stroke-linecap="square"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M28 7H20C17.7909 7 16 8.79086 16 11V26C16 28.2091 17.7909 30 20 30H35C37.2091 30 39 28.2091 39 26V18"
+            stroke="var(--ink, #0F172A)"
+            stroke-width="5.2"
+            stroke-linecap="square"
+            stroke-linejoin="round"
+          />
+          <rect x="36.2" y="4.4" width="5.6" height="5.6" rx="1.4" fill="var(--accent-blue, #2563EB)" />
+        </g>
+        <text
+          x="56"
+          y="34"
+          fill="var(--ink, #0F172A)"
+          font-family="var(--font-sans, 'Geist', system-ui, sans-serif)"
+          font-weight="600"
+          font-size="25"
+          letter-spacing="0.02em"
+        >
+          CodeByJean
+        </text>
+      </svg>
     </a>
 
     <nav aria-label="Primary">
       <ul class="nav-links">
-        {
-          nav.links.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
+        <li><a href={`${homeHref}#projects`}>{nav.links[0]?.label}</a></li>
+        <li><a href={`${homeHref}#process`}>{nav.links[1]?.label}</a></li>
+        <li><a href={`${homeHref}#about`}>{nav.links[3]?.label}</a></li>
+        <li><a href={projectsPageHref}>{lang === "es" ? "Catálogo" : "All work"}</a></li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <a class="lang-btn" href={targetLangHref} aria-label={nav.langSwitchLabel}>
-        {targetLangLabel}
+      <div class="lang-segmented" role="group" aria-label={nav.langSwitchLabel}>
+        <a
+          class="lang-seg__opt"
+          href={esHref}
+          aria-current={lang === "es" ? "page" : undefined}
+          data-active={lang === "es" ? "true" : "false"}
+        >
+          ES
+        </a>
+        <a
+          class="lang-seg__opt"
+          href={enHref}
+          aria-current={lang === "en" ? "page" : undefined}
+          data-active={lang === "en" ? "true" : "false"}
+        >
+          EN
+        </a>
+      </div>
+
+      <a class="nav-cta" href={`${homeHref}#contact`}>
+        <span class="nav-cta__dot" aria-hidden="true"></span>
+        <span>{nav.ctaLabel}</span>
+        <span class="nav-cta__arrow" aria-hidden="true">→</span>
       </a>
-      <a class="nav-cta" href="#contact">{nav.ctaLabel}</a>
+
       <button
         type="button"
         class="menu-btn"
@@ -53,17 +101,23 @@ const targetLangLabel = lang === "es" ? "EN" : "ES";
 </div>
 
 <div id="mobile-menu" class="mobile-menu" data-open="false">
-  {
-    nav.links.map((link) => (
-      <a href={link.href} data-mobile-link>
-        {link.label}
-      </a>
-    ))
-  }
-  <a href="#contact" data-mobile-link>{nav.ctaLabel}</a>
+  <a href={`${homeHref}#projects`} data-mobile-link>{nav.links[0]?.label}</a>
+  <a href={`${homeHref}#process`} data-mobile-link>{nav.links[1]?.label}</a>
+  <a href={`${homeHref}#about`} data-mobile-link>{nav.links[3]?.label}</a>
+  <a href={projectsPageHref} data-mobile-link>{lang === "es" ? "Todos los proyectos" : "All projects"}</a>
+  <a href={`${homeHref}#contact`} data-mobile-link>{nav.ctaLabel}</a>
 </div>
 
 <script>
+  const pillNav = document.querySelector<HTMLElement>(".pill-nav");
+  if (pillNav) {
+    const onScroll = () => {
+      pillNav.dataset.scrolled = window.scrollY > 36 ? "true" : "false";
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
   const menu = document.getElementById("mobile-menu");
 

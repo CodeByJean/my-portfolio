@@ -1,11 +1,80 @@
 ---
-import type { PortfolioContent } from "@/data/content";
+import { Image } from "astro:assets";
+import heroImg from "@/assets/image_hero.webp";
+import type { Locale, PortfolioContent } from "@/data/content";
 
 export interface Props {
+  lang: Locale;
   hero: PortfolioContent["hero"];
 }
 
-const { hero } = Astro.props;
+const { lang, hero } = Astro.props;
+
+const scenarios = lang === "es"
+  ? [
+      {
+        id: "legacy",
+        label: "Sistema legacy bloqueado",
+        context: "Cómo abordo una modernización crítica sin detener la operación:",
+        steps: [
+          { day: "DÍAS 1–30", title: "Mapa de contratos & riesgos", desc: "Auditoría del legacy, documento de diseño por hito y acuerdos de alcance con JP y cliente." },
+          { day: "DÍAS 31–60", title: "Núcleo modular en producción", desc: "Arquitectura frontend escalable (Vue/React/Astro) integrada por contratos claros con backend." },
+          { day: "DÍAS 61–90", title: "Entrega predecible & QA Gate", desc: "Criterios de aceptación automatizados y equipo entregando hitos sin sorpresas en certificación." },
+        ],
+      },
+      {
+        id: "team",
+        label: "Equipo sin estándares",
+        context: "Cómo ordeno una célula frontend para multiplicar calidad y velocidad:",
+        steps: [
+          { day: "DÍAS 1–30", title: "Baseline técnico & Code Reviews", desc: "Reglas claras de arquitectura, accesibilidad WCAG y revisiones enfocadas en mantenibilidad." },
+          { day: "DÍAS 31–60", title: "Sistema compartido & Mentoría", desc: "Componentes reutilizables, eliminación de deuda repetitiva y desbloqueo diario a desarrolladores." },
+          { day: "DÍAS 61–90", title: "Autonomía & velocidad sostenida", desc: "Menor tiempo de onboarding y entregas alineadas entre UX, QA, producto y negocio." },
+        ],
+      },
+      {
+        id: "ai",
+        label: "Adopción de IA sin rigor",
+        context: "Cómo estandarizo flujos AI-Native reales para equipos de ingeniería:",
+        steps: [
+          { day: "DÍAS 1–30", title: "Ecosistema compartido", desc: "Definición de agentes, skills, reglas de proyecto y servidores MCP versionados en el repo." },
+          { day: "DÍAS 31–60", title: "Memoria & Specs guiadas", desc: "Decisiones de arquitectura persistentes para que la IA respete patrones y no invente código." },
+          { day: "DÍAS 61–90", title: "Productividad con criterio humano", desc: "Mentoría práctica al equipo para acelerar entregas manteniendo auditoría y Core Web Vitals." },
+        ],
+      },
+    ]
+  : [
+      {
+        id: "legacy",
+        label: "Blocked legacy system",
+        context: "How I lead a mission-critical modernization without stalling operations:",
+        steps: [
+          { day: "DAYS 1–30", title: "Contract & risk mapping", desc: "Legacy audit, milestone technical design doc, and clear scope alignment with PM and client." },
+          { day: "DAYS 31–60", title: "Modular core in production", desc: "Scalable frontend architecture (Vue/React/Astro) aligned via explicit backend API contracts." },
+          { day: "DAYS 61–90", title: "Predictable delivery & QA Gate", desc: "Clear acceptance criteria and a squad shipping milestones with zero certification surprises." },
+        ],
+      },
+      {
+        id: "team",
+        label: "Squad without standards",
+        context: "How I structure a frontend squad to raise both quality and velocity:",
+        steps: [
+          { day: "DAYS 1–30", title: "Technical baseline & reviews", desc: "Clear architecture rules, WCAG accessibility standards, and constructive code reviews." },
+          { day: "DAYS 31–60", title: "Shared system & mentoring", desc: "Reusable components, removing repetitive debt, and daily hands-on unblocking." },
+          { day: "DAYS 61–90", title: "Sustained team autonomy", desc: "Faster onboarding and aligned delivery across UX, QA, product, and business." },
+        ],
+      },
+      {
+        id: "ai",
+        label: "Chaotic AI adoption",
+        context: "How I standardize real AI-Native workflows for engineering teams:",
+        steps: [
+          { day: "DAYS 1–30", title: "Shared agentic ecosystem", desc: "Versioned agents, skills, project rules, and MCP servers shared across the squad." },
+          { day: "DAYS 31–60", title: "Memory & spec-driven flow", desc: "Persistent architectural decisions so AI follows team patterns instead of drifting." },
+          { day: "DAYS 61–90", title: "Velocity with human judgment", desc: "Hands-on mentoring to ship faster while preserving code quality and Core Web Vitals." },
+        ],
+      },
+    ];
 ---
 
 <section class="hero">
@@ -17,106 +86,93 @@ const { hero } = Astro.props;
       <p class="hero__subtitle">{hero.subtitle}</p>
     </div>
 
-    <div class="studio-console" data-studio-console>
-      <div class="oled-screen">
-        <div class="oled-topbar">
-          <span class="oled-status">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>{hero.availability}</span>
-          </span>
-          <span class="mono">
-            <span data-cl-clock>--:--</span> · {hero.location}
-          </span>
+    <div class="impact-sim" data-impact-sim>
+      <div class="impact-sim__bar">
+        <div class="impact-sim__id">
+          <Image
+            class="impact-sim__avatar"
+            src={heroImg}
+            alt="Jean Rodríguez"
+            width={76}
+            height={76}
+            loading="eager"
+          />
+          <div>
+            <strong style="font-size: 0.92rem; display: block;">Jean Rodríguez</strong>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
+              {lang === "es" ? "Simulador de impacto 30 · 60 · 90 días" : "30 · 60 · 90 Day Impact Simulator"}
+            </span>
+          </div>
         </div>
 
+        <span class="mono" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--ink-secondary);">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>{hero.availability}</span>
+          <span>·</span>
+          <span data-cl-clock>--:--</span>
+        </span>
+      </div>
+
+      <div class="impact-sim__scenarios" role="tablist" aria-label="Scenarios">
         {
-          hero.modes.map((mode, idx) => (
-            <div
-              class="oled-panel"
-              role="tabpanel"
-              id={`mode-panel-${mode.id}`}
-              aria-labelledby={`mode-tab-${mode.id}`}
-              data-mode-panel={mode.id}
-              hidden={idx !== 0}
+          scenarios.map((s, idx) => (
+            <button
+              type="button"
+              class="sim-btn"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-sim-btn={s.id}
             >
-              <span class="oled-eyebrow">{mode.eyebrow}</span>
-              <h2 class="oled-title">{mode.title}</h2>
-              <p class="oled-body">{mode.body}</p>
-
-              <div class="oled-grid">
-                {
-                  mode.highlights.map((item) => (
-                    <div class="oled-row">
-                      <span class="oled-row__k">{item.k}</span>
-                      <span class="oled-row__v">{item.v}</span>
-                    </div>
-                  ))
-                }
-              </div>
-
-              {
-                mode.ctaLabel && mode.ctaHref && (
-                  <a class="oled-cta" href={mode.ctaHref}>
-                    {mode.ctaLabel} ↗
-                  </a>
-                )
-              }
-            </div>
+              {s.label}
+            </button>
           ))
         }
       </div>
 
-      <div class="mode-deck">
-        <span class="mode-deck__hint">{hero.modeHint}</span>
-        <div class="mode-grid" role="tablist" aria-label={hero.modeHint}>
-          {
-            hero.modes.map((mode, idx) => (
-              <button
-                type="button"
-                class="mode-btn"
-                role="tab"
-                id={`mode-tab-${mode.id}`}
-                aria-controls={`mode-panel-${mode.id}`}
-                aria-selected={idx === 0 ? "true" : "false"}
-                data-mode-btn={mode.id}
-              >
-                <span class="mode-btn__idx">0{idx + 1}</span>
-                <span class="mode-btn__label">{mode.label}</span>
-              </button>
-            ))
-          }
-        </div>
-      </div>
+      {
+        scenarios.map((s, idx) => (
+          <div class="sim-panel" role="tabpanel" data-sim-panel={s.id} hidden={idx !== 0}>
+            <p style="font-size: 0.92rem; color: var(--ink-secondary);">{s.context}</p>
+            <div class="sim-grid">
+              {
+                s.steps.map((step) => (
+                  <div class="sim-step">
+                    <span class="sim-step__day">{step.day}</span>
+                    <h2 class="sim-step__title">{step.title}</h2>
+                    <p class="sim-step__desc">{step.desc}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
 <script>
-  const consoleEl = document.querySelector<HTMLElement>("[data-studio-console]");
-  if (consoleEl) {
-    const btns = Array.from(consoleEl.querySelectorAll<HTMLButtonElement>("[data-mode-btn]"));
-    const panels = Array.from(consoleEl.querySelectorAll<HTMLElement>("[data-mode-panel]"));
+  const sim = document.querySelector<HTMLElement>("[data-impact-sim]");
+  if (sim) {
+    const btns = Array.from(sim.querySelectorAll<HTMLButtonElement>("[data-sim-btn]"));
+    const panels = Array.from(sim.querySelectorAll<HTMLElement>("[data-sim-panel]"));
 
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.modeBtn;
+        const id = btn.dataset.simBtn;
         btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-        panels.forEach((p) => {
-          p.hidden = p.dataset.modePanel !== id;
-        });
+        panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
       });
     });
   }
 
-  // Live Santiago (America/Santiago) clock
   const updateClocks = () => {
-    const now = new Date();
     const formatted = new Intl.DateTimeFormat("es-CL", {
       timeZone: "America/Santiago",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
-    }).format(now);
+    }).format(new Date());
     document.querySelectorAll("[data-cl-clock]").forEach((el) => {
       el.textContent = formatted;
     });

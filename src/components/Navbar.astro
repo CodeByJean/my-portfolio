@@ -12,7 +12,6 @@ const esHref = withBase("");
 const enHref = withBase("en/");
 const homeHref = lang === "es" ? esHref : enHref;
 const jump = lang === "es" ? "Ir a" : "Jump to";
-const tip = (label: string | undefined, key: string) => `${jump} ${label ?? ""} [${key}]`;
 ---
 
 <div class="nav-wrap">
@@ -52,9 +51,24 @@ const tip = (label: string | undefined, key: string) => `${jump} ${label ?? ""} 
 
     <nav aria-label="Primary">
       <ul class="nav-links">
-        <li><a href={`${homeHref}#projects`} data-tip={tip(nav.links[0]?.label, "P")} data-key="p">{nav.links[0]?.label}</a></li>
-        <li><a href={`${homeHref}#process`} data-tip={tip(nav.links[1]?.label, "W")} data-key="w">{nav.links[1]?.label}</a></li>
-        <li><a href={`${homeHref}#about`} data-tip={tip(nav.links[3]?.label, "A")} data-key="a">{nav.links[3]?.label}</a></li>
+        <li>
+          <a href={`${homeHref}#projects`} data-key="p">
+            {nav.links[0]?.label}
+            <span class="nav-tip" aria-hidden="true">{jump} {nav.links[0]?.label} <kbd>P</kbd></span>
+          </a>
+        </li>
+        <li>
+          <a href={`${homeHref}#process`} data-key="w">
+            {nav.links[1]?.label}
+            <span class="nav-tip" aria-hidden="true">{jump} {nav.links[1]?.label} <kbd>W</kbd></span>
+          </a>
+        </li>
+        <li>
+          <a href={`${homeHref}#about`} data-key="a">
+            {nav.links[3]?.label}
+            <span class="nav-tip" aria-hidden="true">{jump} {nav.links[3]?.label} <kbd>A</kbd></span>
+          </a>
+        </li>
       </ul>
     </nav>
 

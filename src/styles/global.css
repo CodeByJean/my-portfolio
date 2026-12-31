@@ -7,7 +7,7 @@
 :root {
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-sans);
 
   /* Brand palette: Forest / Cream / Coral */
   --forest: #2d493b;
@@ -2645,4 +2645,182 @@ body::after {
 .copy-toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   Cohesion Pass: Geist headings, tactile navbar + <kbd> tips,
+   Process tactile tray, About surface alignment, closer Contact rings
+   ========================================================= */
+.hero__title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4.1vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.project-detail-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+/* Tactile low-relief Navbar */
+.pill-nav {
+  background: rgba(233, 220, 196, 0.78);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-tray);
+}
+
+.nav-links a {
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="true"] {
+  background: var(--surface-card);
+  color: var(--coral-ink);
+  box-shadow:
+    0 0 0 0.5px rgba(31, 51, 41, 0.14),
+    inset 0 1px 0 #fffdf8,
+    0 4px 10px -4px rgba(31, 51, 41, 0.22);
+}
+
+.nav-links a:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Real <kbd> Nav Tooltips */
+.nav-tip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--forest-deep);
+  color: var(--cream);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 0.5px rgba(243, 234, 219, 0.14),
+    0 12px 24px -10px rgba(31, 51, 41, 0.45);
+  transition: opacity 160ms var(--ease), transform 260ms var(--ease-spring);
+}
+
+.nav-tip kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  background: rgba(243, 234, 219, 0.14);
+  color: var(--cream);
+  border: 1px solid rgba(243, 234, 219, 0.28);
+  box-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.nav-links a:hover .nav-tip,
+.nav-links a:focus-visible .nav-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 260ms;
+}
+
+@media (hover: none) {
+  .nav-tip { display: none; }
+}
+
+/* Process section: aligned tactile tray + active coral ring */
+.n8n-canvas {
+  background: var(--bg-subtle);
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-tray);
+  padding: 16px;
+}
+
+.n8n-flow {
+  padding: 6px;
+}
+
+.n8n-node {
+  border-radius: var(--radius-md);
+  border: 0;
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    box-shadow var(--dur-hover) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.n8n-node:hover {
+  transform: translateY(-2px);
+}
+
+.n8n-node[aria-selected="true"] {
+  background: var(--surface-card);
+  box-shadow:
+    0 0 0 1.5px var(--coral),
+    inset 0 1px 0 #fffdf8,
+    0 12px 24px -14px rgba(168, 64, 27, 0.38);
+  transform: translateY(-2px);
+}
+
+.n8n-inspector {
+  margin-top: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: var(--shadow-card);
+}
+
+/* About / Experience: unified tactile surfaces + current milestone highlight */
+.about-cta-banner {
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 0 0.5px rgba(243, 234, 219, 0.16),
+    inset 0 1px 0 rgba(243, 234, 219, 0.18),
+    0 18px 34px -18px rgba(31, 51, 41, 0.45);
+}
+
+.v-item:first-child {
+  box-shadow:
+    0 0 0 1.5px var(--coral),
+    inset 0 1px 0 #fffdf8,
+    0 14px 28px -16px rgba(168, 64, 27, 0.32);
+}
+
+/* Contact: bring SignalRings closer behind .contact-grid */
+.signal-rings--left {
+  right: calc(100% - 120px);
+}
+
+.signal-rings--right {
+  left: calc(100% - 120px);
 }

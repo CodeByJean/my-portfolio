@@ -186,12 +186,19 @@ const qaItems = lang === "es"
   const copyToast = document.querySelector<HTMLElement>("[data-copy-toast]");
   let toastTimer: number | undefined;
 
+  const triggerPulse = () => {
+    if (!contactStage) return;
+    contactStage.classList.remove("is-pulsing");
+    void contactStage.offsetWidth;
+    contactStage.classList.add("is-pulsing");
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>("#contact a.where-row").forEach((link) => {
+    link.addEventListener("click", triggerPulse);
+  });
+
   copyBtn?.addEventListener("click", async () => {
-    if (contactStage) {
-      contactStage.classList.remove("is-pulsing");
-      void contactStage.offsetWidth;
-      contactStage.classList.add("is-pulsing");
-    }
+    triggerPulse();
     if (copyToast) {
       copyToast.hidden = false;
       copyToast.classList.add("is-visible");

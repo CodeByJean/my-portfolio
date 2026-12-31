@@ -136,6 +136,4 @@
     <line class="fg-accent-bar" x1="1324" y1="287" x2="1440" y2="309" filter="url(#cobalt-glow)" />
   </g>
 
-  <!-- Base sólida de anclaje inferior -->
-  <rect class="fg-wall-dark" x="0" y="425" width="1440" height="55" />
 </svg>

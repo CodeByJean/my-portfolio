@@ -2,11 +2,11 @@
   <style>
     .bg-pavilion { fill: var(--border, #E2E8F0); }
     .bg-trim { fill: var(--border-strong, #CBD5E1); }
-    .bg-window { fill: var(--bg-canvas, #F6F8FB); opacity: 0.75; }
+    .bg-window { fill: var(--bg-canvas, #F6F8FB); }
   </style>
 
   <!-- Pabellón lejano izquierdo 1 -->
-  <g opacity="0.85">
+  <g>
     <polygon class="bg-trim" points="0,165 155,152 162,160 0,173" />
     <polygon class="bg-pavilion" points="0,173 148,161 148,320 0,320" />
     <rect class="bg-window" x="14" y="186" width="118" height="10" rx="1" />
@@ -15,7 +15,7 @@
   </g>
 
   <!-- Pabellón lejano izquierdo 2 (centro-izquierda) -->
-  <g opacity="0.9">
+  <g>
     <rect class="bg-trim" x="235" y="158" width="150" height="7" rx="1" />
     <rect class="bg-pavilion" x="245" y="165" width="130" height="155" />
     <rect class="bg-trim" x="200" y="188" width="45" height="5" />
@@ -28,14 +28,14 @@
   </g>
 
   <!-- Conector / puente acristalado central muy lejano -->
-  <g opacity="0.65">
+  <g>
     <rect class="bg-trim" x="560" y="205" width="320" height="5" />
     <rect class="bg-pavilion" x="570" y="210" width="300" height="110" />
     <rect class="bg-window" x="590" y="222" width="260" height="8" rx="1" />
   </g>
 
   <!-- Pabellón lejano derecho 1 (centro-derecha tipo rotonda/campus) -->
-  <g opacity="0.9">
+  <g>
     <path class="bg-trim" d="M985 162 Q1080 148 1175 162 L1175 170 Q1080 156 985 170 Z" />
     <rect class="bg-pavilion" x="995" y="166" width="170" height="154" />
     <rect class="bg-window" x="1012" y="180" width="136" height="9" rx="1" />
@@ -44,7 +44,7 @@
   </g>
 
   <!-- Pabellón lejano derecho 2 (extremo derecho) -->
-  <g opacity="0.85">
+  <g>
     <rect class="bg-trim" x="1265" y="148" width="95" height="7" rx="1" />
     <rect class="bg-pavilion" x="1272" y="155" width="82" height="165" />
     <polygon class="bg-trim" points="1354,170 1440,178 1440,185 1354,177" />

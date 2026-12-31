@@ -1828,7 +1828,7 @@ h4 {
 .hero-layer--sun {
   z-index: 2;
   top: auto;
-  bottom: 24vh;
+  bottom: 25vh;
   pointer-events: none;
   display: flex;
   justify-content: center;
@@ -1856,7 +1856,7 @@ h4 {
   z-index: 3;
   top: auto;
   bottom: 0;
-  padding-bottom: 28vh;
+  padding-bottom: 36vh;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -1869,17 +1869,17 @@ h4 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 28vh;
+  height: 36vh;
   background: var(--border, #e2e8f0);
 }
 
 .hero-layer--title {
   z-index: 4;
-  top: auto;
-  bottom: 49vh;
+  top: 14vh;
+  bottom: auto;
   pointer-events: none;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   padding: 0 20px;
 }
@@ -1887,7 +1887,7 @@ h4 {
 .hero-display {
   text-align: center;
   font-family: "Barlow Condensed", var(--font-sans);
-  font-size: clamp(3rem, 7.2vw, 6.2rem);
+  font-size: clamp(2.6rem, 5.6vw, 4.8rem);
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: 0.01em;
@@ -1902,7 +1902,7 @@ h4 {
   z-index: 5;
   top: auto;
   bottom: 0;
-  padding-bottom: 10vh;
+  padding-bottom: 14vh;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -1915,7 +1915,7 @@ h4 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 10vh;
+  height: 14vh;
   background: var(--ink-secondary, #475569);
 }
 
@@ -1962,15 +1962,26 @@ h4 {
   }
 
   .hero-layer--sun {
-    padding-top: 8vh;
+    bottom: 22vh;
+    padding-top: 0;
   }
 
   .hero-layer--horizon {
-    bottom: 14vh;
+    bottom: 0;
+    padding-bottom: 30vh;
+  }
+
+  .hero-layer--horizon::after {
+    height: 30vh;
   }
 
   .hero-layer--mid {
-    bottom: 6vh;
+    bottom: 0;
+    padding-bottom: 12vh;
+  }
+
+  .hero-layer--mid::after {
+    height: 12vh;
   }
 
   .campus-svg--horizon {
@@ -1991,8 +2002,8 @@ h4 {
 
 @media (max-width: 640px) {
   .hero-layer--title {
-    align-items: flex-start;
-    padding-top: 26vh;
+    top: 15vh;
+    padding-top: 0;
   }
 }
 

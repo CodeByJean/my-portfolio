@@ -74,8 +74,8 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
     </nav>
 
     <div class="nav-actions">
-      <div class="lang-segmented" role="group" aria-label={nav.langSwitchLabel} data-lang-track>
-        <span class="lang-indicator" data-lang-indicator aria-hidden="true"></span>
+      <div class="lang-segmented" role="group" aria-label={nav.langSwitchLabel} data-lang-track data-current-lang={lang}>
+        <span class="lang-indicator" aria-hidden="true"></span>
         <a
           class="lang-seg__opt"
           href={esHref}
@@ -187,7 +187,6 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
   };
 
   setupTrack("[data-nav-track]", "[data-nav-indicator]", ".nav-links a", '.nav-links a[aria-current="true"]', true);
-  setupTrack("[data-lang-track]", "[data-lang-indicator]", ".lang-seg__opt", '.lang-seg__opt[data-active="true"]', false);
 
   if (btn && menu) {
     const close = () => {

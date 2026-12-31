@@ -2968,3 +2968,22 @@ html.intro-done .impact-sim .sim-btn,
 html.intro-done .impact-sim__progress i {
   animation: none !important;
 }
+
+/* Pure-CSS lang-indicator positioning so View Transition snapshots never jump */
+.lang-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.lang-segmented .lang-indicator {
+  opacity: 1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  transform: translate3d(0, 0, 0);
+}
+
+.lang-segmented[data-current-lang="en"] .lang-indicator {
+  transform: translate3d(100%, 0, 0);
+}

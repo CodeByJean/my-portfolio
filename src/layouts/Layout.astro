@@ -90,11 +90,11 @@ const personSchema = {
     <link rel="icon" type="image/svg+xml" href={`${withBase("favicon.svg")}?v=3`} />
     <link rel="apple-touch-icon" sizes="192x192" href={withBase("images/192x192-favicon.png")} />
 
-    <!-- Fonts: Geist + Geist Mono + Barlow Condensed (Hero Display) -->
+    <!-- Fonts: Geist + Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -145,13 +145,27 @@ const personSchema = {
         setTimeout(function () { document.documentElement.classList.add('intro-done'); }, 1800);
         var sel = '.section-head, .project-card, .v-item, .n8n-node, .where-row, .about-sticky';
         var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+        var revealEl = function (el) {
+          el.classList.add('is-in');
+          io.unobserve(el);
+        };
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
+            if (!e.isIntersecting && e.boundingClientRect.top > window.innerHeight) return;
+            revealEl(e.target);
           });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        }, { rootMargin: '0px 0px 40px 0px', threshold: 0.01 });
+        var revealInViewOrAbove = function (targetId) {
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (target) {
+            target.querySelectorAll('[data-reveal]').forEach(revealEl);
+          }
+          els.forEach(function (el) {
+            if (el.classList.contains('is-in')) return;
+            var r = el.getBoundingClientRect();
+            if (r.top <= window.innerHeight + 40) revealEl(el);
+          });
+        };
         els.forEach(function (el) {
           var r = el.getBoundingClientRect();
           if (r.top < window.innerHeight && r.bottom > 0) return;
@@ -160,23 +174,79 @@ const personSchema = {
           el.setAttribute('data-reveal', '');
           io.observe(el);
         });
+        if (window.location.hash) {
+          revealInViewOrAbove(window.location.hash.slice(1));
+        }
+        window.addEventListener('hashchange', function () {
+          revealInViewOrAbove(window.location.hash.slice(1));
+        });
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href*="#"]') : null;
+          if (!a) return;
+          var hash = (a.getAttribute('href') || '').split('#')[1];
+          if (hash) {
+            revealInViewOrAbove(hash);
+            setTimeout(function () { revealInViewOrAbove(hash); }, 350);
+          }
+        });
+        var scrollRaf = 0;
+        window.addEventListener('scroll', function () {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(function () {
+            scrollRaf = 0;
+            revealInViewOrAbove('');
+          });
+        }, { passive: true });
       })();
     </script>
     <script is:inline>
       (function () {
-        if (!('IntersectionObserver' in window)) return;
         var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href*="#"]'));
         var map = {};
         links.forEach(function (a) { map[a.getAttribute('href').split('#')[1]] = a; });
-        var vis = {};
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
-          var active = Object.keys(map).filter(function (id) { return vis[id]; })[0];
+        var sectionIds = Object.keys(map).concat(['contact']);
+        var sections = sectionIds
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+        if (!sections.length) return;
+
+        var current = null;
+        var update = function () {
+          var probeY = Math.min(260, window.innerHeight * 0.35);
+          var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+          var active = '';
+
+          if (atBottom) {
+            active = sections[sections.length - 1].id;
+          } else {
+            for (var i = 0; i < sections.length; i++) {
+              if (sections[i].getBoundingClientRect().top <= probeY) {
+                active = sections[i].id;
+              }
+            }
+          }
+
+          var navActive = map[active] ? active : '';
+          if (navActive === current) return;
+          current = navActive;
           links.forEach(function (a) { a.removeAttribute('aria-current'); });
-          if (active) map[active].setAttribute('aria-current', 'true');
+          if (navActive) map[navActive].setAttribute('aria-current', 'true');
           window.dispatchEvent(new CustomEvent('nav:active'));
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+        };
+
+        var raf = 0;
+        var schedule = function () {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = 0;
+            update();
+          });
+        };
+
+        update();
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule, { passive: true });
+        window.addEventListener('hashchange', schedule);
       })();
     </script>
     <script is:inline>
@@ -184,7 +254,7 @@ const personSchema = {
         if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
         var t = e.target;
         if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-        var a = document.querySelector('.nav-links a[data-key="' + e.key.toLowerCase() + '"]');
+        var a = document.querySelector('.nav-links a[data-key="' + e.key.toLowerCase() + '"], .nav-cta[data-key="' + e.key.toLowerCase() + '"]');
         if (!a) return;
         var id = a.getAttribute('href').split('#')[1];
         var el = id && document.getElementById(id);

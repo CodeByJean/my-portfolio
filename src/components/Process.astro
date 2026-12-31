@@ -15,7 +15,7 @@ const nodes = isEs
         id: "req",
         step: "01",
         title: "Requerimiento",
-        actor: "Cliente · JP",
+        actor: "Cliente · PM / Jefe de Proyecto",
         summary: "Aterrizo objetivos de negocio, restricciones NDA/regulatorias y alcance real del hito antes de estimar.",
         output: "Alcance acordado sin ambigüedad",
       },
@@ -25,7 +25,7 @@ const nodes = isEs
         title: "Design Doc",
         actor: "Tech Lead",
         summary: "Redacto el documento de diseño técnico por hito: arquitectura de componentes, contratos API y riesgos tempranos.",
-        output: "Diseño aprobado con JP y equipo",
+        output: "Diseño aprobado con PM y equipo",
       },
       {
         id: "arch",
@@ -121,29 +121,71 @@ const nodes = isEs
     </div>
 
     <div class="n8n-canvas" data-n8n-canvas>
-      <div class="n8n-flow" role="tablist" aria-label={process.heading}>
-        {
-          nodes.map((node, idx) => (
-            <button
-              type="button"
-              class="n8n-node"
-              role="tab"
-              aria-selected={idx === 0 ? "true" : "false"}
-              data-n8n-node={node.id}
-            >
-              <span class="n8n-node__step">{node.step} · {node.actor}</span>
-              <span class="n8n-node__title">{node.title}</span>
-            </button>
-          ))
-        }
+      <div class="n8n-phases" role="tablist" aria-label={process.heading}>
+        <div class="n8n-phase">
+          <span class="mono n8n-phase__label">
+            {isEs ? "Fase 1 · Descubrimiento y Diseño (01–03)" : "Phase 1 · Discovery & Design (01–03)"}
+          </span>
+          <div class="n8n-flow n8n-flow--phase">
+            {
+              nodes.slice(0, 3).map((node, idx) => (
+                <button
+                  type="button"
+                  class="n8n-node"
+                  role="tab"
+                  id={`n8n-tab-${node.id}`}
+                  aria-controls={`n8n-panel-${node.id}`}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  tabindex={idx === 0 ? 0 : -1}
+                  data-n8n-node={node.id}
+                >
+                  <span class="n8n-node__step">{node.step} · {node.actor}</span>
+                  <span class="n8n-node__title">{node.title}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="n8n-phase">
+          <span class="mono n8n-phase__label">
+            {isEs ? "Fase 2 · Construcción y Entrega (04–06)" : "Phase 2 · Build & Ship (04–06)"}
+          </span>
+          <div class="n8n-flow n8n-flow--phase">
+            {
+              nodes.slice(3, 6).map((node) => (
+                <button
+                  type="button"
+                  class="n8n-node"
+                  role="tab"
+                  id={`n8n-tab-${node.id}`}
+                  aria-controls={`n8n-panel-${node.id}`}
+                  aria-selected="false"
+                  tabindex={-1}
+                  data-n8n-node={node.id}
+                >
+                  <span class="n8n-node__step">{node.step} · {node.actor}</span>
+                  <span class="n8n-node__title">{node.title}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
       </div>
 
       {
         nodes.map((node, idx) => (
-          <div class="n8n-inspector" role="tabpanel" data-n8n-panel={node.id} hidden={idx !== 0}>
+          <div
+            class="n8n-inspector"
+            role="tabpanel"
+            id={`n8n-panel-${node.id}`}
+            aria-labelledby={`n8n-tab-${node.id}`}
+            data-n8n-panel={node.id}
+            hidden={idx !== 0}
+          >
             <div>
               <span class="mono" style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 600;">
-                NODE {node.step} — {node.title.toUpperCase()}
+                {isEs ? "NODO" : "NODE"} {node.step} — {node.title.toUpperCase()}
               </span>
               <p style="margin-top: 8px; color: var(--ink-secondary); font-size: 0.98rem;">
                 {node.summary}
@@ -168,11 +210,29 @@ const nodes = isEs
     const btns = Array.from(canvas.querySelectorAll<HTMLButtonElement>("[data-n8n-node]"));
     const panels = Array.from(canvas.querySelectorAll<HTMLElement>("[data-n8n-panel]"));
 
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.n8nNode;
-        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-        panels.forEach((p) => { p.hidden = p.dataset.n8nPanel !== id; });
+    const activate = (btn: HTMLButtonElement, moveFocus = false) => {
+      const id = btn.dataset.n8nNode;
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.n8nPanel !== id; });
+      if (moveFocus) btn.focus();
+    };
+
+    btns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activate(btn));
+      btn.addEventListener("keydown", (e) => {
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % btns.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + btns.length) % btns.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = btns.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          activate(btns[nextIdx], true);
+        }
       });
     });
   }

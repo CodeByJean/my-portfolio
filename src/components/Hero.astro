@@ -17,7 +17,7 @@ const scenarios = lang === "es"
         label: "Sistema legacy bloqueado",
         context: "Cómo abordo una modernización crítica sin detener la operación:",
         steps: [
-          { day: "DÍAS 1–30", title: "Mapa de contratos & riesgos", desc: "Auditoría del legacy, documento de diseño por hito y acuerdos de alcance con JP y cliente." },
+          { day: "DÍAS 1–30", title: "Mapa de contratos & riesgos", desc: "Auditoría del legacy, documento de diseño por hito y acuerdos de alcance con PM / Jefe de Proyecto y cliente." },
           { day: "DÍAS 31–60", title: "Núcleo modular en producción", desc: "Arquitectura frontend escalable (Vue/React/Astro) integrada por contratos claros con backend." },
           { day: "DÍAS 61–90", title: "Entrega predecible & QA Gate", desc: "Criterios de aceptación automatizados y equipo entregando hitos sin sorpresas en certificación." },
         ],
@@ -37,7 +37,7 @@ const scenarios = lang === "es"
         label: "Adopción de IA sin rigor",
         context: "Cómo estandarizo flujos AI-Native reales para equipos de ingeniería:",
         steps: [
-          { day: "DÍAS 1–30", title: "Ecosistema compartido", desc: "Definición de agentes, skills, reglas de proyecto y servidores MCP versionados en el repo." },
+          { day: "DÍAS 1–30", title: "Ecosistema compartido", desc: "Definición de agentes, skills, reglas de proyecto y servidores MCP (Model Context Protocol) versionados en el repo." },
           { day: "DÍAS 31–60", title: "Memoria & Specs guiadas", desc: "Decisiones de arquitectura persistentes para que la IA respete patrones y no invente código." },
           { day: "DÍAS 61–90", title: "Productividad con criterio humano", desc: "Mentoría práctica al equipo para acelerar entregas manteniendo auditoría y Core Web Vitals." },
         ],
@@ -106,23 +106,30 @@ const scenarios = lang === "es"
           </div>
         </div>
 
-        <span class="mono" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--ink-secondary);">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>{hero.availability}</span>
-          <span>·</span>
-          <span data-cl-clock>--:--</span>
+        <span class="mono impact-sim__status">
+          <span class="impact-sim__status-main">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{hero.availability}</span>
+          </span>
+          <span class="impact-sim__status-clock">
+            <span aria-hidden="true">·</span>
+            <span data-cl-clock>--:--</span>
+          </span>
         </span>
       </div>
       <div class="impact-sim__progress" aria-hidden="true"><i data-sim-progress></i></div>
 
-      <div class="impact-sim__scenarios" role="tablist" aria-label="Scenarios">
+      <div class="impact-sim__scenarios" role="tablist" aria-label={lang === "es" ? "Escenarios" : "Scenarios"}>
         {
           scenarios.map((s, idx) => (
             <button
               type="button"
               class="sim-btn"
               role="tab"
+              id={`sim-tab-${s.id}`}
+              aria-controls={`sim-panel-${s.id}`}
               aria-selected={idx === 0 ? "true" : "false"}
+              tabindex={idx === 0 ? 0 : -1}
               data-sim-btn={s.id}
             >
               {s.label}
@@ -133,7 +140,14 @@ const scenarios = lang === "es"
 
       {
         scenarios.map((s, idx) => (
-          <div class="sim-panel" role="tabpanel" data-sim-panel={s.id} hidden={idx !== 0}>
+          <div
+            class="sim-panel"
+            role="tabpanel"
+            id={`sim-panel-${s.id}`}
+            aria-labelledby={`sim-tab-${s.id}`}
+            data-sim-panel={s.id}
+            hidden={idx !== 0}
+          >
             <p style="font-size: 0.92rem; color: var(--ink-secondary);">{s.context}</p>
             <div class="sim-grid">
               {
@@ -161,15 +175,33 @@ const scenarios = lang === "es"
     const panels = Array.from(sim.querySelectorAll<HTMLElement>("[data-sim-panel]"));
     const bar = sim.querySelector<HTMLElement>("[data-sim-progress]");
 
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.simBtn;
-        btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-        panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
-        if (bar) {
-          bar.style.animation = "none";
-          void bar.offsetWidth;
-          bar.style.animation = "";
+    const activate = (btn: HTMLButtonElement, moveFocus = false) => {
+      const id = btn.dataset.simBtn;
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
+      if (moveFocus) btn.focus();
+      if (bar) {
+        bar.style.animation = "none";
+        void bar.offsetWidth;
+        bar.style.animation = "";
+      }
+    };
+
+    btns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activate(btn));
+      btn.addEventListener("keydown", (e) => {
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % btns.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + btns.length) % btns.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = btns.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          activate(btns[nextIdx], true);
         }
       });
     });

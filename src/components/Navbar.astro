@@ -49,7 +49,7 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
       </svg>
     </a>
 
-    <nav aria-label="Primary" class="nav-track" data-nav-track>
+    <nav aria-label={lang === "es" ? "Navegación principal" : "Primary"} class="nav-track" data-nav-track>
       <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
       <ul class="nav-links">
         <li>
@@ -94,16 +94,17 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
         </a>
       </div>
 
-      <a class="nav-cta" href={`${homeHref}#contact`}>
-        <span class="nav-cta__dot" aria-hidden="true"></span>
+      <a class="nav-cta" href={`${homeHref}#contact`} data-key="c">
         <span>{nav.ctaLabel}</span>
-        <span class="nav-cta__arrow" aria-hidden="true">→</span>
+        <span class="nav-tip" aria-hidden="true">{jump} {nav.ctaLabel} <kbd>C</kbd></span>
       </a>
 
       <button
         type="button"
         class="menu-btn"
         data-menu-btn
+        data-open-label={nav.openMenu}
+        data-close-label={nav.closeMenu}
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label={nav.openMenu}
@@ -188,20 +189,74 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
 
   setupTrack("[data-nav-track]", "[data-nav-indicator]", ".nav-links a", '.nav-links a[aria-current="true"]', true);
 
+  const brandLink = document.querySelector<HTMLAnchorElement>(".brand");
+  brandLink?.addEventListener("click", (e) => {
+    const href = brandLink.getAttribute("href");
+    if (!href) return;
+    const targetUrl = new URL(href, window.location.origin);
+    const norm = (p: string) => p.replace(/\/+$/, "") || "/";
+    if (norm(targetUrl.pathname) !== norm(window.location.pathname)) return;
+    e.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    if (window.location.hash) {
+      history.replaceState(null, "", targetUrl.pathname);
+    }
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>(".lang-seg__opt").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (!window.location.hash || link.dataset.active === "true") return;
+      e.preventDefault();
+      window.location.href = `${link.getAttribute("href")}${window.location.hash}`;
+    });
+  });
+
   if (btn && menu) {
-    const close = () => {
+    const openLabel = btn.dataset.openLabel ?? "Open menu";
+    const closeLabel = btn.dataset.closeLabel ?? "Close menu";
+
+    const close = (restoreFocus = false) => {
+      if (menu.dataset.open !== "true") return;
       menu.dataset.open = "false";
       btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", openLabel);
+      if (restoreFocus) btn.focus();
+    };
+
+    const openMenu = () => {
+      menu.dataset.open = "true";
+      btn.setAttribute("aria-expanded", "true");
+      btn.setAttribute("aria-label", closeLabel);
+      const firstLink = menu.querySelector<HTMLAnchorElement>("[data-mobile-link]");
+      firstLink?.focus();
     };
 
     btn.addEventListener("click", () => {
-      const open = menu.dataset.open === "true";
-      menu.dataset.open = open ? "false" : "true";
-      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (menu.dataset.open === "true") {
+        close();
+      } else {
+        openMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.dataset.open === "true") {
+        e.preventDefault();
+        close(true);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (menu.dataset.open !== "true") return;
+      const target = e.target as Node | null;
+      if (target && !menu.contains(target) && !btn.contains(target)) {
+        close();
+      }
     });
 
     menu.querySelectorAll("[data-mobile-link]").forEach((el) => {
-      el.addEventListener("click", close);
+      el.addEventListener("click", () => close());
     });
   }
 </script>

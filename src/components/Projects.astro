@@ -101,6 +101,9 @@ const labels =
               <span class="project-index-body">
                 <strong class="project-index-name">{project.name}</strong>
                 <span class="project-index-sub">{project.role} · {project.timeframe}</span>
+                <span class="project-index-tags" aria-hidden="true">
+                  {project.tags.slice(0, 2).map((tag) => <span class="mono project-index-tag">{tag}</span>)}
+                </span>
               </span>
               <span class="project-index-arrow" aria-hidden="true">→</span>
             </button>
@@ -318,7 +321,9 @@ const labels =
     if (next) {
       e.preventDefault();
       selectProject(next.dataset.projectTab);
-      if (isArrow) next.focus();
+      if (isArrow || (sectionEl && sectionEl.contains(document.activeElement))) {
+        next.focus({ preventScroll: true });
+      }
     }
   });
 

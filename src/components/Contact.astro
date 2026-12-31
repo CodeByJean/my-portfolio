@@ -20,12 +20,12 @@ const qaItems = lang === "es"
       {
         id: "lead",
         q: "¿Cómo lideras un equipo?",
-        a: "Redacto documentos de diseño técnico por hito antes de codear, hago code reviews enfocados en arquitectura, coordino directamente con QA y tomo decisiones críticas junto al JP y el cliente.",
+        a: "Redacto documentos de diseño técnico por hito antes de codear, hago code reviews enfocados en arquitectura, coordino directamente con QA y tomo decisiones críticas junto al PM / Jefe de Proyecto y el cliente.",
       },
       {
         id: "ai",
         q: "¿Cómo usas IA en equipo?",
-        a: "Estandarizo flujos AI-Native con agentes, skills, servidores MCP y memoria compartida para multiplicar la velocidad sin sacrificar calidad, accesibilidad ni control arquitectónico.",
+        a: "Estandarizo flujos AI-Native con agentes, skills, servidores MCP (Model Context Protocol) y memoria compartida para multiplicar la velocidad sin sacrificar calidad, accesibilidad ni control arquitectónico.",
       },
       {
         id: "avail",
@@ -47,7 +47,7 @@ const qaItems = lang === "es"
       {
         id: "ai",
         q: "How do you use AI with teams?",
-        a: "I standardize AI-Native workflows with agents, skills, MCP servers, and shared memory to multiply velocity without sacrificing quality, accessibility, or architectural rigor.",
+        a: "I standardize AI-Native workflows with agents, skills, MCP (Model Context Protocol) servers, and shared memory to multiply velocity without sacrificing quality, accessibility, or architectural rigor.",
       },
       {
         id: "avail",
@@ -92,7 +92,7 @@ const qaItems = lang === "es"
           {lang === "es" ? "CONSULTA RÁPIDA PARA RECLUTADORES" : "QUICK RECRUITER Q&A"}
         </span>
 
-        <div class="qa-chips" role="group" aria-label="Quick questions">
+        <div class="qa-chips" role="group" aria-label={lang === "es" ? "Preguntas rápidas" : "Quick questions"}>
           {
             qaItems.map((item, idx) => (
               <button
@@ -114,23 +114,30 @@ const qaItems = lang === "es"
       </div>
 
       <div class="where-list">
-        <span class="bento-label" style="padding: 0 4px;">{contact.whereTitle}</span>
+        <div class="where-list__head">
+          <span class="bento-label" style="padding: 0 4px;">{contact.whereTitle}</span>
+          <span class="mono where-list__sla">
+            {lang === "es" ? "Respuesta habitual: < 24h · UTC-3" : "Typical response: < 24h · UTC-3"}
+          </span>
+        </div>
 
-        <div class="where-row">
+        <button
+          type="button"
+          class="where-row where-row--copy"
+          data-copy-email={contact.email}
+          data-copy-label={contact.copyLabel}
+          data-copied-label={contact.copiedLabel}
+          data-copied-toast={lang === "es" ? "Correo copiado al portapapeles" : "Email copied to clipboard"}
+          data-fallback-toast={lang === "es" ? "Abriendo cliente de correo…" : "Opening mail client…"}
+        >
           <div>
             <strong>Email</strong>
             <div class="where-row__handle">{contact.email}</div>
           </div>
-          <button
-            type="button"
-            class="copy-btn"
-            data-copy-email={contact.email}
-            data-copy-label={contact.copyLabel}
-            data-copied-label={contact.copiedLabel}
-          >
+          <span class="copy-btn" data-copy-pill aria-hidden="true">
             {contact.copyLabel}
-          </button>
-        </div>
+          </span>
+        </button>
 
         {
           socialLinks
@@ -182,9 +189,22 @@ const qaItems = lang === "es"
   });
 
   const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const copyPill = copyBtn?.querySelector<HTMLElement>("[data-copy-pill]");
   const contactStage = document.querySelector<HTMLElement>("[data-contact-stage]");
   const copyToast = document.querySelector<HTMLElement>("[data-copy-toast]");
   let toastTimer: number | undefined;
+
+  const showToast = (message: string) => {
+    if (!copyToast) return;
+    copyToast.textContent = message;
+    copyToast.hidden = false;
+    copyToast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      copyToast.classList.remove("is-visible");
+      window.setTimeout(() => { copyToast.hidden = true; }, 220);
+    }, 2400);
+  };
 
   const triggerPulse = () => {
     if (!contactStage) return;
@@ -199,25 +219,20 @@ const qaItems = lang === "es"
 
   copyBtn?.addEventListener("click", async () => {
     triggerPulse();
-    if (copyToast) {
-      copyToast.hidden = false;
-      copyToast.classList.add("is-visible");
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => {
-        copyToast.classList.remove("is-visible");
-        window.setTimeout(() => { copyToast.hidden = true; }, 220);
-      }, 2400);
-    }
     const email = copyBtn.dataset.copyEmail ?? "";
     const copied = copyBtn.dataset.copiedLabel ?? "Copied";
     const original = copyBtn.dataset.copyLabel ?? "Copy";
+    const copiedToast = copyBtn.dataset.copiedToast ?? "Email copied to clipboard";
+    const fallbackToast = copyBtn.dataset.fallbackToast ?? "Opening mail client…";
     try {
       await navigator.clipboard.writeText(email);
-      copyBtn.textContent = copied;
-      setTimeout(() => {
-        copyBtn.textContent = original;
+      showToast(copiedToast);
+      if (copyPill) copyPill.textContent = copied;
+      window.setTimeout(() => {
+        if (copyPill) copyPill.textContent = original;
       }, 1800);
     } catch {
+      showToast(fallbackToast);
       window.location.href = `mailto:${email}`;
     }
   });

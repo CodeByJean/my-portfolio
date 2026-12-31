@@ -86,7 +86,8 @@ const scenarios = lang === "es"
       <p class="hero__subtitle">{hero.subtitle}</p>
     </div>
 
-    <div class="impact-sim" data-impact-sim>
+    <div class="impact-sim-tray">
+      <div class="impact-sim" data-impact-sim>
       <div class="impact-sim__bar">
         <div class="impact-sim__id">
           <Image
@@ -112,6 +113,7 @@ const scenarios = lang === "es"
           <span data-cl-clock>--:--</span>
         </span>
       </div>
+      <div class="impact-sim__progress" aria-hidden="true"><i data-sim-progress></i></div>
 
       <div class="impact-sim__scenarios" role="tablist" aria-label="Scenarios">
         {
@@ -147,6 +149,7 @@ const scenarios = lang === "es"
           </div>
         ))
       }
+      </div>
     </div>
   </div>
 </section>
@@ -156,12 +159,18 @@ const scenarios = lang === "es"
   if (sim) {
     const btns = Array.from(sim.querySelectorAll<HTMLButtonElement>("[data-sim-btn]"));
     const panels = Array.from(sim.querySelectorAll<HTMLElement>("[data-sim-panel]"));
+    const bar = sim.querySelector<HTMLElement>("[data-sim-progress]");
 
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.simBtn;
         btns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
         panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
+        if (bar) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
       });
     });
   }

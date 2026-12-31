@@ -57,7 +57,7 @@ const qaItems = lang === "es"
     ];
 ---
 
-<section id="contact" class="section">
+<section id="contact" class="section contact-section">
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">{contact.kicker}</span>
@@ -65,7 +65,28 @@ const qaItems = lang === "es"
       <p class="section-subtitle">{contact.subtitle}</p>
     </div>
 
-    <div class="contact-grid">
+    <div class="contact-stage" data-contact-stage>
+      <div class="contact-dots" aria-hidden="true"></div>
+      <div class="contact-rings" aria-hidden="true">
+        {
+          ["left", "right"].map((side) => (
+            <svg class={`signal-rings signal-rings--${side}`} viewBox="0 -360 440 720" fill="none">
+              {
+                [108, 146, 188, 236, 290, 350].map((r, i) => (
+                  <g class="signal-ring-group" style={`opacity: ${(0.48 - i * 0.05).toFixed(2)}; --ring-i: ${i};`}>
+                    <circle cx="-60" cy="0" r={r} stroke="#fffdf8" stroke-width="2.4" transform="translate(0 0.9)" />
+                    <circle cx="-60" cy="0" r={r} stroke="rgba(31, 51, 41, 0.16)" stroke-width="2" transform="translate(0 -0.6)" />
+                    <circle cx="-60" cy="0" r={r} stroke="rgba(45, 73, 59, 0.28)" stroke-width="1.4" />
+                    <circle class="signal-ring-pulse" cx="-60" cy="0" r={r} stroke="#ff7f50" stroke-width="2" />
+                  </g>
+                ))
+              }
+            </svg>
+          ))
+        }
+      </div>
+
+      <div class="contact-grid">
       <div class="qa-box" data-qa-box>
         <span class="bento-label" style="color: var(--accent-blue);">
           {lang === "es" ? "CONSULTA RÁPIDA PARA RECLUTADORES" : "QUICK RECRUITER Q&A"}
@@ -132,6 +153,10 @@ const qaItems = lang === "es"
         }
       </div>
     </div>
+    </div>
+    <div class="copy-toast mono" data-copy-toast role="status" aria-live="polite" hidden>
+      {lang === "es" ? "Correo copiado al portapapeles" : "Email copied to clipboard"}
+    </div>
   </div>
 </section>
 
@@ -157,7 +182,25 @@ const qaItems = lang === "es"
   });
 
   const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const contactStage = document.querySelector<HTMLElement>("[data-contact-stage]");
+  const copyToast = document.querySelector<HTMLElement>("[data-copy-toast]");
+  let toastTimer: number | undefined;
+
   copyBtn?.addEventListener("click", async () => {
+    if (contactStage) {
+      contactStage.classList.remove("is-pulsing");
+      void contactStage.offsetWidth;
+      contactStage.classList.add("is-pulsing");
+    }
+    if (copyToast) {
+      copyToast.hidden = false;
+      copyToast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        window.setTimeout(() => { copyToast.hidden = true; }, 220);
+      }, 2400);
+    }
     const email = copyBtn.dataset.copyEmail ?? "";
     const copied = copyBtn.dataset.copiedLabel ?? "Copied";
     const original = copyBtn.dataset.copyLabel ?? "Copy";

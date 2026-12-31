@@ -2675,14 +2675,25 @@ body::after {
   line-height: 1.12;
 }
 
-/* Tactile low-relief Navbar */
+/* Tactile Navbar: bright elevated shell + recessed tray only around .nav-links */
 .pill-nav {
-  background: rgba(233, 220, 196, 0.78);
+  background: rgba(251, 246, 236, 0.92);
   backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-tray);
+  box-shadow: var(--shadow-card);
+}
+
+.nav-links {
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(31, 51, 41, 0.055);
+  box-shadow:
+    inset 0 1.5px 3px rgba(31, 51, 41, 0.12),
+    inset 0 0 0 0.5px rgba(31, 51, 41, 0.08),
+    0 1px 0 #fffdf8;
 }
 
 .nav-links a {
+  min-height: 36px;
   transition:
     background-color var(--fast) var(--ease),
     color var(--fast) var(--ease),
@@ -2697,7 +2708,7 @@ body::after {
   box-shadow:
     0 0 0 0.5px rgba(31, 51, 41, 0.14),
     inset 0 1px 0 #fffdf8,
-    0 4px 10px -4px rgba(31, 51, 41, 0.22);
+    0 4px 10px -4px rgba(31, 51, 41, 0.24);
 }
 
 .nav-links a:active {

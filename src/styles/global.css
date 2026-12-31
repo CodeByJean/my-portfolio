@@ -1,58 +1,81 @@
 /* =========================================================
-   CodeByJean — Harmonious Studio Editorial Design System
-   Cool Studio Canvas (#F6F8FB) + Deep Slate Ink (#1E293B)
-   + Cobalt (#2563EB) + Emerald (#059669) + Amber (#D97706) + Violet (#7C3AED)
-   Zero Jet Black · Zero Neumorphism
+   CodeByJean design system
+   Forest #2D493B + Cream #F3EADB + Coral #FF7F50
+   Tactile surfaces (hairline + inner highlight + layered shadow)
    ========================================================= */
 
 :root {
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 
-  /* Harmonious Light Studio Surfaces */
-  --bg-canvas: #f6f8fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #edf2f7;
+  /* Brand palette: Forest / Cream / Coral */
+  --forest: #2d493b;
+  --forest-deep: #1f3329;
+  --cream: #f3eadb;
+  --cream-light: #fbf6ec;
+  --cream-deep: #e9dcc4;
+  --coral: #ff7f50;
+  --coral-ink: #a8401b; /* AA-safe coral for small text on cream */
+  --coral-ink-hover: #8a3314;
 
-  /* Deep Slate Accent Surface (replaces harsh jet black) */
-  --slate-bg: #1e293b;
-  --slate-surface: #273549;
-  --slate-border: rgba(248, 250, 252, 0.14);
-  --slate-ink: #f8fafc;
-  --slate-muted: #cbd5e1;
+  /* Surfaces */
+  --bg-canvas: var(--cream);
+  --bg-surface: var(--cream-light);
+  --bg-subtle: var(--cream-deep);
 
-  /* Single Brand Accent (Strict 60-30-10 Hierarchy) */
-  --tint-blue: #eff6ff;
-  --tint-blue-border: #bfdbfe;
-  --tint-emerald: #f8fafc;
-  --tint-emerald-border: #e2e8f0;
-  --tint-amber: #f8fafc;
-  --tint-amber-border: #e2e8f0;
-  --tint-violet: #f8fafc;
-  --tint-violet-border: #e2e8f0;
+  /* Forest accent surface */
+  --slate-bg: var(--forest);
+  --slate-surface: #38594a;
+  --slate-border: rgba(243, 234, 219, 0.16);
+  --slate-ink: var(--cream);
+  --slate-muted: #cdc6b1;
+
+  /* Coral tints */
+  --tint-blue: #f7e0cf;
+  --tint-blue-border: #eebb9d;
+  --tint-emerald: var(--cream-light);
+  --tint-emerald-border: #dccfb6;
+  --tint-amber: var(--cream-light);
+  --tint-amber-border: #dccfb6;
+  --tint-violet: var(--cream-light);
+  --tint-violet-border: #dccfb6;
 
   /* Ink */
-  --ink: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --ink: var(--forest-deep);
+  --ink-secondary: #3e5247;
+  --ink-muted: #52645a;
 
   /* Borders */
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: #dccfb6;
+  --border-strong: #c7b896;
 
-  /* Accents — Cobalt Primary Only + Emerald Live Dot */
-  --accent-blue: #2563eb;
-  --accent-blue-hover: #1d4ed8;
-  --accent-orange: #2563eb;
-  --accent-emerald: #2563eb;
-  --accent-violet: #2563eb;
-  --live: #10b981;
+  /* Accents (legacy names kept; values are brand coral) */
+  --accent-blue: var(--coral-ink);
+  --accent-blue-hover: var(--coral-ink-hover);
+  --accent-orange: var(--coral);
+  --accent-emerald: var(--coral-ink);
+  --accent-violet: var(--coral-ink);
+  --live: #3fa56b;
 
+  /* Tactile surface recipe */
+  --surface-card: linear-gradient(180deg, #fdf9f1, #f8f0e1);
+  --shadow-card:
+    0 0 0 0.5px rgba(31, 51, 41, 0.14),
+    inset 0 1px 0 #fffdf8,
+    0 1px 2px rgba(31, 51, 41, 0.07),
+    0 14px 28px -16px rgba(31, 51, 41, 0.3);
+  --shadow-tray:
+    inset 0 5px 12px -4px rgba(31, 51, 41, 0.2),
+    inset 0 1.5px 2px rgba(31, 51, 41, 0.12),
+    inset 0 0 0 1px rgba(31, 51, 41, 0.06),
+    0 1.5px 0 #fffdf8;
   /* Layout */
   --container: 1140px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
   --radius-pill: 9999px;
 
   /* Motion */
@@ -238,9 +261,11 @@ h4 {
 .section-kicker--orange { color: var(--accent-orange); }
 
 .section-title {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
   margin-bottom: 12px;
 }
 
@@ -265,7 +290,7 @@ h4 {
   margin: 0 auto;
   padding: 6px 8px 6px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(251, 246, 236, 0.92);
   border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
@@ -276,7 +301,7 @@ h4 {
 
 .pill-nav[data-scrolled="true"] {
   max-width: 780px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px rgba(31, 51, 41, 0.06);
 }
 
 .brand {
@@ -374,7 +399,7 @@ h4 {
 .lang-seg__opt[data-active="true"] {
   background: var(--bg-surface);
   color: var(--accent-blue);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(31, 51, 41, 0.08);
 }
 
 /* Animated Primary CTA */
@@ -407,7 +432,7 @@ h4 {
 .nav-cta:hover {
   background: var(--accent-blue-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 6px 18px rgba(168, 64, 27, 0.28);
 }
 
 .nav-cta:hover .nav-cta__arrow {
@@ -470,10 +495,11 @@ h4 {
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6.4vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
   margin-bottom: 16px;
 }
 
@@ -501,8 +527,8 @@ h4 {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 18px 42px -12px rgba(15, 23, 42, 0.09);
+    0 1px 2px rgba(31, 51, 41, 0.04),
+    0 18px 42px -12px rgba(31, 51, 41, 0.09);
   overflow: hidden;
 }
 
@@ -805,9 +831,9 @@ h4 {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(15, 23, 42, 0.92) 0%,
-    rgba(15, 23, 42, 0.35) 52%,
-    rgba(15, 23, 42, 0.15) 100%
+    rgba(31, 51, 41, 0.92) 0%,
+    rgba(31, 51, 41, 0.35) 52%,
+    rgba(31, 51, 41, 0.15) 100%
   );
 }
 
@@ -830,7 +856,7 @@ h4 {
   white-space: nowrap;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(31, 51, 41, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
   font-family: var(--font-mono);
@@ -955,7 +981,7 @@ h4 {
 .view-btn[aria-pressed="true"] {
   background: var(--bg-surface);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(31, 51, 41, 0.08);
 }
 
 .projects-grid {
@@ -1001,7 +1027,7 @@ h4 {
 .project-card:hover {
   border-color: var(--accent-blue);
   transform: translateY(-4px);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 26px 44px -20px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 1px 2px rgba(31, 51, 41, 0.04), 0 26px 44px -20px rgba(31, 51, 41, 0.3);
 }
 
 .project-card:active {
@@ -1023,7 +1049,7 @@ h4 {
 .arch-diagram {
   width: 100%;
   border-radius: var(--radius-sm);
-  background: #162032;
+  background: var(--forest-deep);
   border: 1px solid var(--slate-border);
   padding: 10px;
 }
@@ -1031,7 +1057,7 @@ h4 {
 .arch-node { cursor: pointer; }
 .arch-node rect {
   fill: var(--slate-surface);
-  stroke: rgba(248, 250, 252, 0.18);
+  stroke: rgba(243, 234, 219, 0.2);
   stroke-width: 1;
   transition: fill var(--fast) var(--ease), stroke var(--fast) var(--ease);
 }
@@ -1041,8 +1067,8 @@ h4 {
   font-size: 10px;
 }
 .arch-node[data-active="true"] rect {
-  fill: #1e3a5f;
-  stroke: #60a5fa;
+  fill: #6b3a26;
+  stroke: var(--coral);
   stroke-width: 1.5;
 }
 .arch-node[data-active="true"] text {
@@ -1050,7 +1076,7 @@ h4 {
   font-weight: 600;
 }
 .arch-wire {
-  stroke: rgba(248, 250, 252, 0.22);
+  stroke: rgba(243, 234, 219, 0.24);
   stroke-width: 1.2;
   stroke-dasharray: 4 3;
   fill: none;
@@ -1085,7 +1111,7 @@ h4 {
 .layer-panel__stack {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #6ee7b7;
+  color: #ffa98a;
   margin-bottom: 4px;
 }
 .layer-panel__detail {
@@ -1301,7 +1327,7 @@ h4 {
 .n8n-node[aria-selected="true"] {
   background: var(--tint-blue);
   border-color: var(--accent-blue);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 8px 20px rgba(168, 64, 27, 0.14);
 }
 
 .n8n-node[aria-selected="true"]::before,
@@ -1563,7 +1589,7 @@ h4 {
   letter-spacing: 0.06em;
 }
 
-.bento-open .bento-label { color: #6ee7b7; }
+.bento-open .bento-label { color: #ffa98a; }
 
 .stat-big {
   font-size: 1.75rem;
@@ -1695,7 +1721,7 @@ h4 {
 .case-container { max-width: 840px; }
 .case-back { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 24px; }
 .case-header { margin-bottom: 32px; }
-.case-title { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 12px 0 16px; }
+.case-title { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400; margin: 12px 0 16px; }
 .case-subtitle { font-size: 1.1rem; color: var(--ink-secondary); margin-bottom: 28px; }
 .case-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .case-meta-item { padding: 16px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
@@ -2080,4 +2106,32 @@ h4 {
   .projects-grid[data-view="grid"] .project-card:first-child .project-title {
     font-size: 1.5rem;
   }
+}
+
+/* =========================================================
+   Phase 1: tactile surfaces + paper grain
+   ========================================================= */
+.project-card,
+.sim-step,
+.v-item,
+.where-row,
+.n8n-node {
+  background: var(--surface-card);
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+.pill-nav {
+  box-shadow: var(--shadow-card);
+  border-color: transparent;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .2 0 0 0 0 .16 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }

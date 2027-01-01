@@ -2271,12 +2271,10 @@ body::after {
    CBJ-26 Studio Hardware Hero (nadhir.dev inspired)
    ========================================================= */
 .studio-stage {
-  max-width: 1040px;
+  max-width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 264px;
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cbj-unit {
@@ -2318,8 +2316,8 @@ body::after {
 
 .cbj-unit__bays {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.65fr) minmax(248px, 0.85fr);
+  gap: 18px;
   align-items: stretch;
 }
 
@@ -3327,14 +3325,7 @@ body {
   }
 }
 
-/* Break 4-identical-centered-headers monotony: left-align asymmetric sections */
-#projects .section-head,
-#about .section-head {
-  text-align: left;
-  margin-left: 0;
-  margin-right: auto;
-  max-width: 620px;
-}
+/* All section headers stay consistently centered */
 
 /* Mobile 375px polish: compact lang switch + single-row scrollable project filters */
 @media (max-width: 768px) {
@@ -3388,5 +3379,272 @@ body {
 
   .projects-meta-bar {
     flex-shrink: 0;
+  }
+}
+
+/* =========================================================
+   Hero v2: Unified Single Console + 4 Interactive OLED Views
+   ========================================================= */
+.cbj-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(31, 51, 41, 0.06);
+  box-shadow: inset 0 1px 2px rgba(31, 51, 41, 0.1), 0 1px 0 #fffdf8;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cbj-screen__role {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #9bb0a4;
+}
+
+.cbj-screen__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid rgba(243, 234, 219, 0.12);
+}
+
+.cbj-screen__chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cbj-screen__chip {
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(243, 234, 219, 0.08);
+  border: 1px solid rgba(243, 234, 219, 0.14);
+  color: #c8d4cc;
+}
+
+.cbj-oled-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-light);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform var(--dur-press) var(--ease), background-color var(--fast) var(--ease);
+}
+
+.cbj-oled-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cbj-oled-btn:focus-visible,
+.cbj-mini-btn:focus-visible,
+.cbj-subtab:focus-visible,
+.cbj-oled-link:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Impact slides (02) — stacked in one grid cell for 0px height jump */
+.cbj-slides {
+  display: grid;
+}
+
+.cbj-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  transition: opacity 200ms var(--ease);
+}
+
+.cbj-slide[hidden] {
+  display: grid;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cbj-slide__rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cbj-slide__row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(243, 234, 219, 0.05);
+  border: 1px solid rgba(243, 234, 219, 0.1);
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.cbj-slide__label {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: #9bb0a4;
+}
+
+.cbj-slide__label--accent {
+  color: #ffa98a;
+}
+
+.cbj-slide__row p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #d6e0da;
+}
+
+.cbj-slide-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cbj-mini-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(243, 234, 219, 0.2);
+  background: rgba(243, 234, 219, 0.08);
+  color: var(--cream-light);
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.cbj-mini-btn:hover {
+  background: rgba(255, 127, 80, 0.22);
+  border-color: var(--coral);
+}
+
+.cbj-slide-count {
+  font-size: 0.72rem;
+  color: #9bb0a4;
+  min-width: 34px;
+  text-align: center;
+}
+
+.cbj-oled-link {
+  font-size: 0.74rem;
+  color: #ffa98a;
+}
+
+.cbj-oled-link:hover {
+  text-decoration: underline;
+}
+
+/* Stack (03) & AI Workflow (04) inner subtabs */
+.cbj-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cbj-subtab {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(243, 234, 219, 0.16);
+  background: rgba(243, 234, 219, 0.06);
+  color: #c8d4cc;
+  font-size: 0.72rem;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.cbj-subtab:hover {
+  border-color: rgba(255, 169, 138, 0.5);
+  color: #ffffff;
+}
+
+.cbj-subtab[aria-selected="true"] {
+  background: var(--coral-ink);
+  border-color: var(--coral);
+  color: #ffffff;
+}
+
+.cbj-subpanels {
+  display: grid;
+}
+
+.cbj-subpanel {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: opacity 200ms var(--ease);
+}
+
+.cbj-subpanel[hidden] {
+  display: grid;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cbj-subpanel__tools {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #ffa98a;
+  letter-spacing: 0.02em;
+}
+
+/* Quick Contact 3-key row under primary CTA */
+.cbj-quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cbj-key--mini {
+  min-height: 40px;
+  padding: 0 6px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.cbj-key--mini[data-copied="true"] {
+  background: linear-gradient(180deg, var(--coral-ink), var(--coral-ink-hover));
+  color: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .cbj-unit__bays {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cbj-slide__rows {
+    grid-template-columns: 1fr;
+  }
+
+  .cbj-unit__top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cbj-grille {
+    display: none;
   }
 }

@@ -768,7 +768,13 @@ const aiNodeNotes = isEs
           pushLog("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
           pushLog("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
         }
-        setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+        setNodeStates(
+          mode === "audit"
+            ? { spec: "done-c2", agents: "done-c2", human: "approved" }
+            : mode === "bugfix"
+              ? { spec: "done", mcp: "done", agents: "done", human: "approved" }
+              : { spec: "done", mcp: "done", agents: "done", human: "approved" }
+        );
         return;
       }
 
@@ -834,19 +840,19 @@ const aiNodeNotes = isEs
           // Cycle 2: cleanly clear forward wires first, then re-fire emerald Cycle 2 pass!
           simTimers.push(window.setTimeout(() => {
             resetWires(["spec-ai", "ai-rev"]);
-            setNodeStates({ spec: "active", agents: "idle", human: "idle" });
+            setNodeStates({ spec: "done-c2", agents: "idle", human: "idle" });
             pushLog("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 lightWires(["spec-ai"], "c2");
-                setNodeStates({ spec: "done", agents: "active", human: "idle" });
+                setNodeStates({ spec: "done-c2", agents: "done-c2", human: "idle" });
               });
             });
           }, 2050));
 
           simTimers.push(window.setTimeout(() => {
             lightWires(["ai-rev"], "c2");
-            setNodeStates({ spec: "done", agents: "done", human: "approved" });
+            setNodeStates({ spec: "done-c2", agents: "done-c2", human: "approved" });
             pushLog("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
             done();
           }, 2900));

@@ -4127,8 +4127,15 @@ body {
 }
 
 .cbj-cnode[data-state="done"] rect {
-  fill: #1b2c24;
-  stroke: rgba(255, 127, 80, 0.55);
+  fill: #241914;
+  stroke: var(--coral);
+  stroke-width: 1.6;
+}
+
+.cbj-cnode[data-state="done-c2"] rect {
+  fill: #152b20;
+  stroke: #34c759;
+  stroke-width: 1.6;
 }
 
 .cbj-cnode[data-state="approved"] rect {

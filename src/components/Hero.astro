@@ -16,16 +16,16 @@ const cvHref = withBase("cv-jean-rodriguez.pdf");
 
 const tabs = isEs
   ? [
-      { id: "profile", code: "01", label: "Perfil" },
-      { id: "impact", code: "02", label: "Impacto" },
-      { id: "stack", code: "03", label: "Stack" },
-      { id: "ai", code: "04", label: "Flujo con IA" },
+      { id: "profile", code: "01", label: "Perfil", ctaLabel: "Ver trayectoria", ctaHref: "#about" },
+      { id: "impact", code: "02", label: "Impacto", ctaLabel: "Explorar proyectos", ctaHref: "#projects" },
+      { id: "stack", code: "03", label: "Stack", ctaLabel: "Ver cómo trabajo", ctaHref: "#process" },
+      { id: "ai", code: "04", label: "Flujo con IA", ctaLabel: "Hablemos de tu equipo", ctaHref: "#contact" },
     ]
   : [
-      { id: "profile", code: "01", label: "Profile" },
-      { id: "impact", code: "02", label: "Impact" },
-      { id: "stack", code: "03", label: "Stack" },
-      { id: "ai", code: "04", label: "AI Workflow" },
+      { id: "profile", code: "01", label: "Profile", ctaLabel: "View experience", ctaHref: "#about" },
+      { id: "impact", code: "02", label: "Impact", ctaLabel: "Explore projects", ctaHref: "#projects" },
+      { id: "stack", code: "03", label: "Stack", ctaLabel: "See how I work", ctaHref: "#process" },
+      { id: "ai", code: "04", label: "AI Workflow", ctaLabel: "Talk about your team", ctaHref: "#contact" },
     ];
 
 const impactSlides = isEs
@@ -69,82 +69,130 @@ const stackLayers = isEs
       {
         id: "front",
         label: "Frontend",
-        tools: "Vue · Nuxt · React · Astro · TypeScript",
-        summary: "Interfaces accesibles (WCAG AA+), arquitectura modular orientada a contratos y rendimiento medido en Core Web Vitals.",
+        items: [
+          { icon: "layers", name: "Vue & Nuxt", role: "SSR, i18n & módulos" },
+          { icon: "code", name: "TypeScript", role: "Contratos & tipado estricto" },
+          { icon: "bolt", name: "React & Astro", role: "UI interactiva & CWV" },
+          { icon: "grid", name: "Vuetify & CSS", role: "Sistemas UI WCAG AA+" },
+        ],
+        note: "Arquitectura desacoplada orientada a contratos y accesibilidad real.",
       },
       {
         id: "back",
         label: "Backend & Datos",
-        tools: "Spring Boot · AdonisJS · Node · PostgreSQL · Oracle · MySQL",
-        summary: "Diseño contratos REST/DTO claros con backend, autenticación JWT y modelos de datos pensados para crecer sin deuda.",
+        items: [
+          { icon: "server", name: "Spring Boot", role: "Integración Java 25 / SII" },
+          { icon: "api", name: "AdonisJS & Node", role: "APIs REST & JWT" },
+          { icon: "db", name: "PostgreSQL", role: "Modelado relacional" },
+          { icon: "db", name: "Oracle & MySQL", role: "Legacy & producción" },
+        ],
+        note: "Hablo el mismo idioma que backend para cerrar DTOs antes de codear.",
       },
       {
         id: "delivery",
-        label: "Liderazgo & Entrega",
-        tools: "Design Docs · Code Reviews · QA Gate · Mentoría",
-        summary: "Alineo negocio, JP, UX y QA antes de escribir código para que cada hito llegue a producción sin sorpresas.",
+        label: "Entrega & Liderazgo",
+        items: [
+          { icon: "doc", name: "Design Docs", role: "Diseño técnico por hito" },
+          { icon: "shield", name: "QA Gate", role: "Criterios & cero sorpresas" },
+          { icon: "git", name: "Code Reviews", role: "Estándar & mentoría" },
+          { icon: "spark", name: "Flujo IA", role: "Agentes, Skills & MCP" },
+        ],
+        note: "Alineo negocio, JP, UX y QA para entregas predecibles en producción.",
       },
     ]
   : [
       {
         id: "front",
         label: "Frontend",
-        tools: "Vue · Nuxt · React · Astro · TypeScript",
-        summary: "Accessible interfaces (WCAG AA+), contract-driven modular architecture, and performance measured against Core Web Vitals.",
+        items: [
+          { icon: "layers", name: "Vue & Nuxt", role: "SSR, i18n & modules" },
+          { icon: "code", name: "TypeScript", role: "Contracts & strict types" },
+          { icon: "bolt", name: "React & Astro", role: "Interactive UI & CWV" },
+          { icon: "grid", name: "Vuetify & CSS", role: "WCAG AA+ UI systems" },
+        ],
+        note: "Decoupled contract-driven architecture built for real accessibility.",
       },
       {
         id: "back",
         label: "Backend & Data",
-        tools: "Spring Boot · AdonisJS · Node · PostgreSQL · Oracle · MySQL",
-        summary: "Explicit REST/DTO contracts with backend teams, JWT auth, and data models designed to scale cleanly.",
+        items: [
+          { icon: "server", name: "Spring Boot", role: "Java 25 / SII core" },
+          { icon: "api", name: "AdonisJS & Node", role: "REST APIs & JWT" },
+          { icon: "db", name: "PostgreSQL", role: "Relational modeling" },
+          { icon: "db", name: "Oracle & MySQL", role: "Legacy & production" },
+        ],
+        note: "Fluent with backend teams to lock API DTOs before writing UI code.",
       },
       {
         id: "delivery",
-        label: "Leadership & Delivery",
-        tools: "Design Docs · Code Reviews · QA Gate · Mentoring",
-        summary: "Aligning business, PM, UX, and QA before coding starts so every milestone ships to production predictably.",
+        label: "Delivery & Lead",
+        items: [
+          { icon: "doc", name: "Design Docs", role: "Milestone tech specs" },
+          { icon: "shield", name: "QA Gate", role: "Criteria & zero surprises" },
+          { icon: "git", name: "Code Reviews", role: "Standards & mentoring" },
+          { icon: "spark", name: "AI Workflow", role: "Agents, Skills & MCP" },
+        ],
+        note: "Aligning business, PM, UX, and QA for predictable production releases.",
       },
     ];
 
 const aiSteps = isEs
   ? [
       {
-        id: "context",
-        label: "1. Contexto & Reglas",
-        title: "Specs y reglas versionadas en el repo",
-        detail: "Antes de pedir código, documento arquitectura, convenciones y restricciones (WCAG, NDA, contratos) para que la IA trabaje dentro de límites reales.",
+        id: "specs",
+        num: "01",
+        short: "Reglas",
+        input: "Arquitectura & NDA",
+        tool: "Specs + AGENTS.md",
+        output: "Límites claros antes de generar código",
+        detail: "Versiono convenciones, accesibilidad y contratos en el repo para que la IA nunca invente patrones fuera del estándar del equipo.",
       },
       {
-        id: "agents",
-        label: "2. Agentes & MCP",
-        title: "Skills, memoria compartida y herramientas",
-        detail: "Conecto servidores MCP y skills reutilizables por la célula para explorar código, validar patrones y mantener decisiones consistentes entre sesiones.",
+        id: "mcp",
+        num: "02",
+        short: "Agentes & MCP",
+        input: "Hito técnico",
+        tool: "Skills + MCP + Memoria",
+        output: "Ejecución consistente entre sesiones",
+        detail: "Conecto servidores MCP y memoria compartida para que toda la célula trabaje con el mismo contexto y decisiones persistentes.",
       },
       {
-        id: "review",
-        label: "3. Criterio Humano",
-        title: "Verificación, tests y auditoría real",
-        detail: "La IA acelera la ejecución, pero las decisiones de arquitectura, la revisión de PRs y la validación en navegador siempre pasan por criterio humano.",
+        id: "audit",
+        num: "03",
+        short: "Criterio humano",
+        input: "Diff generado",
+        tool: "Tests + Navegador + PR",
+        output: "Código auditable en producción",
+        detail: "La IA acelera la ejecución, pero las decisiones de arquitectura, la revisión de PRs y la auditoría visual real siempre son humanas.",
       },
     ]
   : [
       {
-        id: "context",
-        label: "1. Context & Rules",
-        title: "Specs and rules versioned in the repo",
-        detail: "Before generating code, I document architecture, conventions, and constraints (WCAG, NDA, contracts) so AI operates inside real boundaries.",
+        id: "specs",
+        num: "01",
+        short: "Rules",
+        input: "Architecture & NDA",
+        tool: "Specs + AGENTS.md",
+        output: "Hard boundaries before coding",
+        detail: "I version conventions, WCAG rules, and contracts in the repo so AI never drifts outside team standards.",
       },
       {
-        id: "agents",
-        label: "2. Agents & MCP",
-        title: "Skills, shared memory, and tooling",
-        detail: "I wire MCP servers and reusable squad skills to explore codebases, enforce team patterns, and preserve architectural decisions across sessions.",
+        id: "mcp",
+        num: "02",
+        short: "Agents & MCP",
+        input: "Milestone spec",
+        tool: "Skills + MCP + Memory",
+        output: "Consistent multi-session output",
+        detail: "I connect MCP servers and shared memory so the whole squad shares the same architectural context across sessions.",
       },
       {
-        id: "review",
-        label: "3. Human Judgment",
-        title: "Verification, tests, and real audits",
-        detail: "AI speeds up execution, while architecture calls, PR reviews, and real browser validation always stay under human engineering judgment.",
+        id: "audit",
+        num: "03",
+        short: "Human review",
+        input: "Generated diff",
+        tool: "Tests + Browser + PR",
+        output: "Auditable production code",
+        detail: "AI speeds up execution, while architecture decisions, PR reviews, and real browser audits always stay human-led.",
       },
     ];
 ---
@@ -206,16 +254,15 @@ const aiSteps = isEs
               <p class="cbj-screen__body">
                 {
                   isEs
-                    ? "Lidero técnicamente equipos frontend y modernizaciones críticas en producción. Defino arquitectura modular, contratos claros con backend y estándares de calidad para que producto, UX y QA entreguen sin fricción."
-                    : "I lead frontend squads and mission-critical production modernizations. I define modular architecture, clear backend contracts, and quality standards so product, UX, and QA ship without friction."
+                    ? "Tech Lead en Sonda (SII) a cargo de una célula de 3 devs modernizando sistemas tributarios en producción. Antes lideré portales multi-país para GSK en 10+ mercados. Trabajo con design docs por hito, contratos API claros y entregas predecibles junto a producto y QA."
+                    : "Tech Lead at Sonda (SII) leading a 3-dev squad modernizing mission-critical tax systems in production. Previously led multi-country portals for GSK across 10+ markets. I work with milestone design docs, explicit API contracts, and predictable delivery alongside product and QA."
                 }
               </p>
 
               <div class="cbj-screen__footer">
-                <div class="cbj-screen__chips">
-                  <span class="mono cbj-screen__chip">Sonda (SII)</span>
-                  <span class="mono cbj-screen__chip">ES / EN</span>
-                </div>
+                <span class="mono cbj-screen__loc">
+                  {isEs ? "Español (Nativo) · Inglés (Profesional)" : "Spanish (Native) · English (Professional)"}
+                </span>
                 <a class="cbj-oled-btn" href={cvHref} download>
                   <span>{isEs ? "Descargar CV" : "Download CV"}</span>
                   <span aria-hidden="true">↓</span>
@@ -223,7 +270,7 @@ const aiSteps = isEs
               </div>
             </div>
 
-            <!-- 02: Impact (Interactive Slides: Challenge -> Approach) -->
+            <!-- 02: Impact (Directional Interactive Slides: Challenge -> Approach) -->
             <div
               class="cbj-screen__view"
               role="tabpanel"
@@ -280,13 +327,13 @@ const aiSteps = isEs
                     ›
                   </button>
                 </div>
-                <a class="cbj-oled-link mono" href="#projects">
-                  {isEs ? "Ver todos abajo ↓" : "See all below ↓"}
-                </a>
+                <span class="mono cbj-screen__loc">
+                  {isEs ? "Casos reales en producción" : "Real production cases"}
+                </span>
               </div>
             </div>
 
-            <!-- 03: Stack & Architecture -->
+            <!-- 03: Stack & Architecture (Visual Icon Cards Grid) -->
             <div
               class="cbj-screen__view"
               role="tabpanel"
@@ -321,15 +368,61 @@ const aiSteps = isEs
                 {
                   stackLayers.map((layer, lIdx) => (
                     <div class="cbj-subpanel" role="tabpanel" data-subpanel-id={layer.id} hidden={lIdx !== 0}>
-                      <p class="mono cbj-subpanel__tools">{layer.tools}</p>
-                      <p class="cbj-screen__body">{layer.summary}</p>
+                      <div class="cbj-stack-grid">
+                        {
+                          layer.items.map((item) => (
+                            <div class="cbj-stack-card">
+                              <span class="cbj-stack-icon" aria-hidden="true">
+                                {item.icon === "layers" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+                                )}
+                                {item.icon === "code" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                                )}
+                                {item.icon === "bolt" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+                                )}
+                                {item.icon === "grid" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+                                )}
+                                {item.icon === "server" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2" /><rect x="2" y="14" width="20" height="7" rx="2" /><line x1="6" y1="6.5" x2="6.01" y2="6.5" /><line x1="6" y1="17.5" x2="6.01" y2="17.5" /></svg>
+                                )}
+                                {item.icon === "api" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+                                )}
+                                {item.icon === "db" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>
+                                )}
+                                {item.icon === "doc" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" /></svg>
+                                )}
+                                {item.icon === "shield" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+                                )}
+                                {item.icon === "git" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><line x1="6" y1="9" x2="6" y2="21" /></svg>
+                                )}
+                                {item.icon === "spark" && (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" /></svg>
+                                )}
+                              </span>
+                              <div class="cbj-stack-info">
+                                <strong>{item.name}</strong>
+                                <span class="mono">{item.role}</span>
+                              </div>
+                            </div>
+                          ))
+                        }
+                      </div>
+                      <p class="cbj-stack-note">{layer.note}</p>
                     </div>
                   ))
                 }
               </div>
             </div>
 
-            <!-- 04: AI Workflow (Interactive 3-step guide) -->
+            <!-- 04: AI Workflow (Connected 3-Stage Pipeline) -->
             <div
               class="cbj-screen__view"
               role="tabpanel"
@@ -340,35 +433,61 @@ const aiSteps = isEs
             >
               <div class="cbj-screen__meta">
                 <span class="cbj-led" aria-hidden="true"></span>
-                <span class="mono">{isEs ? "CÓMO INTEGRO IA" : "HOW I INTEGRATE AI"}</span>
+                <span class="mono">{isEs ? "FLUJO DE DESARROLLO CON IA" : "AI DEV PIPELINE"}</span>
                 <span class="mono cbj-screen__code">04/04</span>
               </div>
 
-              <div class="cbj-subtabs" role="tablist" aria-label={isEs ? "Guía de flujo con IA" : "AI workflow guide"} data-subtab-group="ai">
+              <div class="cbj-pipe-rail" role="tablist" aria-label={isEs ? "Etapas del flujo con IA" : "AI pipeline stages"} data-ai-rail data-stage="0">
+                <span class="cbj-pipe-track" aria-hidden="true"><i data-ai-progress></i></span>
                 {
                   aiSteps.map((step, aIdx) => (
                     <button
                       type="button"
-                      class="cbj-subtab mono"
+                      class="cbj-pipe-node"
                       role="tab"
                       aria-selected={aIdx === 0 ? "true" : "false"}
-                      data-subtab-btn={step.id}
+                      data-ai-node={aIdx}
                     >
-                      {step.label}
+                      <span class="mono cbj-pipe-dot">{step.num}</span>
+                      <span class="cbj-pipe-name">{step.short}</span>
                     </button>
                   ))
                 }
               </div>
 
-              <div class="cbj-subpanels" data-subpanel-group="ai">
+              <div class="cbj-subpanels" data-ai-panels>
                 {
                   aiSteps.map((step, aIdx) => (
-                    <div class="cbj-subpanel" role="tabpanel" data-subpanel-id={step.id} hidden={aIdx !== 0}>
-                      <h2 class="cbj-screen__title">{step.title}</h2>
+                    <div class="cbj-subpanel" role="tabpanel" data-ai-panel={aIdx} hidden={aIdx !== 0}>
+                      <div class="cbj-pipe-io">
+                        <div>
+                          <span class="mono cbj-slide__label">{isEs ? "ENTRADA" : "INPUT"}</span>
+                          <strong>{step.input}</strong>
+                        </div>
+                        <span class="cbj-pipe-arrow" aria-hidden="true">→</span>
+                        <div>
+                          <span class="mono cbj-slide__label cbj-slide__label--accent">{isEs ? "HERRAMIENTA" : "TOOLING"}</span>
+                          <strong>{step.tool}</strong>
+                        </div>
+                        <span class="cbj-pipe-arrow" aria-hidden="true">→</span>
+                        <div>
+                          <span class="mono cbj-slide__label">{isEs ? "SALIDA" : "OUTPUT"}</span>
+                          <strong>{step.output}</strong>
+                        </div>
+                      </div>
                       <p class="cbj-screen__body">{step.detail}</p>
                     </div>
                   ))
                 }
+              </div>
+
+              <div class="cbj-screen__footer">
+                <span class="mono cbj-screen__loc" data-ai-step-count>
+                  {isEs ? "Paso 1 de 3" : "Step 1 of 3"}
+                </span>
+                <button type="button" class="cbj-oled-link cbj-oled-link--btn mono" data-ai-next>
+                  {isEs ? "Siguiente paso →" : "Next step →"}
+                </button>
               </div>
             </div>
           </div>
@@ -389,6 +508,8 @@ const aiSteps = isEs
                     aria-selected={idx === 0 ? "true" : "false"}
                     tabindex={idx === 0 ? 0 : -1}
                     data-cbj-key={t.id}
+                    data-cta-label={t.ctaLabel}
+                    data-cta-href={t.ctaHref}
                   >
                     <span class="mono cbj-key__code">{t.code}</span>
                     <span class="cbj-key__label">{t.label}</span>
@@ -398,10 +519,10 @@ const aiSteps = isEs
             </div>
 
             <div class="cbj-actions">
-              <a class="cbj-key cbj-key--ink" href="#projects">
-                <span>{isEs ? "Ver proyectos" : "View projects"}</span>
+              <a class="cbj-key cbj-key--ink" href={tabs[0].ctaHref} data-cbj-cta>
+                <span data-cbj-cta-text>{tabs[0].ctaLabel}</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
 
@@ -444,9 +565,11 @@ const aiSteps = isEs
 <script>
   const unit = document.querySelector<HTMLElement>("[data-cbj-unit]");
   if (unit) {
-    // 1. Main 4-key screen switcher
+    // 1. Main 4-key screen switcher + contextual CTA update
     const keys = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-cbj-key]"));
     const panels = Array.from(unit.querySelectorAll<HTMLElement>("[data-cbj-panel]"));
+    const ctaLink = unit.querySelector<HTMLAnchorElement>("[data-cbj-cta]");
+    const ctaText = unit.querySelector<HTMLElement>("[data-cbj-cta-text]");
 
     const activate = (btn: HTMLButtonElement, moveFocus = false) => {
       const id = btn.dataset.cbjKey;
@@ -458,6 +581,8 @@ const aiSteps = isEs
       panels.forEach((p) => {
         p.hidden = p.dataset.cbjPanel !== id;
       });
+      if (ctaLink && btn.dataset.ctaHref) ctaLink.setAttribute("href", btn.dataset.ctaHref);
+      if (ctaText && btn.dataset.ctaLabel) ctaText.textContent = btn.dataset.ctaLabel;
       if (moveFocus) btn.focus();
     };
 
@@ -476,19 +601,21 @@ const aiSteps = isEs
       });
     });
 
-    // 2. Impact slides (02)
+    // 2. Impact slides (02) with directional motion
+    const slidesWrap = unit.querySelector<HTMLElement>("[data-impact-slides]");
     const slides = Array.from(unit.querySelectorAll<HTMLElement>("[data-impact-slide]"));
     const countEl = unit.querySelector<HTMLElement>("[data-slide-count]");
     let slideIdx = 0;
-    const setSlide = (next: number) => {
+    const setSlide = (next: number, dir: 1 | -1) => {
+      if (slidesWrap) slidesWrap.dataset.dir = dir > 0 ? "next" : "prev";
       slideIdx = (next + slides.length) % slides.length;
       slides.forEach((s, i) => { s.hidden = i !== slideIdx; });
       if (countEl) countEl.textContent = `${slideIdx + 1} / ${slides.length}`;
     };
-    unit.querySelector("[data-slide-prev]")?.addEventListener("click", () => setSlide(slideIdx - 1));
-    unit.querySelector("[data-slide-next]")?.addEventListener("click", () => setSlide(slideIdx + 1));
+    unit.querySelector("[data-slide-prev]")?.addEventListener("click", () => setSlide(slideIdx - 1, -1));
+    unit.querySelector("[data-slide-next]")?.addEventListener("click", () => setSlide(slideIdx + 1, 1));
 
-    // 3. Inner subtabs for Stack (03) & AI Workflow (04)
+    // 3. Stack inner subtabs (03)
     unit.querySelectorAll<HTMLElement>("[data-subtab-group]").forEach((group) => {
       const name = group.dataset.subtabGroup;
       const btns = Array.from(group.querySelectorAll<HTMLButtonElement>("[data-subtab-btn]"));
@@ -504,7 +631,29 @@ const aiSteps = isEs
       });
     });
 
-    // 4. Copy email mini-keycap
+    // 4. Connected AI Pipeline (04)
+    const aiRail = unit.querySelector<HTMLElement>("[data-ai-rail]");
+    const aiNodes = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-ai-node]"));
+    const aiPanels = Array.from(unit.querySelectorAll<HTMLElement>("[data-ai-panel]"));
+    const aiCount = unit.querySelector<HTMLElement>("[data-ai-step-count]");
+    const isEn = document.documentElement.lang === "en";
+    let aiIdx = 0;
+
+    const setAiStage = (next: number) => {
+      aiIdx = (next + aiNodes.length) % aiNodes.length;
+      if (aiRail) aiRail.dataset.stage = String(aiIdx);
+      aiNodes.forEach((n, i) => {
+        n.setAttribute("aria-selected", i === aiIdx ? "true" : "false");
+        n.dataset.passed = i <= aiIdx ? "true" : "false";
+      });
+      aiPanels.forEach((p, i) => { p.hidden = i !== aiIdx; });
+      if (aiCount) aiCount.textContent = isEn ? `Step ${aiIdx + 1} of ${aiNodes.length}` : `Paso ${aiIdx + 1} de ${aiNodes.length}`;
+    };
+
+    aiNodes.forEach((n, i) => n.addEventListener("click", () => setAiStage(i)));
+    unit.querySelector("[data-ai-next]")?.addEventListener("click", () => setAiStage(aiIdx + 1));
+
+    // 5. Copy email mini-keycap
     const copyBtn = unit.querySelector<HTMLButtonElement>("[data-copy-email]");
     if (copyBtn) {
       const textEl = copyBtn.querySelector<HTMLElement>("[data-copy-text]");

@@ -156,10 +156,10 @@ const aiScenarios = isEs
       {
         id: "audit",
         label: "Control de calidad",
-        s1: "La IA propone un cambio rápido para revisión.",
-        s2: "Detecto un fallo de calidad: freno la entrega y devuelvo el criterio a Reglas.",
-        s3: "Con las reglas ajustadas, la IA corrige el problema de raíz.",
-        s4: "Segundo pase limpio: cumple el estándar y queda aprobado ✓",
+        s1: "Ciclo 1 · La IA entrega el primer borrador siguiendo las reglas iniciales.",
+        s2: "Fallo detectado en revisión · Se frena la entrega y el criterio vuelve a Reglas ↺",
+        s3: "Ciclo 2 · Con el criterio corregido, la IA ajusta la solución de raíz.",
+        s4: "Ciclo 2 aprobado · Cumple el estándar y pasa a producción ✓",
       },
     ]
   : [
@@ -181,10 +181,10 @@ const aiScenarios = isEs
       {
         id: "audit",
         label: "Quality check",
-        s1: "AI submits a fast draft change for review.",
-        s2: "Issue caught: I block the release and feed stricter rules back.",
-        s3: "With updated rules, AI fixes the underlying issue cleanly.",
-        s4: "Second pass clean: meets the standard and ships approved ✓",
+        s1: "Cycle 1 · AI delivers the first draft using initial rules.",
+        s2: "Issue caught in review · Release blocked, feedback loops back to Rules ↺",
+        s3: "Cycle 2 · With refined rules, AI fixes the underlying issue cleanly.",
+        s4: "Cycle 2 approved · Meets the standard and ships to production ✓",
       },
     ];
 
@@ -469,7 +469,7 @@ const aiNodeNotes = isEs
               </div>
 
               <div class="cbj-circuit-wrap" data-ai-circuit>
-                <svg class="cbj-circuit-svg" viewBox="0 0 540 140" role="img" aria-label={isEs ? "Circuito interactivo del flujo de trabajo con IA" : "Interactive AI workflow circuit"}>
+                <svg class="cbj-circuit-svg" viewBox="0 0 540 156" role="img" aria-label={isEs ? "Circuito interactivo del flujo de trabajo con IA" : "Interactive AI workflow circuit"}>
                   <defs>
                     <filter id="cbj-glow" x="-20%" y="-20%" width="140%" height="140%">
                       <feGaussianBlur stdDeviation="2.2" result="b" />
@@ -477,48 +477,48 @@ const aiNodeNotes = isEs
                     </filter>
                   </defs>
 
-                  <!-- Base static wires -->
-                  <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 33, 196 33" />
-                  <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 99, 196 99" />
-                  <path class="cbj-wire-base" d="M 264 56 L 264 76" />
-                  <path class="cbj-wire-base" d="M 332 33 C 366 33, 368 66, 402 66" />
-                  <path class="cbj-wire-base" d="M 332 99 C 366 99, 368 66, 402 66" />
-                  <path class="cbj-wire-base cbj-wire-base--back" d="M 467 90 C 467 132, 67 132, 67 90" />
+                  <!-- Base static wires (routed clear of all 4 boxes) -->
+                  <path class="cbj-wire-base" d="M 126 64 C 160 64, 162 31, 196 31" />
+                  <path class="cbj-wire-base" d="M 126 64 C 160 64, 162 97, 196 97" />
+                  <path class="cbj-wire-base" d="M 264 54 L 264 74" />
+                  <path class="cbj-wire-base" d="M 332 31 C 366 31, 368 64, 402 64" />
+                  <path class="cbj-wire-base" d="M 332 97 C 366 97, 368 64, 402 64" />
+                  <path class="cbj-wire-base cbj-wire-base--back" d="M 467 88 V 136 Q 467 146 457 146 H 77 Q 67 146 67 136 V 88" />
 
                   <!-- Individual animated glowing signal wires -->
-                  <path class="cbj-wire-signal" data-wire="spec-ctx" d="M 126 66 C 160 66, 162 33, 196 33" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="spec-ai" d="M 126 66 C 160 66, 162 99, 196 99" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ctx-ai" d="M 264 56 L 264 76" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ctx-rev" d="M 332 33 C 366 33, 368 66, 402 66" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ai-rev" d="M 332 99 C 366 99, 368 66, 402 66" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal cbj-wire-signal--back" data-wire="rev-back" d="M 467 90 C 467 132, 67 132, 67 90" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="spec-ctx" d="M 126 64 C 160 64, 162 31, 196 31" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="spec-ai" d="M 126 64 C 160 64, 162 97, 196 97" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ctx-ai" d="M 264 54 L 264 74" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ctx-rev" d="M 332 31 C 366 31, 368 64, 402 64" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ai-rev" d="M 332 97 C 366 97, 368 64, 402 64" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-signal--back" data-wire="rev-back" d="M 467 88 V 136 Q 467 146 457 146 H 77 Q 67 146 67 136 V 88" filter="url(#cbj-glow)" />
 
                   <!-- Node 1: REGLAS -->
                   <g class="cbj-cnode" data-cnode="spec" data-state="done" data-note={aiNodeNotes.spec} tabindex="0" role="button">
-                    <rect x="8" y="42" width="118" height="48" rx="9" />
-                    <text class="cbj-cnode__t" x="67" y="62" text-anchor="middle">{isEs ? "REGLAS" : "RULES"}</text>
-                    <text class="cbj-cnode__s" x="67" y="78" text-anchor="middle">{isEs ? "Alcance y estándares" : "Scope & standards"}</text>
+                    <rect x="8" y="40" width="118" height="48" rx="9" />
+                    <text class="cbj-cnode__t" x="67" y="60" text-anchor="middle">{isEs ? "REGLAS" : "RULES"}</text>
+                    <text class="cbj-cnode__s" x="67" y="76" text-anchor="middle">{isEs ? "Alcance y estándares" : "Scope & standards"}</text>
                   </g>
 
                   <!-- Node 2a: CONTEXTO -->
                   <g class="cbj-cnode" data-cnode="mcp" data-state="done" data-note={aiNodeNotes.mcp} tabindex="0" role="button">
-                    <rect x="196" y="10" width="136" height="46" rx="9" />
-                    <text class="cbj-cnode__t" x="264" y="30" text-anchor="middle">{isEs ? "CONTEXTO" : "CONTEXT"}</text>
-                    <text class="cbj-cnode__s" x="264" y="45" text-anchor="middle">{isEs ? "Código y memoria real" : "Real code & memory"}</text>
+                    <rect x="196" y="8" width="136" height="46" rx="9" />
+                    <text class="cbj-cnode__t" x="264" y="28" text-anchor="middle">{isEs ? "CONTEXTO" : "CONTEXT"}</text>
+                    <text class="cbj-cnode__s" x="264" y="43" text-anchor="middle">{isEs ? "Código y memoria real" : "Real code & memory"}</text>
                   </g>
 
                   <!-- Node 2b: EJECUCIÓN IA -->
                   <g class="cbj-cnode" data-cnode="agents" data-state="done" data-note={aiNodeNotes.agents} tabindex="0" role="button">
-                    <rect x="196" y="76" width="136" height="46" rx="9" />
-                    <text class="cbj-cnode__t" x="264" y="96" text-anchor="middle">{isEs ? "EJECUCIÓN IA" : "AI EXECUTION"}</text>
-                    <text class="cbj-cnode__s" x="264" y="111" text-anchor="middle">{isEs ? "Código y pruebas" : "Code & tests"}</text>
+                    <rect x="196" y="74" width="136" height="46" rx="9" />
+                    <text class="cbj-cnode__t" x="264" y="94" text-anchor="middle">{isEs ? "EJECUCIÓN IA" : "AI EXECUTION"}</text>
+                    <text class="cbj-cnode__s" x="264" y="109" text-anchor="middle">{isEs ? "Código y pruebas" : "Code & tests"}</text>
                   </g>
 
                   <!-- Node 3: MI REVISIÓN -->
                   <g class="cbj-cnode cbj-cnode--human" data-cnode="human" data-state="approved" data-note={aiNodeNotes.human} tabindex="0" role="button">
-                    <rect x="402" y="42" width="130" height="48" rx="9" />
-                    <text class="cbj-cnode__t" x="467" y="62" text-anchor="middle">{isEs ? "MI REVISIÓN" : "MY REVIEW"}</text>
-                    <text class="cbj-cnode__s" x="467" y="78" text-anchor="middle">{isEs ? "Aprobación final ✓" : "Final approval ✓"}</text>
+                    <rect x="402" y="40" width="130" height="48" rx="9" />
+                    <text class="cbj-cnode__t" x="467" y="60" text-anchor="middle">{isEs ? "MI REVISIÓN" : "MY REVIEW"}</text>
+                    <text class="cbj-cnode__s" x="467" y="76" text-anchor="middle">{isEs ? "Aprobación final ✓" : "Final approval ✓"}</text>
                   </g>
                 </svg>
               </div>
@@ -784,29 +784,33 @@ const aiNodeNotes = isEs
           done();
         }, 1960));
       } else {
-        // Quality check bounce topology: AI -> My Review (WARN!) -> feedback loop to Rules -> AI -> Approved ✓
-        setNodeStates({ agents: "active" });
-        lightWires(["ai-rev"]);
-        setTelemetry("running", isEn ? "DRAFT" : "BORRADOR", s1);
+        // Quality check recursive topology (Cycle 1 -> Reject & Feedback Loop -> Cycle 2 -> Approved ✓)
+        setNodeStates({ spec: "done", agents: "active" });
+        lightWires(["spec-ai", "ai-rev"]);
+        setTelemetry("running", isEn ? "CYCLE 1" : "CICLO 1", s1);
 
         simTimers.push(window.setTimeout(() => {
           lightWires(["rev-back"], "warn");
-          setNodeStates({ agents: "done", human: "warn" });
-          setTelemetry("warn", isEn ? "BLOCKED !" : "FRENADO !", s2);
-        }, 680));
+          setNodeStates({ spec: "done", agents: "done", human: "warn" });
+          setTelemetry("warn", isEn ? "LOOP ↺" : "RETORNO ↺", s2);
+        }, 760));
 
         simTimers.push(window.setTimeout(() => {
+          // Reset forward wires so Cycle 2 visibly re-animates fresh!
+          resetWires();
+          lightWires(["rev-back"], "warn");
+          void circuit.offsetWidth;
           lightWires(["spec-ai"]);
-          setNodeStates({ spec: "done", agents: "active", human: "idle" });
-          setTelemetry("running", isEn ? "FIXING" : "CORRIGIENDO", s3);
-        }, 1520));
+          setNodeStates({ spec: "active", agents: "active", human: "idle" });
+          setTelemetry("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
+        }, 1680));
 
         simTimers.push(window.setTimeout(() => {
           lightWires(["ai-rev"]);
           setNodeStates({ spec: "done", agents: "done", human: "approved" });
-          setTelemetry("approved", okTag, s4);
+          setTelemetry("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
           done();
-        }, 2250));
+        }, 2500));
       }
     }
 

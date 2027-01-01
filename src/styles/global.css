@@ -115,40 +115,6 @@ body {
   overflow-x: clip;
 }
 
-/* Pure Monochromatic Light & Shadow (nadhir.dev inspired — zero color tint) */
-body::before {
-  content: "";
-  position: absolute;
-  top: -60px;
-  left: -10%;
-  right: -10%;
-  height: 980px;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(ellipse 55% 48% at 18% 8%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 68%),
-    linear-gradient(
-      132deg,
-      rgba(0, 0, 0, 0.09) 0%,
-      rgba(0, 0, 0, 0.09) 9%,
-      rgba(255, 255, 255, 0.95) 13%,
-      rgba(255, 255, 255, 0.95) 23%,
-      rgba(0, 0, 0, 0.085) 27%,
-      rgba(0, 0, 0, 0.085) 35%,
-      rgba(255, 255, 255, 0.9) 39%,
-      rgba(255, 255, 255, 0.9) 50%,
-      rgba(0, 0, 0, 0.075) 54%,
-      rgba(0, 0, 0, 0.075) 62%,
-      rgba(255, 255, 255, 0.75) 66%,
-      rgba(255, 255, 255, 0.75) 76%,
-      rgba(0, 0, 0, 0.06) 82%,
-      transparent 94%
-    );
-  filter: blur(22px);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.8) 62%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.8) 62%, transparent 100%);
-}
-
 main,
 footer {
   position: relative;

@@ -72,7 +72,7 @@
     inset 0 0 0 1px rgba(31, 51, 41, 0.06),
     0 1.5px 0 #fffdf8;
   /* Layout */
-  --container: 1140px;
+  --container: 1040px;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -1477,26 +1477,26 @@ h4 {
    Contact — Interactive Recruiter Q&A (No Useless Black Form)
    ========================================================= */
 .contact-grid {
-  max-width: 980px;
+  width: 100%;
   margin: 0 auto;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  padding: 20px;
+  background: transparent;
+  border: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 20px;
+  align-items: start;
 }
 
 .qa-box {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--bg-subtle);
   border: 0;
   box-shadow: var(--shadow-tray);
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .qa-chips {
@@ -1509,26 +1509,35 @@ h4 {
   min-height: 38px;
   padding: 0 13px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  border: 1px solid var(--tint-blue-border);
+  background: var(--surface-card);
+  border: 0;
+  box-shadow:
+    0 0 0 0.5px rgba(31, 51, 41, 0.14),
+    inset 0 1px 0 #fffdf8,
+    0 2px 6px -3px rgba(31, 51, 41, 0.18);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), transform var(--dur-press) var(--ease);
 }
 
-.qa-chip:hover,
+.qa-chip:hover {
+  color: var(--coral-ink);
+  transform: translateY(-1px);
+}
+
 .qa-chip[aria-pressed="true"] {
   background: var(--accent-blue);
-  border-color: var(--accent-blue);
+  box-shadow: 0 6px 14px -6px rgba(168, 64, 27, 0.45);
   color: #ffffff;
 }
 
 .qa-answer {
   padding: 16px 18px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: var(--shadow-card);
   font-size: 0.94rem;
   color: var(--ink);
   min-height: 92px;
@@ -1538,7 +1547,7 @@ h4 {
 .where-list {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
 }
 
@@ -1547,16 +1556,23 @@ h4 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 54px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-canvas);
-  border: 1px solid var(--border);
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 0;
+  box-shadow: var(--shadow-card);
   font-size: 0.92rem;
-  transition: border-color var(--fast) var(--ease);
+  transition: transform var(--dur-hover) var(--ease-spring), box-shadow var(--dur-hover) var(--ease);
 }
 
-.where-row:hover { border-color: var(--accent-blue); }
+.where-row:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(168, 64, 27, 0.45),
+    inset 0 1px 0 #fffdf8,
+    0 14px 26px -16px rgba(31, 51, 41, 0.34);
+}
 .where-row__handle { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
 
 .copy-btn {
@@ -2846,17 +2862,22 @@ body::after {
   .nav-tip { display: none; }
 }
 
-/* Process section: aligned tactile tray + active coral ring */
+/* Process section: aligned tactile tray (24px) + clean module deck */
 .n8n-canvas {
   background: var(--bg-subtle);
   border: 0;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-tray);
   padding: 16px;
 }
 
+.n8n-node::before,
+.n8n-node::after {
+  display: none;
+}
+
 .n8n-flow {
-  padding: 6px;
+  padding: 4px;
 }
 
 .n8n-node {
@@ -2883,26 +2904,41 @@ body::after {
 
 .n8n-inspector {
   margin-top: 12px;
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   background: var(--surface-card);
   border: 0;
   box-shadow: var(--shadow-card);
 }
 
-/* About / Experience: unified tactile surfaces + current milestone highlight */
+/* About / Experience: unified tactile surfaces (no coral ring on static item) */
 .about-cta-banner {
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   box-shadow:
     0 0 0 0.5px rgba(243, 234, 219, 0.16),
     inset 0 1px 0 rgba(243, 234, 219, 0.18),
     0 18px 34px -18px rgba(31, 51, 41, 0.45);
 }
 
-.v-item:first-child {
-  box-shadow:
-    0 0 0 1.5px var(--coral),
-    inset 0 1px 0 #fffdf8,
-    0 14px 28px -16px rgba(168, 64, 27, 0.32);
+.v-item {
+  border-radius: 18px;
+}
+
+.v-item__role {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v-item__current {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(168, 64, 27, 0.12);
+  color: var(--coral-ink);
 }
 
 /* Contact: bring SignalRings closer behind .contact-grid */
@@ -3260,5 +3296,97 @@ body {
   }
   .arch-diagram svg {
     min-width: 440px;
+  }
+}
+
+/* =========================================================
+   Style Unification Blocks 1-3: Single-row layer tabs,
+   asymmetric section headers, and mobile 375px polish
+   ========================================================= */
+.project-detail-panel {
+  border-radius: 18px;
+}
+
+.cbj-module {
+  border-radius: 18px;
+}
+
+@media (min-width: 641px) {
+  .layer-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .layer-tab {
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Break 4-identical-centered-headers monotony: left-align asymmetric sections */
+#projects .section-head,
+#about .section-head {
+  text-align: left;
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 620px;
+}
+
+/* Mobile 375px polish: compact lang switch + single-row scrollable project filters */
+@media (max-width: 768px) {
+  .lang-segmented {
+    padding: 2px;
+  }
+
+  .lang-seg__opt {
+    min-width: 34px;
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+
+  .lang-segmented .lang-indicator {
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-toolbar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .filter-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.8rem;
+  }
+
+  .projects-meta-bar {
+    flex-shrink: 0;
   }
 }

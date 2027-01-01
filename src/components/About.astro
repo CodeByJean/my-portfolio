@@ -62,10 +62,15 @@ const isEs = about.kicker === "SOBRE MÍ";
 
       <div class="v-timeline">
         {
-          about.timeline.map((item) => (
+          about.timeline.map((item, idx) => (
             <article class="v-item">
               <div class="v-item__head">
-                <h3 class="v-item__role">{item.role}</h3>
+                <h3 class="v-item__role">
+                  {item.role}
+                  {idx === 0 && (
+                    <span class="mono v-item__current">{isEs ? "Actual" : "Current"}</span>
+                  )}
+                </h3>
                 <span class="v-item__years">{item.years}</span>
               </div>
               <p class="v-item__company">{item.company}</p>

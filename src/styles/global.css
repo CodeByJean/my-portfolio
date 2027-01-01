@@ -4017,9 +4017,13 @@ body {
 
 .cbj-wire-base {
   fill: none;
-  stroke: rgba(243, 234, 219, 0.18);
-  stroke-width: 1.8;
+  stroke: rgba(243, 234, 219, 0.16);
+  stroke-width: 1.6;
   stroke-dasharray: 4 4;
+}
+
+.cbj-wire-base--back {
+  stroke: rgba(243, 234, 219, 0.08);
 }
 
 .cbj-wire-signal {
@@ -4027,26 +4031,50 @@ body {
   stroke: var(--coral);
   stroke-width: 2.4;
   stroke-linecap: round;
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
   opacity: 0;
 }
 
+.cbj-wire-signal--back {
+  stroke: #f59e0b;
+}
+
 @keyframes cbjWireFlow {
-  0% { stroke-dashoffset: 120; opacity: 0.2; }
-  25% { opacity: 1; }
+  0% { stroke-dashoffset: 460; opacity: 0.25; }
+  20% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0.95; }
 }
 
-.cbj-circuit-wrap[data-flow="s1"] .cbj-wire-s1,
-.cbj-circuit-wrap[data-flow="s2"] .cbj-wire-s1,
-.cbj-circuit-wrap[data-flow="done"] .cbj-wire-s1 {
+.cbj-wire-signal[data-lit="on"] {
   animation: cbjWireFlow 560ms var(--ease) forwards;
 }
 
-.cbj-circuit-wrap[data-flow="s2"] .cbj-wire-s2,
-.cbj-circuit-wrap[data-flow="done"] .cbj-wire-s2 {
-  animation: cbjWireFlow 620ms var(--ease) forwards;
+.cbj-wire-signal[data-lit="warn"] {
+  animation: cbjWireFlow 720ms var(--ease) forwards;
+}
+
+.cbj-cnode[data-state="warn"] rect {
+  fill: #4a2d0b;
+  stroke: #f59e0b;
+  stroke-width: 1.8;
+}
+
+.cbj-cnode[data-state="warn"] .cbj-cnode__t {
+  fill: #ffffff;
+}
+
+.cbj-cnode[data-state="warn"] .cbj-cnode__s {
+  fill: #fde68a;
+}
+
+.cbj-telemetry[data-status="warn"] .cbj-telemetry__dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.cbj-telemetry[data-status="warn"] .cbj-telemetry__tag {
+  color: #fde68a;
 }
 
 .cbj-cnode {

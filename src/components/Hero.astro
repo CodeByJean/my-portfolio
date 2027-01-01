@@ -140,62 +140,66 @@ const aiScenarios = isEs
   ? [
       {
         id: "feature",
-        label: "Nuevo hito",
-        spec: "Leyendo AGENTS.md + contrato DTO del hito...",
-        parallel: "MCP carga memoria del repo · Skills generan diff + tests...",
-        approved: "Build verde, WCAG AA y arquitectura aprobada ✓",
+        label: "Nueva función",
+        s1: "Defino alcance, reglas y estándares antes de escribir código.",
+        s2: "La IA consulta el proyecto real y construye código + pruebas en paralelo.",
+        s3: "Verifico diseño, calidad y arquitectura antes de publicar ✓",
       },
       {
         id: "bugfix",
-        label: "Fix en prod",
-        spec: "Reproduciendo fallo y acotando superficie de cambio...",
-        parallel: "MCP rastrea causa raíz · Agente propone fix quirúrgico...",
-        approved: "Regresión verificada en navegador real · PR listo ✓",
+        label: "Corregir error",
+        s1: "Acoto el error y protejo el resto del sistema contra regresiones.",
+        s2: "Primero se diagnostica la causa raíz real en el código (sin parches a ciegas).",
+        s3: "La IA aplica el ajuste mínimo necesario sobre la causa real.",
+        s4: "Compruebo el arreglo en navegador real y apruebo el cambio ✓",
       },
       {
         id: "audit",
-        label: "PR Audit",
-        spec: "Validando alcance, NDA y reglas de arquitectura...",
-        parallel: "Skills revisan contraste, responsive y deuda técnica...",
-        approved: "Criterio humano confirma estándar · Merge seguro ✓",
+        label: "Control de calidad",
+        s1: "La IA propone un cambio rápido para revisión.",
+        s2: "Detecto un fallo de calidad: freno la entrega y devuelvo el criterio a Reglas.",
+        s3: "Con las reglas ajustadas, la IA corrige el problema de raíz.",
+        s4: "Segundo pase limpio: cumple el estándar y queda aprobado ✓",
       },
     ]
   : [
       {
         id: "feature",
         label: "New feature",
-        spec: "Reading AGENTS.md + milestone DTO contract...",
-        parallel: "MCP loads repo memory · Skills draft diff + tests...",
-        approved: "Green build, WCAG AA & architecture approved ✓",
+        s1: "I define scope, rules, and quality standards before any code is written.",
+        s2: "AI reads real project context and builds code + tests in parallel.",
+        s3: "I verify UX, quality, and architecture before shipping ✓",
       },
       {
         id: "bugfix",
-        label: "Prod bugfix",
-        spec: "Reproducing failure & scoping safe edit surface...",
-        parallel: "MCP traces root cause · Agent proposes surgical fix...",
-        approved: "Verified in real browser · PR ready to ship ✓",
+        label: "Fix a bug",
+        s1: "I isolate the issue and guard the rest of the app against regressions.",
+        s2: "First we trace the real root cause in the codebase — no blind patches.",
+        s3: "AI applies the smallest safe fix targeting that root cause.",
+        s4: "I verify the fix in a real browser and approve the release ✓",
       },
       {
         id: "audit",
-        label: "PR Audit",
-        spec: "Checking scope, NDA rules & architecture contracts...",
-        parallel: "Skills audit contrast, mobile layout & tech debt...",
-        approved: "Human review confirms standard · Safe merge ✓",
+        label: "Quality check",
+        s1: "AI submits a fast draft change for review.",
+        s2: "Issue caught: I block the release and feed stricter rules back.",
+        s3: "With updated rules, AI fixes the underlying issue cleanly.",
+        s4: "Second pass clean: meets the standard and ships approved ✓",
       },
     ];
 
 const aiNodeNotes = isEs
   ? {
-      spec: "Defino contratos, NDA y estándares en el repo antes de pedir una línea de código.",
-      mcp: "La IA consulta decisiones persistentes y código real, sin alucinar APIs.",
-      agents: "Ejecutan diffs acotados y pruebas siguiendo el patrón exacto del equipo.",
-      human: "Yo lidero la arquitectura, audito en navegador real y decido qué entra a prod.",
+      spec: "Defino alcance, reglas de negocio y estándares de calidad antes de generar código.",
+      mcp: "La IA lee el código y decisiones reales del equipo, evitando soluciones inventadas.",
+      agents: "Acelera la implementación de código y pruebas siguiendo exactamente nuestras reglas.",
+      human: "Yo lidero las decisiones, valido en navegador real y apruebo cada entrega a producción.",
     }
   : {
-      spec: "I lock contracts, NDA boundaries, and repo standards before generating any code.",
-      mcp: "AI queries persistent architectural decisions and real code instead of guessing.",
-      agents: "Execute scoped diffs and tests following the squad's exact conventions.",
-      human: "I own architecture calls, audit in a real browser, and approve every release.",
+      spec: "I define scope, business rules, and quality standards before any code is generated.",
+      mcp: "AI reads real team code and past decisions instead of guessing or inventing APIs.",
+      agents: "Accelerates code and test implementation strictly within our team conventions.",
+      human: "I lead architecture calls, verify in a real browser, and approve every production release.",
     };
 ---
 
@@ -447,10 +451,11 @@ const aiNodeNotes = isEs
                         type="button"
                         class="cbj-subtab mono"
                         aria-pressed={sIdx === 0 ? "true" : "false"}
-                        data-ai-scenario={sIdx}
-                        data-trace-spec={sc.spec}
-                        data-trace-parallel={sc.parallel}
-                        data-trace-approved={sc.approved}
+                        data-ai-scenario={sc.id}
+                        data-s1={sc.s1}
+                        data-s2={sc.s2}
+                        data-s3={sc.s3}
+                        data-s4={sc.s4 ?? ""}
                       >
                         {sc.label}
                       </button>
@@ -463,8 +468,8 @@ const aiNodeNotes = isEs
                 </button>
               </div>
 
-              <div class="cbj-circuit-wrap" data-ai-circuit data-flow="idle">
-                <svg class="cbj-circuit-svg" viewBox="0 0 540 132" role="img" aria-label={isEs ? "Circuito interactivo del flujo de ingeniería con IA" : "Interactive AI engineering workflow circuit"}>
+              <div class="cbj-circuit-wrap" data-ai-circuit>
+                <svg class="cbj-circuit-svg" viewBox="0 0 540 140" role="img" aria-label={isEs ? "Circuito interactivo del flujo de trabajo con IA" : "Interactive AI workflow circuit"}>
                   <defs>
                     <filter id="cbj-glow" x="-20%" y="-20%" width="140%" height="140%">
                       <feGaussianBlur stdDeviation="2.2" result="b" />
@@ -475,49 +480,53 @@ const aiNodeNotes = isEs
                   <!-- Base static wires -->
                   <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 33, 196 33" />
                   <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 99, 196 99" />
+                  <path class="cbj-wire-base" d="M 264 56 L 264 76" />
                   <path class="cbj-wire-base" d="M 332 33 C 366 33, 368 66, 402 66" />
                   <path class="cbj-wire-base" d="M 332 99 C 366 99, 368 66, 402 66" />
+                  <path class="cbj-wire-base cbj-wire-base--back" d="M 467 90 C 467 132, 67 132, 67 90" />
 
-                  <!-- Animated glowing signal wires -->
-                  <path class="cbj-wire-signal cbj-wire-s1" d="M 126 66 C 160 66, 162 33, 196 33" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal cbj-wire-s1" d="M 126 66 C 160 66, 162 99, 196 99" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal cbj-wire-s2" d="M 332 33 C 366 33, 368 66, 402 66" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal cbj-wire-s2" d="M 332 99 C 366 99, 368 66, 402 66" filter="url(#cbj-glow)" />
+                  <!-- Individual animated glowing signal wires -->
+                  <path class="cbj-wire-signal" data-wire="spec-ctx" d="M 126 66 C 160 66, 162 33, 196 33" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="spec-ai" d="M 126 66 C 160 66, 162 99, 196 99" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ctx-ai" d="M 264 56 L 264 76" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ctx-rev" d="M 332 33 C 366 33, 368 66, 402 66" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" data-wire="ai-rev" d="M 332 99 C 366 99, 368 66, 402 66" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-signal--back" data-wire="rev-back" d="M 467 90 C 467 132, 67 132, 67 90" filter="url(#cbj-glow)" />
 
-                  <!-- Node 1: SPEC / REGLAS -->
+                  <!-- Node 1: REGLAS -->
                   <g class="cbj-cnode" data-cnode="spec" data-state="done" data-note={aiNodeNotes.spec} tabindex="0" role="button">
                     <rect x="8" y="42" width="118" height="48" rx="9" />
-                    <text class="cbj-cnode__t" x="67" y="62" text-anchor="middle">{isEs ? "SPEC · REGLAS" : "SPEC · RULES"}</text>
-                    <text class="cbj-cnode__s" x="67" y="78" text-anchor="middle">AGENTS.md · DTO</text>
+                    <text class="cbj-cnode__t" x="67" y="62" text-anchor="middle">{isEs ? "REGLAS" : "RULES"}</text>
+                    <text class="cbj-cnode__s" x="67" y="78" text-anchor="middle">{isEs ? "Alcance y estándares" : "Scope & standards"}</text>
                   </g>
 
-                  <!-- Node 2a: MCP · MEMORIA -->
+                  <!-- Node 2a: CONTEXTO -->
                   <g class="cbj-cnode" data-cnode="mcp" data-state="done" data-note={aiNodeNotes.mcp} tabindex="0" role="button">
                     <rect x="196" y="10" width="136" height="46" rx="9" />
-                    <text class="cbj-cnode__t" x="264" y="30" text-anchor="middle">{isEs ? "MCP · MEMORIA" : "MCP · MEMORY"}</text>
-                    <text class="cbj-cnode__s" x="264" y="45" text-anchor="middle">{isEs ? "Contexto real" : "Real repo context"}</text>
+                    <text class="cbj-cnode__t" x="264" y="30" text-anchor="middle">{isEs ? "CONTEXTO" : "CONTEXT"}</text>
+                    <text class="cbj-cnode__s" x="264" y="45" text-anchor="middle">{isEs ? "Código y memoria real" : "Real code & memory"}</text>
                   </g>
 
-                  <!-- Node 2b: AGENTES · SKILLS -->
+                  <!-- Node 2b: EJECUCIÓN IA -->
                   <g class="cbj-cnode" data-cnode="agents" data-state="done" data-note={aiNodeNotes.agents} tabindex="0" role="button">
                     <rect x="196" y="76" width="136" height="46" rx="9" />
-                    <text class="cbj-cnode__t" x="264" y="96" text-anchor="middle">{isEs ? "AGENTES · SKILLS" : "AGENTS · SKILLS"}</text>
-                    <text class="cbj-cnode__s" x="264" y="111" text-anchor="middle">Diff + Tests</text>
+                    <text class="cbj-cnode__t" x="264" y="96" text-anchor="middle">{isEs ? "EJECUCIÓN IA" : "AI EXECUTION"}</text>
+                    <text class="cbj-cnode__s" x="264" y="111" text-anchor="middle">{isEs ? "Código y pruebas" : "Code & tests"}</text>
                   </g>
 
-                  <!-- Node 3: GATE HUMANO -->
+                  <!-- Node 3: MI REVISIÓN -->
                   <g class="cbj-cnode cbj-cnode--human" data-cnode="human" data-state="approved" data-note={aiNodeNotes.human} tabindex="0" role="button">
                     <rect x="402" y="42" width="130" height="48" rx="9" />
-                    <text class="cbj-cnode__t" x="467" y="62" text-anchor="middle">{isEs ? "GATE HUMANO" : "HUMAN GATE"}</text>
-                    <text class="cbj-cnode__s" x="467" y="78" text-anchor="middle">WCAG · PR ✓</text>
+                    <text class="cbj-cnode__t" x="467" y="62" text-anchor="middle">{isEs ? "MI REVISIÓN" : "MY REVIEW"}</text>
+                    <text class="cbj-cnode__s" x="467" y="78" text-anchor="middle">{isEs ? "Aprobación final ✓" : "Final approval ✓"}</text>
                   </g>
                 </svg>
               </div>
 
               <div class="cbj-telemetry" data-ai-telemetry data-status="approved" aria-live="polite">
                 <span class="cbj-telemetry__dot" aria-hidden="true"></span>
-                <span class="mono cbj-telemetry__tag" data-ai-tag>GATE ✓</span>
-                <span class="cbj-telemetry__msg" data-ai-msg>{aiScenarios[0].approved}</span>
+                <span class="mono cbj-telemetry__tag" data-ai-tag>{isEs ? "APROBADO ✓" : "APPROVED ✓"}</span>
+                <span class="cbj-telemetry__msg" data-ai-msg>{aiScenarios[0].s3}</span>
               </div>
             </div>
           </div>
@@ -662,14 +671,16 @@ const aiNodeNotes = isEs
       });
     });
 
-    // 4. Live Interactive AI Circuit Simulator (04)
+    // 4. Live Interactive AI Circuit Simulator (04) — 3 distinct physical topologies
     const circuit = unit.querySelector<HTMLElement>("[data-ai-circuit]");
     const scenarioBtns = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-ai-scenario]"));
     const cnodes = Array.from(unit.querySelectorAll<SVGGElement>("[data-cnode]"));
+    const wires = Array.from(unit.querySelectorAll<SVGPathElement>("[data-wire]"));
     const telemetry = unit.querySelector<HTMLElement>("[data-ai-telemetry]");
     const telTag = unit.querySelector<HTMLElement>("[data-ai-tag]");
     const telMsg = unit.querySelector<HTMLElement>("[data-ai-msg]");
     const runBtn = unit.querySelector<HTMLButtonElement>("[data-ai-run]");
+    const isEn = document.documentElement.lang === "en";
     let currentScIdx = 0;
     let simTimers: number[] = [];
 
@@ -682,6 +693,17 @@ const aiNodeNotes = isEs
       cnodes.forEach((n) => {
         const key = n.dataset.cnode || "";
         n.dataset.state = states[key] || "idle";
+      });
+    };
+
+    const resetWires = () => {
+      wires.forEach((w) => { delete w.dataset.lit; });
+    };
+
+    const lightWires = (names: string[], mode = "on") => {
+      names.forEach((name) => {
+        const w = wires.find((el) => el.dataset.wire === name);
+        if (w) w.dataset.lit = mode;
       });
     };
 
@@ -698,58 +720,111 @@ const aiNodeNotes = isEs
       if (!btn || !circuit) return;
       scenarioBtns.forEach((b, i) => b.setAttribute("aria-pressed", i === scIdx ? "true" : "false"));
 
-      const specMsg = btn.dataset.traceSpec || "";
-      const parMsg = btn.dataset.traceParallel || "";
-      const okMsg = btn.dataset.traceApproved || "";
+      const mode = btn.dataset.aiScenario || "feature";
+      const s1 = btn.dataset.s1 || "";
+      const s2 = btn.dataset.s2 || "";
+      const s3 = btn.dataset.s3 || "";
+      const s4 = btn.dataset.s4 || "";
+      const okTag = isEn ? "APPROVED ✓" : "APROBADO ✓";
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      resetWires();
+      void circuit.offsetWidth;
+
       if (reduced) {
-        circuit.dataset.flow = "done";
+        if (mode === "feature") lightWires(["spec-ctx", "spec-ai", "ctx-rev", "ai-rev"]);
+        else if (mode === "bugfix") lightWires(["spec-ctx", "ctx-ai", "ai-rev"]);
+        else lightWires(["rev-back", "spec-ai", "ai-rev"]);
         setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
-        setTelemetry("approved", "GATE ✓", okMsg);
+        setTelemetry("approved", okTag, s4 || s3);
         return;
       }
 
       if (runBtn) runBtn.dataset.running = "true";
-      circuit.dataset.flow = "reset";
-      void circuit.offsetWidth;
+      const done = () => { if (runBtn) delete runBtn.dataset.running; };
 
-      // Stage 1: SPEC
-      circuit.dataset.flow = "s1";
-      setNodeStates({ spec: "active", mcp: "idle", agents: "idle", human: "idle" });
-      setTelemetry("running", "SPEC", specMsg);
+      if (mode === "feature") {
+        // Parallel topology: Rules -> (Context + AI) -> My Review
+        setNodeStates({ spec: "active" });
+        setTelemetry("running", isEn ? "RULES" : "REGLAS", s1);
 
-      // Stage 2: Parallel MCP + Agents
-      simTimers.push(
-        window.setTimeout(() => {
-          circuit.dataset.flow = "s2";
-          setNodeStates({ spec: "done", mcp: "active", agents: "active", human: "idle" });
-          setTelemetry("running", "MCP + IA", parMsg);
-        }, 620)
-      );
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["spec-ctx", "spec-ai"]);
+          setNodeStates({ spec: "done", mcp: "active", agents: "active" });
+          setTelemetry("running", isEn ? "PARALLEL" : "EN PARALELO", s2);
+        }, 620));
 
-      // Stage 3: Human Gate Approved
-      simTimers.push(
-        window.setTimeout(() => {
-          circuit.dataset.flow = "done";
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["ctx-rev", "ai-rev"]);
           setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
-          setTelemetry("approved", "GATE ✓", okMsg);
-          if (runBtn) delete runBtn.dataset.running;
-        }, 1450)
-      );
+          setTelemetry("approved", okTag, s3);
+          done();
+        }, 1420));
+      } else if (mode === "bugfix") {
+        // Diagnostic sequential topology: Rules -> Context -> vertical -> AI -> My Review
+        setNodeStates({ spec: "active" });
+        setTelemetry("running", isEn ? "SCOPE" : "ACOTAR", s1);
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["spec-ctx"]);
+          setNodeStates({ spec: "done", mcp: "active" });
+          setTelemetry("running", isEn ? "DIAGNOSIS" : "CAUSA RAÍZ", s2);
+        }, 580));
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["ctx-ai"]);
+          setNodeStates({ spec: "done", mcp: "done", agents: "active" });
+          setTelemetry("running", isEn ? "SCOPED FIX" : "AJUSTE", s3);
+        }, 1260));
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["ai-rev"]);
+          setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+          setTelemetry("approved", okTag, s4);
+          done();
+        }, 1960));
+      } else {
+        // Quality check bounce topology: AI -> My Review (WARN!) -> feedback loop to Rules -> AI -> Approved ✓
+        setNodeStates({ agents: "active" });
+        lightWires(["ai-rev"]);
+        setTelemetry("running", isEn ? "DRAFT" : "BORRADOR", s1);
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["rev-back"], "warn");
+          setNodeStates({ agents: "done", human: "warn" });
+          setTelemetry("warn", isEn ? "BLOCKED !" : "FRENADO !", s2);
+        }, 680));
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["spec-ai"]);
+          setNodeStates({ spec: "done", agents: "active", human: "idle" });
+          setTelemetry("running", isEn ? "FIXING" : "CORRIGIENDO", s3);
+        }, 1520));
+
+        simTimers.push(window.setTimeout(() => {
+          lightWires(["ai-rev"]);
+          setNodeStates({ spec: "done", agents: "done", human: "approved" });
+          setTelemetry("approved", okTag, s4);
+          done();
+        }, 2250));
+      }
     }
 
     scenarioBtns.forEach((b, i) => b.addEventListener("click", () => triggerAiSim(i)));
     runBtn?.addEventListener("click", () => triggerAiSim(currentScIdx));
 
+    const nodeTagMap: Record<string, string> = isEn
+      ? { spec: "RULES", mcp: "CONTEXT", agents: "AI EXECUTION", human: "MY REVIEW" }
+      : { spec: "REGLAS", mcp: "CONTEXTO", agents: "EJECUCIÓN IA", human: "MI REVISIÓN" };
+
     cnodes.forEach((node) => {
       const inspect = () => {
         clearSim();
+        resetWires();
         if (runBtn) delete runBtn.dataset.running;
-        if (circuit) circuit.dataset.flow = "inspect";
         const key = node.dataset.cnode || "";
         setNodeStates({ [key]: key === "human" ? "approved" : "active" });
-        setTelemetry(key === "human" ? "approved" : "running", key.toUpperCase(), node.dataset.note || "");
+        setTelemetry(key === "human" ? "approved" : "running", nodeTagMap[key] || key.toUpperCase(), node.dataset.note || "");
       };
       node.addEventListener("click", inspect);
       node.addEventListener("keydown", (e) => {

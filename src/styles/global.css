@@ -4029,10 +4029,10 @@ body {
 .cbj-wire-signal {
   fill: none;
   stroke: var(--coral);
-  stroke-width: 2.4;
+  stroke-width: 2.5;
   stroke-linecap: round;
-  stroke-dasharray: 460;
-  stroke-dashoffset: 460;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
   opacity: 0;
 }
 
@@ -4040,18 +4040,23 @@ body {
   stroke: #f59e0b;
 }
 
-@keyframes cbjWireFlow {
-  0% { stroke-dashoffset: 460; opacity: 0.25; }
-  20% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0.95; }
+@keyframes cbjWireDraw {
+  0% { stroke-dashoffset: 100; opacity: 0.35; }
+  15% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.96; }
 }
 
 .cbj-wire-signal[data-lit="on"] {
-  animation: cbjWireFlow 560ms var(--ease) forwards;
+  animation: cbjWireDraw 540ms var(--ease) forwards;
 }
 
 .cbj-wire-signal[data-lit="warn"] {
-  animation: cbjWireFlow 720ms var(--ease) forwards;
+  animation: cbjWireDraw 760ms var(--ease) forwards;
+}
+
+.cbj-wire-signal[data-lit="c2"] {
+  stroke: #34c759;
+  animation: cbjWireDraw 560ms var(--ease) forwards;
 }
 
 .cbj-cnode[data-state="warn"] rect {
@@ -4145,15 +4150,48 @@ body {
   stroke-width: 2;
 }
 
-.cbj-telemetry {
+.cbj-telemetry-log {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 11px;
   border-radius: 10px;
   background: rgba(243, 234, 219, 0.055);
   border: 1px solid rgba(243, 234, 219, 0.11);
-  min-height: 54px;
+  height: 82px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 234, 219, 0.2) transparent;
+}
+
+.cbj-log-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  animation: panelIn 200ms var(--ease) both;
+  transition: opacity 200ms var(--ease);
+}
+
+.cbj-log-entry[data-past="true"] {
+  opacity: 0.58;
+}
+
+.cbj-log-entry[data-status="approved"] .cbj-telemetry__dot {
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+
+.cbj-log-entry[data-status="approved"] .cbj-telemetry__tag {
+  color: #86efac;
+}
+
+.cbj-log-entry[data-status="warn"] .cbj-telemetry__dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.cbj-log-entry[data-status="warn"] .cbj-telemetry__tag {
+  color: #fde68a;
 }
 
 .cbj-telemetry__dot {

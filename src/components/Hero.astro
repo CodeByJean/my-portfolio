@@ -471,7 +471,7 @@ const aiNodeNotes = isEs
               <div class="cbj-circuit-wrap" data-ai-circuit>
                 <svg class="cbj-circuit-svg" viewBox="0 0 540 156" role="img" aria-label={isEs ? "Circuito interactivo del flujo de trabajo con IA" : "Interactive AI workflow circuit"}>
                   <defs>
-                    <filter id="cbj-glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <filter id="cbj-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="156">
                       <feGaussianBlur stdDeviation="2.2" result="b" />
                       <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                     </filter>
@@ -485,13 +485,13 @@ const aiNodeNotes = isEs
                   <path class="cbj-wire-base" d="M 332 97 C 366 97, 368 64, 402 64" />
                   <path class="cbj-wire-base cbj-wire-base--back" d="M 467 88 V 136 Q 467 146 457 146 H 77 Q 67 146 67 136 V 88" />
 
-                  <!-- Individual animated glowing signal wires -->
-                  <path class="cbj-wire-signal" data-wire="spec-ctx" d="M 126 64 C 160 64, 162 31, 196 31" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="spec-ai" d="M 126 64 C 160 64, 162 97, 196 97" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ctx-ai" d="M 264 54 L 264 74" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ctx-rev" d="M 332 31 C 366 31, 368 64, 402 64" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal" data-wire="ai-rev" d="M 332 97 C 366 97, 368 64, 402 64" filter="url(#cbj-glow)" />
-                  <path class="cbj-wire-signal cbj-wire-signal--back" data-wire="rev-back" d="M 467 88 V 136 Q 467 146 457 146 H 77 Q 67 146 67 136 V 88" filter="url(#cbj-glow)" />
+                  <!-- Individual animated glowing signal wires (pathLength=100 for uniform draw speed) -->
+                  <path class="cbj-wire-signal" pathLength="100" data-wire="spec-ctx" d="M 126 64 C 160 64, 162 31, 196 31" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" pathLength="100" data-wire="spec-ai" d="M 126 64 C 160 64, 162 97, 196 97" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" pathLength="100" data-wire="ctx-ai" d="M 264 54 L 264 74" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" pathLength="100" data-wire="ctx-rev" d="M 332 31 C 366 31, 368 64, 402 64" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal" pathLength="100" data-wire="ai-rev" d="M 332 97 C 366 97, 368 64, 402 64" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-signal--back" pathLength="100" data-wire="rev-back" d="M 467 88 V 136 Q 467 146 457 146 H 77 Q 67 146 67 136 V 88" filter="url(#cbj-glow)" />
 
                   <!-- Node 1: REGLAS -->
                   <g class="cbj-cnode" data-cnode="spec" data-state="done" data-note={aiNodeNotes.spec} tabindex="0" role="button">
@@ -523,10 +523,12 @@ const aiNodeNotes = isEs
                 </svg>
               </div>
 
-              <div class="cbj-telemetry" data-ai-telemetry data-status="approved" aria-live="polite">
-                <span class="cbj-telemetry__dot" aria-hidden="true"></span>
-                <span class="mono cbj-telemetry__tag" data-ai-tag>{isEs ? "APROBADO ✓" : "APPROVED ✓"}</span>
-                <span class="cbj-telemetry__msg" data-ai-msg>{aiScenarios[0].s3}</span>
+              <div class="cbj-telemetry-log" data-ai-log aria-live="polite">
+                <div class="cbj-log-entry" data-status="approved">
+                  <span class="cbj-telemetry__dot" aria-hidden="true"></span>
+                  <span class="mono cbj-telemetry__tag">{isEs ? "APROBADO ✓" : "APPROVED ✓"}</span>
+                  <span class="cbj-telemetry__msg">{aiScenarios[0].s3}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -671,14 +673,12 @@ const aiNodeNotes = isEs
       });
     });
 
-    // 4. Live Interactive AI Circuit Simulator (04) — 3 distinct physical topologies
+    // 4. Live Interactive AI Circuit Simulator (04) — 3 distinct topologies + execution history log
     const circuit = unit.querySelector<HTMLElement>("[data-ai-circuit]");
     const scenarioBtns = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-ai-scenario]"));
     const cnodes = Array.from(unit.querySelectorAll<SVGGElement>("[data-cnode]"));
     const wires = Array.from(unit.querySelectorAll<SVGPathElement>("[data-wire]"));
-    const telemetry = unit.querySelector<HTMLElement>("[data-ai-telemetry]");
-    const telTag = unit.querySelector<HTMLElement>("[data-ai-tag]");
-    const telMsg = unit.querySelector<HTMLElement>("[data-ai-msg]");
+    const logEl = unit.querySelector<HTMLElement>("[data-ai-log]");
     const runBtn = unit.querySelector<HTMLButtonElement>("[data-ai-run]");
     const isEn = document.documentElement.lang === "en";
     let currentScIdx = 0;
@@ -696,8 +696,12 @@ const aiNodeNotes = isEs
       });
     };
 
-    const resetWires = () => {
-      wires.forEach((w) => { delete w.dataset.lit; });
+    const resetWires = (names?: string[]) => {
+      wires.forEach((w) => {
+        if (!names || names.includes(w.dataset.wire || "")) {
+          delete w.dataset.lit;
+        }
+      });
     };
 
     const lightWires = (names: string[], mode = "on") => {
@@ -707,10 +711,23 @@ const aiNodeNotes = isEs
       });
     };
 
-    const setTelemetry = (status: string, tag: string, msg: string) => {
-      if (telemetry) telemetry.dataset.status = status;
-      if (telTag) telTag.textContent = tag;
-      if (telMsg) telMsg.textContent = msg;
+    const clearLog = () => {
+      if (logEl) logEl.innerHTML = "";
+    };
+
+    const pushLog = (status: string, tag: string, msg: string) => {
+      if (!logEl) return;
+      Array.from(logEl.children).forEach((c) => c.setAttribute("data-past", "true"));
+      const row = document.createElement("div");
+      row.className = "cbj-log-entry";
+      row.dataset.status = status;
+      row.innerHTML = `<span class="cbj-telemetry__dot" aria-hidden="true"></span><span class="mono cbj-telemetry__tag"></span><span class="cbj-telemetry__msg"></span>`;
+      const tagEl = row.querySelector<HTMLElement>(".cbj-telemetry__tag");
+      const msgEl = row.querySelector<HTMLElement>(".cbj-telemetry__msg");
+      if (tagEl) tagEl.textContent = tag;
+      if (msgEl) msgEl.textContent = msg;
+      logEl.appendChild(row);
+      logEl.scrollTop = logEl.scrollHeight;
     };
 
     function triggerAiSim(scIdx = currentScIdx) {
@@ -729,89 +746,112 @@ const aiNodeNotes = isEs
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       resetWires();
-      void circuit.offsetWidth;
+      clearLog();
 
       if (reduced) {
-        if (mode === "feature") lightWires(["spec-ctx", "spec-ai", "ctx-rev", "ai-rev"]);
-        else if (mode === "bugfix") lightWires(["spec-ctx", "ctx-ai", "ai-rev"]);
-        else lightWires(["rev-back", "spec-ai", "ai-rev"]);
+        if (mode === "feature") {
+          lightWires(["spec-ctx", "spec-ai", "ctx-rev", "ai-rev"]);
+          pushLog("running", isEn ? "RULES" : "REGLAS", s1);
+          pushLog("running", isEn ? "PARALLEL" : "EN PARALELO", s2);
+          pushLog("approved", okTag, s3);
+        } else if (mode === "bugfix") {
+          lightWires(["spec-ctx", "ctx-ai", "ai-rev"]);
+          pushLog("running", isEn ? "SCOPE" : "ACOTAR", s1);
+          pushLog("running", isEn ? "DIAGNOSIS" : "CAUSA RAÍZ", s2);
+          pushLog("running", isEn ? "SCOPED FIX" : "AJUSTE", s3);
+          pushLog("approved", okTag, s4);
+        } else {
+          lightWires(["rev-back"], "warn");
+          lightWires(["spec-ai", "ai-rev"], "c2");
+          pushLog("running", isEn ? "CYCLE 1" : "CICLO 1", s1);
+          pushLog("warn", isEn ? "LOOP ↺" : "RETORNO ↺", s2);
+          pushLog("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
+          pushLog("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
+        }
         setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
-        setTelemetry("approved", okTag, s4 || s3);
         return;
       }
 
       if (runBtn) runBtn.dataset.running = "true";
       const done = () => { if (runBtn) delete runBtn.dataset.running; };
 
-      if (mode === "feature") {
-        // Parallel topology: Rules -> (Context + AI) -> My Review
-        setNodeStates({ spec: "active" });
-        setTelemetry("running", isEn ? "RULES" : "REGLAS", s1);
+      requestAnimationFrame(() => {
+        if (mode === "feature") {
+          setNodeStates({ spec: "active" });
+          pushLog("running", isEn ? "RULES" : "REGLAS", s1);
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["spec-ctx", "spec-ai"]);
-          setNodeStates({ spec: "done", mcp: "active", agents: "active" });
-          setTelemetry("running", isEn ? "PARALLEL" : "EN PARALELO", s2);
-        }, 620));
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["spec-ctx", "spec-ai"]);
+            setNodeStates({ spec: "done", mcp: "active", agents: "active" });
+            pushLog("running", isEn ? "PARALLEL" : "EN PARALELO", s2);
+          }, 700));
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["ctx-rev", "ai-rev"]);
-          setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
-          setTelemetry("approved", okTag, s3);
-          done();
-        }, 1420));
-      } else if (mode === "bugfix") {
-        // Diagnostic sequential topology: Rules -> Context -> vertical -> AI -> My Review
-        setNodeStates({ spec: "active" });
-        setTelemetry("running", isEn ? "SCOPE" : "ACOTAR", s1);
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["ctx-rev", "ai-rev"]);
+            setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+            pushLog("approved", okTag, s3);
+            done();
+          }, 1550));
+        } else if (mode === "bugfix") {
+          setNodeStates({ spec: "active" });
+          pushLog("running", isEn ? "SCOPE" : "ACOTAR", s1);
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["spec-ctx"]);
-          setNodeStates({ spec: "done", mcp: "active" });
-          setTelemetry("running", isEn ? "DIAGNOSIS" : "CAUSA RAÍZ", s2);
-        }, 580));
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["spec-ctx"]);
+            setNodeStates({ spec: "done", mcp: "active" });
+            pushLog("running", isEn ? "DIAGNOSIS" : "CAUSA RAÍZ", s2);
+          }, 680));
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["ctx-ai"]);
-          setNodeStates({ spec: "done", mcp: "done", agents: "active" });
-          setTelemetry("running", isEn ? "SCOPED FIX" : "AJUSTE", s3);
-        }, 1260));
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["ctx-ai"]);
+            setNodeStates({ spec: "done", mcp: "done", agents: "active" });
+            pushLog("running", isEn ? "SCOPED FIX" : "AJUSTE", s3);
+          }, 1420));
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["ai-rev"]);
-          setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
-          setTelemetry("approved", okTag, s4);
-          done();
-        }, 1960));
-      } else {
-        // Quality check recursive topology (Cycle 1 -> Reject & Feedback Loop -> Cycle 2 -> Approved ✓)
-        setNodeStates({ spec: "done", agents: "active" });
-        lightWires(["spec-ai", "ai-rev"]);
-        setTelemetry("running", isEn ? "CYCLE 1" : "CICLO 1", s1);
-
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["rev-back"], "warn");
-          setNodeStates({ spec: "done", agents: "done", human: "warn" });
-          setTelemetry("warn", isEn ? "LOOP ↺" : "RETORNO ↺", s2);
-        }, 760));
-
-        simTimers.push(window.setTimeout(() => {
-          // Reset forward wires so Cycle 2 visibly re-animates fresh!
-          resetWires();
-          lightWires(["rev-back"], "warn");
-          void circuit.offsetWidth;
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["ai-rev"]);
+            setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+            pushLog("approved", okTag, s4);
+            done();
+          }, 2160));
+        } else {
+          // Cycle 1: Rules -> AI -> My Review
+          setNodeStates({ spec: "done", agents: "active" });
           lightWires(["spec-ai"]);
-          setNodeStates({ spec: "active", agents: "active", human: "idle" });
-          setTelemetry("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
-        }, 1680));
+          pushLog("running", isEn ? "CYCLE 1" : "CICLO 1", s1);
 
-        simTimers.push(window.setTimeout(() => {
-          lightWires(["ai-rev"]);
-          setNodeStates({ spec: "done", agents: "done", human: "approved" });
-          setTelemetry("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
-          done();
-        }, 2500));
-      }
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["ai-rev"]);
+          }, 420));
+
+          // Review blocks & sends feedback loop back to Rules
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["rev-back"], "warn");
+            setNodeStates({ spec: "done", agents: "done", human: "warn" });
+            pushLog("warn", isEn ? "LOOP ↺" : "RETORNO ↺", s2);
+          }, 1050));
+
+          // Cycle 2: cleanly clear forward wires first, then re-fire emerald Cycle 2 pass!
+          simTimers.push(window.setTimeout(() => {
+            resetWires(["spec-ai", "ai-rev"]);
+            setNodeStates({ spec: "active", agents: "idle", human: "idle" });
+            pushLog("running", isEn ? "CYCLE 2" : "CICLO 2", s3);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                lightWires(["spec-ai"], "c2");
+                setNodeStates({ spec: "done", agents: "active", human: "idle" });
+              });
+            });
+          }, 2050));
+
+          simTimers.push(window.setTimeout(() => {
+            lightWires(["ai-rev"], "c2");
+            setNodeStates({ spec: "done", agents: "done", human: "approved" });
+            pushLog("approved", isEn ? "CYCLE 2 ✓" : "CICLO 2 ✓", s4);
+            done();
+          }, 2900));
+        }
+      });
     }
 
     scenarioBtns.forEach((b, i) => b.addEventListener("click", () => triggerAiSim(i)));
@@ -825,10 +865,11 @@ const aiNodeNotes = isEs
       const inspect = () => {
         clearSim();
         resetWires();
+        clearLog();
         if (runBtn) delete runBtn.dataset.running;
         const key = node.dataset.cnode || "";
         setNodeStates({ [key]: key === "human" ? "approved" : "active" });
-        setTelemetry(key === "human" ? "approved" : "running", nodeTagMap[key] || key.toUpperCase(), node.dataset.note || "");
+        pushLog(key === "human" ? "approved" : "running", nodeTagMap[key] || key.toUpperCase(), node.dataset.note || "");
       };
       node.addEventListener("click", inspect);
       node.addEventListener("keydown", (e) => {

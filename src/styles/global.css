@@ -3945,3 +3945,237 @@ body {
     filter: none !important;
   }
 }
+
+/* =========================================================
+   Hero v2.2: Live AI Circuit Simulator (SVG Wires + Telemetry)
+   ========================================================= */
+.cbj-circuit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cbj-subtab[aria-pressed="true"] {
+  background: var(--coral-ink);
+  border-color: var(--coral);
+  color: #ffffff;
+}
+
+.cbj-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 169, 138, 0.45);
+  background: rgba(255, 127, 80, 0.14);
+  color: #ffd0bf;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 120ms var(--ease);
+}
+
+.cbj-run-btn:hover {
+  background: rgba(255, 127, 80, 0.28);
+  border-color: var(--coral);
+  color: #ffffff;
+}
+
+.cbj-run-btn:active {
+  transform: scale(0.97);
+}
+
+.cbj-run-btn[data-running="true"] {
+  background: var(--coral-ink);
+  border-color: var(--coral);
+  color: #ffffff;
+}
+
+.cbj-run-btn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.cbj-circuit-wrap {
+  border-radius: 12px;
+  padding: 8px 6px;
+  background-color: rgba(255, 255, 255, 0.025);
+  background-image: radial-gradient(rgba(243, 234, 219, 0.14) 0.8px, transparent 0.8px);
+  background-size: 14px 14px;
+  border: 1px solid rgba(243, 234, 219, 0.1);
+}
+
+.cbj-circuit-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cbj-wire-base {
+  fill: none;
+  stroke: rgba(243, 234, 219, 0.18);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 4;
+}
+
+.cbj-wire-signal {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  opacity: 0;
+}
+
+@keyframes cbjWireFlow {
+  0% { stroke-dashoffset: 120; opacity: 0.2; }
+  25% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.95; }
+}
+
+.cbj-circuit-wrap[data-flow="s1"] .cbj-wire-s1,
+.cbj-circuit-wrap[data-flow="s2"] .cbj-wire-s1,
+.cbj-circuit-wrap[data-flow="done"] .cbj-wire-s1 {
+  animation: cbjWireFlow 560ms var(--ease) forwards;
+}
+
+.cbj-circuit-wrap[data-flow="s2"] .cbj-wire-s2,
+.cbj-circuit-wrap[data-flow="done"] .cbj-wire-s2 {
+  animation: cbjWireFlow 620ms var(--ease) forwards;
+}
+
+.cbj-cnode {
+  cursor: pointer;
+}
+
+.cbj-cnode rect {
+  fill: #131f1a;
+  stroke: rgba(243, 234, 219, 0.22);
+  stroke-width: 1.25;
+  transition: fill 220ms var(--ease), stroke 220ms var(--ease), filter 220ms var(--ease);
+}
+
+.cbj-cnode__t {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: #e7efe9;
+}
+
+.cbj-cnode__s {
+  font-family: var(--font-sans);
+  font-size: 9.2px;
+  fill: #9bb0a4;
+}
+
+.cbj-cnode:hover rect {
+  stroke: rgba(255, 169, 138, 0.7);
+  fill: #1a2a23;
+}
+
+.cbj-cnode[data-state="active"] rect {
+  fill: #4f2516;
+  stroke: var(--coral);
+  stroke-width: 1.8;
+}
+
+.cbj-cnode[data-state="active"] .cbj-cnode__t {
+  fill: #ffffff;
+}
+
+.cbj-cnode[data-state="active"] .cbj-cnode__s {
+  fill: #ffd6c6;
+}
+
+.cbj-cnode[data-state="done"] rect {
+  fill: #1b2c24;
+  stroke: rgba(255, 127, 80, 0.55);
+}
+
+.cbj-cnode[data-state="approved"] rect {
+  fill: #1a3b2b;
+  stroke: #34c759;
+  stroke-width: 1.8;
+}
+
+.cbj-cnode[data-state="approved"] .cbj-cnode__t {
+  fill: #ffffff;
+}
+
+.cbj-cnode[data-state="approved"] .cbj-cnode__s {
+  fill: #a7f3c1;
+}
+
+.cbj-cnode:focus-visible rect {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.cbj-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(243, 234, 219, 0.055);
+  border: 1px solid rgba(243, 234, 219, 0.11);
+  min-height: 54px;
+}
+
+.cbj-telemetry__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--coral);
+  box-shadow: 0 0 8px var(--coral);
+  transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.cbj-telemetry[data-status="approved"] .cbj-telemetry__dot {
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+
+.cbj-telemetry__tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffa98a;
+  flex-shrink: 0;
+}
+
+.cbj-telemetry[data-status="approved"] .cbj-telemetry__tag {
+  color: #86efac;
+}
+
+.cbj-telemetry__msg {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #dce5df;
+}
+
+@media (max-width: 640px) {
+  .cbj-circuit-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cbj-circuit-svg {
+    min-width: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbj-wire-signal {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+}

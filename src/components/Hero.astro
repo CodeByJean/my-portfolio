@@ -136,65 +136,67 @@ const stackLayers = isEs
       },
     ];
 
-const aiSteps = isEs
+const aiScenarios = isEs
   ? [
       {
-        id: "specs",
-        num: "01",
-        short: "Reglas",
-        input: "Arquitectura & NDA",
-        tool: "Specs + AGENTS.md",
-        output: "Límites claros antes de generar código",
-        detail: "Versiono convenciones, accesibilidad y contratos en el repo para que la IA nunca invente patrones fuera del estándar del equipo.",
+        id: "feature",
+        label: "Nuevo hito",
+        spec: "Leyendo AGENTS.md + contrato DTO del hito...",
+        parallel: "MCP carga memoria del repo · Skills generan diff + tests...",
+        approved: "Build verde, WCAG AA y arquitectura aprobada ✓",
       },
       {
-        id: "mcp",
-        num: "02",
-        short: "Agentes & MCP",
-        input: "Hito técnico",
-        tool: "Skills + MCP + Memoria",
-        output: "Ejecución consistente entre sesiones",
-        detail: "Conecto servidores MCP y memoria compartida para que toda la célula trabaje con el mismo contexto y decisiones persistentes.",
+        id: "bugfix",
+        label: "Fix en prod",
+        spec: "Reproduciendo fallo y acotando superficie de cambio...",
+        parallel: "MCP rastrea causa raíz · Agente propone fix quirúrgico...",
+        approved: "Regresión verificada en navegador real · PR listo ✓",
       },
       {
         id: "audit",
-        num: "03",
-        short: "Criterio humano",
-        input: "Diff generado",
-        tool: "Tests + Navegador + PR",
-        output: "Código auditable en producción",
-        detail: "La IA acelera la ejecución, pero las decisiones de arquitectura, la revisión de PRs y la auditoría visual real siempre son humanas.",
+        label: "PR Audit",
+        spec: "Validando alcance, NDA y reglas de arquitectura...",
+        parallel: "Skills revisan contraste, responsive y deuda técnica...",
+        approved: "Criterio humano confirma estándar · Merge seguro ✓",
       },
     ]
   : [
       {
-        id: "specs",
-        num: "01",
-        short: "Rules",
-        input: "Architecture & NDA",
-        tool: "Specs + AGENTS.md",
-        output: "Hard boundaries before coding",
-        detail: "I version conventions, WCAG rules, and contracts in the repo so AI never drifts outside team standards.",
+        id: "feature",
+        label: "New feature",
+        spec: "Reading AGENTS.md + milestone DTO contract...",
+        parallel: "MCP loads repo memory · Skills draft diff + tests...",
+        approved: "Green build, WCAG AA & architecture approved ✓",
       },
       {
-        id: "mcp",
-        num: "02",
-        short: "Agents & MCP",
-        input: "Milestone spec",
-        tool: "Skills + MCP + Memory",
-        output: "Consistent multi-session output",
-        detail: "I connect MCP servers and shared memory so the whole squad shares the same architectural context across sessions.",
+        id: "bugfix",
+        label: "Prod bugfix",
+        spec: "Reproducing failure & scoping safe edit surface...",
+        parallel: "MCP traces root cause · Agent proposes surgical fix...",
+        approved: "Verified in real browser · PR ready to ship ✓",
       },
       {
         id: "audit",
-        num: "03",
-        short: "Human review",
-        input: "Generated diff",
-        tool: "Tests + Browser + PR",
-        output: "Auditable production code",
-        detail: "AI speeds up execution, while architecture decisions, PR reviews, and real browser audits always stay human-led.",
+        label: "PR Audit",
+        spec: "Checking scope, NDA rules & architecture contracts...",
+        parallel: "Skills audit contrast, mobile layout & tech debt...",
+        approved: "Human review confirms standard · Safe merge ✓",
       },
     ];
+
+const aiNodeNotes = isEs
+  ? {
+      spec: "Defino contratos, NDA y estándares en el repo antes de pedir una línea de código.",
+      mcp: "La IA consulta decisiones persistentes y código real, sin alucinar APIs.",
+      agents: "Ejecutan diffs acotados y pruebas siguiendo el patrón exacto del equipo.",
+      human: "Yo lidero la arquitectura, audito en navegador real y decido qué entra a prod.",
+    }
+  : {
+      spec: "I lock contracts, NDA boundaries, and repo standards before generating any code.",
+      mcp: "AI queries persistent architectural decisions and real code instead of guessing.",
+      agents: "Execute scoped diffs and tests following the squad's exact conventions.",
+      human: "I own architecture calls, audit in a real browser, and approve every release.",
+    };
 ---
 
 <section class="hero">
@@ -422,7 +424,7 @@ const aiSteps = isEs
               </div>
             </div>
 
-            <!-- 04: AI Workflow (Connected 3-Stage Pipeline) -->
+            <!-- 04: AI Workflow (Live Interactive Circuit Simulator) -->
             <div
               class="cbj-screen__view"
               role="tabpanel"
@@ -433,61 +435,89 @@ const aiSteps = isEs
             >
               <div class="cbj-screen__meta">
                 <span class="cbj-led" aria-hidden="true"></span>
-                <span class="mono">{isEs ? "FLUJO DE DESARROLLO CON IA" : "AI DEV PIPELINE"}</span>
+                <span class="mono">{isEs ? "SIMULADOR DE FLUJO CON IA" : "AI WORKFLOW SIMULATOR"}</span>
                 <span class="mono cbj-screen__code">04/04</span>
               </div>
 
-              <div class="cbj-pipe-rail" role="tablist" aria-label={isEs ? "Etapas del flujo con IA" : "AI pipeline stages"} data-ai-rail data-stage="0">
-                <span class="cbj-pipe-track" aria-hidden="true"><i data-ai-progress></i></span>
-                {
-                  aiSteps.map((step, aIdx) => (
-                    <button
-                      type="button"
-                      class="cbj-pipe-node"
-                      role="tab"
-                      aria-selected={aIdx === 0 ? "true" : "false"}
-                      data-ai-node={aIdx}
-                    >
-                      <span class="mono cbj-pipe-dot">{step.num}</span>
-                      <span class="cbj-pipe-name">{step.short}</span>
-                    </button>
-                  ))
-                }
-              </div>
-
-              <div class="cbj-subpanels" data-ai-panels>
-                {
-                  aiSteps.map((step, aIdx) => (
-                    <div class="cbj-subpanel" role="tabpanel" data-ai-panel={aIdx} hidden={aIdx !== 0}>
-                      <div class="cbj-pipe-io">
-                        <div>
-                          <span class="mono cbj-slide__label">{isEs ? "ENTRADA" : "INPUT"}</span>
-                          <strong>{step.input}</strong>
-                        </div>
-                        <span class="cbj-pipe-arrow" aria-hidden="true">→</span>
-                        <div>
-                          <span class="mono cbj-slide__label cbj-slide__label--accent">{isEs ? "HERRAMIENTA" : "TOOLING"}</span>
-                          <strong>{step.tool}</strong>
-                        </div>
-                        <span class="cbj-pipe-arrow" aria-hidden="true">→</span>
-                        <div>
-                          <span class="mono cbj-slide__label">{isEs ? "SALIDA" : "OUTPUT"}</span>
-                          <strong>{step.output}</strong>
-                        </div>
-                      </div>
-                      <p class="cbj-screen__body">{step.detail}</p>
-                    </div>
-                  ))
-                }
-              </div>
-
-              <div class="cbj-screen__footer">
-                <span class="mono cbj-screen__loc" data-ai-step-count>
-                  {isEs ? "Paso 1 de 3" : "Step 1 of 3"}
-                </span>
-                <button type="button" class="cbj-oled-link cbj-oled-link--btn mono" data-ai-next>
-                  {isEs ? "Siguiente paso →" : "Next step →"}
+              <div class="cbj-circuit-bar">
+                <div class="cbj-subtabs" role="group" aria-label={isEs ? "Escenarios de flujo" : "Workflow scenarios"}>
+                  {
+                    aiScenarios.map((sc, sIdx) => (
+                      <button
+                        type="button"
+                        class="cbj-subtab mono"
+                        aria-pressed={sIdx === 0 ? "true" : "false"}
+                        data-ai-scenario={sIdx}
+                        data-trace-spec={sc.spec}
+                        data-trace-parallel={sc.parallel}
+                        data-trace-approved={sc.approved}
+                      >
+                        {sc.label}
+                      </button>
+                    ))
+                  }
+                </div>
+                <button type="button" class="cbj-run-btn mono" data-ai-run>
+                  <span aria-hidden="true">▶</span>
+                  <span>{isEs ? "Simular" : "Run"}</span>
                 </button>
+              </div>
+
+              <div class="cbj-circuit-wrap" data-ai-circuit data-flow="idle">
+                <svg class="cbj-circuit-svg" viewBox="0 0 540 132" role="img" aria-label={isEs ? "Circuito interactivo del flujo de ingeniería con IA" : "Interactive AI engineering workflow circuit"}>
+                  <defs>
+                    <filter id="cbj-glow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="2.2" result="b" />
+                      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Base static wires -->
+                  <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 33, 196 33" />
+                  <path class="cbj-wire-base" d="M 126 66 C 160 66, 162 99, 196 99" />
+                  <path class="cbj-wire-base" d="M 332 33 C 366 33, 368 66, 402 66" />
+                  <path class="cbj-wire-base" d="M 332 99 C 366 99, 368 66, 402 66" />
+
+                  <!-- Animated glowing signal wires -->
+                  <path class="cbj-wire-signal cbj-wire-s1" d="M 126 66 C 160 66, 162 33, 196 33" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-s1" d="M 126 66 C 160 66, 162 99, 196 99" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-s2" d="M 332 33 C 366 33, 368 66, 402 66" filter="url(#cbj-glow)" />
+                  <path class="cbj-wire-signal cbj-wire-s2" d="M 332 99 C 366 99, 368 66, 402 66" filter="url(#cbj-glow)" />
+
+                  <!-- Node 1: SPEC / REGLAS -->
+                  <g class="cbj-cnode" data-cnode="spec" data-state="done" data-note={aiNodeNotes.spec} tabindex="0" role="button">
+                    <rect x="8" y="42" width="118" height="48" rx="9" />
+                    <text class="cbj-cnode__t" x="67" y="62" text-anchor="middle">{isEs ? "SPEC · REGLAS" : "SPEC · RULES"}</text>
+                    <text class="cbj-cnode__s" x="67" y="78" text-anchor="middle">AGENTS.md · DTO</text>
+                  </g>
+
+                  <!-- Node 2a: MCP · MEMORIA -->
+                  <g class="cbj-cnode" data-cnode="mcp" data-state="done" data-note={aiNodeNotes.mcp} tabindex="0" role="button">
+                    <rect x="196" y="10" width="136" height="46" rx="9" />
+                    <text class="cbj-cnode__t" x="264" y="30" text-anchor="middle">{isEs ? "MCP · MEMORIA" : "MCP · MEMORY"}</text>
+                    <text class="cbj-cnode__s" x="264" y="45" text-anchor="middle">{isEs ? "Contexto real" : "Real repo context"}</text>
+                  </g>
+
+                  <!-- Node 2b: AGENTES · SKILLS -->
+                  <g class="cbj-cnode" data-cnode="agents" data-state="done" data-note={aiNodeNotes.agents} tabindex="0" role="button">
+                    <rect x="196" y="76" width="136" height="46" rx="9" />
+                    <text class="cbj-cnode__t" x="264" y="96" text-anchor="middle">{isEs ? "AGENTES · SKILLS" : "AGENTS · SKILLS"}</text>
+                    <text class="cbj-cnode__s" x="264" y="111" text-anchor="middle">Diff + Tests</text>
+                  </g>
+
+                  <!-- Node 3: GATE HUMANO -->
+                  <g class="cbj-cnode cbj-cnode--human" data-cnode="human" data-state="approved" data-note={aiNodeNotes.human} tabindex="0" role="button">
+                    <rect x="402" y="42" width="130" height="48" rx="9" />
+                    <text class="cbj-cnode__t" x="467" y="62" text-anchor="middle">{isEs ? "GATE HUMANO" : "HUMAN GATE"}</text>
+                    <text class="cbj-cnode__s" x="467" y="78" text-anchor="middle">WCAG · PR ✓</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="cbj-telemetry" data-ai-telemetry data-status="approved" aria-live="polite">
+                <span class="cbj-telemetry__dot" aria-hidden="true"></span>
+                <span class="mono cbj-telemetry__tag" data-ai-tag>GATE ✓</span>
+                <span class="cbj-telemetry__msg" data-ai-msg>{aiScenarios[0].approved}</span>
               </div>
             </div>
           </div>
@@ -583,6 +613,7 @@ const aiSteps = isEs
       });
       if (ctaLink && btn.dataset.ctaHref) ctaLink.setAttribute("href", btn.dataset.ctaHref);
       if (ctaText && btn.dataset.ctaLabel) ctaText.textContent = btn.dataset.ctaLabel;
+      if (id === "ai") triggerAiSim();
       if (moveFocus) btn.focus();
     };
 
@@ -631,27 +662,103 @@ const aiSteps = isEs
       });
     });
 
-    // 4. Connected AI Pipeline (04)
-    const aiRail = unit.querySelector<HTMLElement>("[data-ai-rail]");
-    const aiNodes = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-ai-node]"));
-    const aiPanels = Array.from(unit.querySelectorAll<HTMLElement>("[data-ai-panel]"));
-    const aiCount = unit.querySelector<HTMLElement>("[data-ai-step-count]");
-    const isEn = document.documentElement.lang === "en";
-    let aiIdx = 0;
+    // 4. Live Interactive AI Circuit Simulator (04)
+    const circuit = unit.querySelector<HTMLElement>("[data-ai-circuit]");
+    const scenarioBtns = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-ai-scenario]"));
+    const cnodes = Array.from(unit.querySelectorAll<SVGGElement>("[data-cnode]"));
+    const telemetry = unit.querySelector<HTMLElement>("[data-ai-telemetry]");
+    const telTag = unit.querySelector<HTMLElement>("[data-ai-tag]");
+    const telMsg = unit.querySelector<HTMLElement>("[data-ai-msg]");
+    const runBtn = unit.querySelector<HTMLButtonElement>("[data-ai-run]");
+    let currentScIdx = 0;
+    let simTimers: number[] = [];
 
-    const setAiStage = (next: number) => {
-      aiIdx = (next + aiNodes.length) % aiNodes.length;
-      if (aiRail) aiRail.dataset.stage = String(aiIdx);
-      aiNodes.forEach((n, i) => {
-        n.setAttribute("aria-selected", i === aiIdx ? "true" : "false");
-        n.dataset.passed = i <= aiIdx ? "true" : "false";
-      });
-      aiPanels.forEach((p, i) => { p.hidden = i !== aiIdx; });
-      if (aiCount) aiCount.textContent = isEn ? `Step ${aiIdx + 1} of ${aiNodes.length}` : `Paso ${aiIdx + 1} de ${aiNodes.length}`;
+    const clearSim = () => {
+      simTimers.forEach((t) => window.clearTimeout(t));
+      simTimers = [];
     };
 
-    aiNodes.forEach((n, i) => n.addEventListener("click", () => setAiStage(i)));
-    unit.querySelector("[data-ai-next]")?.addEventListener("click", () => setAiStage(aiIdx + 1));
+    const setNodeStates = (states: Record<string, string>) => {
+      cnodes.forEach((n) => {
+        const key = n.dataset.cnode || "";
+        n.dataset.state = states[key] || "idle";
+      });
+    };
+
+    const setTelemetry = (status: string, tag: string, msg: string) => {
+      if (telemetry) telemetry.dataset.status = status;
+      if (telTag) telTag.textContent = tag;
+      if (telMsg) telMsg.textContent = msg;
+    };
+
+    function triggerAiSim(scIdx = currentScIdx) {
+      clearSim();
+      currentScIdx = scIdx;
+      const btn = scenarioBtns[scIdx];
+      if (!btn || !circuit) return;
+      scenarioBtns.forEach((b, i) => b.setAttribute("aria-pressed", i === scIdx ? "true" : "false"));
+
+      const specMsg = btn.dataset.traceSpec || "";
+      const parMsg = btn.dataset.traceParallel || "";
+      const okMsg = btn.dataset.traceApproved || "";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduced) {
+        circuit.dataset.flow = "done";
+        setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+        setTelemetry("approved", "GATE ✓", okMsg);
+        return;
+      }
+
+      if (runBtn) runBtn.dataset.running = "true";
+      circuit.dataset.flow = "reset";
+      void circuit.offsetWidth;
+
+      // Stage 1: SPEC
+      circuit.dataset.flow = "s1";
+      setNodeStates({ spec: "active", mcp: "idle", agents: "idle", human: "idle" });
+      setTelemetry("running", "SPEC", specMsg);
+
+      // Stage 2: Parallel MCP + Agents
+      simTimers.push(
+        window.setTimeout(() => {
+          circuit.dataset.flow = "s2";
+          setNodeStates({ spec: "done", mcp: "active", agents: "active", human: "idle" });
+          setTelemetry("running", "MCP + IA", parMsg);
+        }, 620)
+      );
+
+      // Stage 3: Human Gate Approved
+      simTimers.push(
+        window.setTimeout(() => {
+          circuit.dataset.flow = "done";
+          setNodeStates({ spec: "done", mcp: "done", agents: "done", human: "approved" });
+          setTelemetry("approved", "GATE ✓", okMsg);
+          if (runBtn) delete runBtn.dataset.running;
+        }, 1450)
+      );
+    }
+
+    scenarioBtns.forEach((b, i) => b.addEventListener("click", () => triggerAiSim(i)));
+    runBtn?.addEventListener("click", () => triggerAiSim(currentScIdx));
+
+    cnodes.forEach((node) => {
+      const inspect = () => {
+        clearSim();
+        if (runBtn) delete runBtn.dataset.running;
+        if (circuit) circuit.dataset.flow = "inspect";
+        const key = node.dataset.cnode || "";
+        setNodeStates({ [key]: key === "human" ? "approved" : "active" });
+        setTelemetry(key === "human" ? "approved" : "running", key.toUpperCase(), node.dataset.note || "");
+      };
+      node.addEventListener("click", inspect);
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          inspect();
+        }
+      });
+    });
 
     // 5. Copy email mini-keycap
     const copyBtn = unit.querySelector<HTMLButtonElement>("[data-copy-email]");

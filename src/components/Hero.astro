@@ -10,68 +10,106 @@ export interface Props {
 
 const { lang, hero } = Astro.props;
 
-const scenarios = lang === "es"
+const email = "codebyjean@gmail.com";
+
+const screens = lang === "es"
   ? [
       {
-        id: "legacy",
-        label: "Sistema legacy bloqueado",
-        context: "Cómo abordo una modernización crítica sin detener la operación:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Mapa de contratos & riesgos", desc: "Auditoría del legacy, documento de diseño por hito y acuerdos de alcance con PM / Jefe de Proyecto y cliente." },
-          { day: "DÍAS 31–60", title: "Núcleo modular en producción", desc: "Arquitectura frontend escalable (Vue/React/Astro) integrada por contratos claros con backend." },
-          { day: "DÍAS 61–90", title: "Entrega predecible & QA Gate", desc: "Criterios de aceptación automatizados y equipo entregando hitos sin sorpresas en certificación." },
+        id: "profile",
+        code: "01",
+        label: "Perfil",
+        tag: "ACTIVO · SONDA (SII)",
+        title: "Jean Rodríguez — Tech Lead",
+        body: "Más de 5 años en producción. Lidero técnicamente una célula de 3 devs modernizando sistemas críticos del SII.",
+        specs: [
+          { k: "BASE", v: "Santiago, CL" },
+          { k: "MODO", v: "Remoto / Híbrido" },
         ],
       },
       {
-        id: "team",
-        label: "Equipo sin estándares",
-        context: "Cómo ordeno una célula frontend para multiplicar calidad y velocidad:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Baseline técnico & Code Reviews", desc: "Reglas claras de arquitectura, accesibilidad WCAG y revisiones enfocadas en mantenibilidad." },
-          { day: "DÍAS 31–60", title: "Sistema compartido & Mentoría", desc: "Componentes reutilizables, eliminación de deuda repetitiva y desbloqueo diario a desarrolladores." },
-          { day: "DÍAS 61–90", title: "Autonomía & velocidad sostenida", desc: "Menor tiempo de onboarding y entregas alineadas entre UX, QA, producto y negocio." },
+        id: "impact",
+        code: "02",
+        label: "Impacto",
+        tag: "PRODUCCIÓN REAL",
+        title: "De legacy crítico a entregas predecibles",
+        body: "Modernización SISPAD → GESPAD (Internet + Intranet) y ecosistema regional GSK en más de 10 mercados.",
+        specs: [
+          { k: "ESCALA", v: "10+ países" },
+          { k: "CALIDAD", v: "QA Gate & WCAG" },
+        ],
+      },
+      {
+        id: "arch",
+        code: "03",
+        label: "Arquitectura",
+        tag: "CONTRATOS UI / API",
+        title: "Frontend modular con criterio Full Stack",
+        body: "Design Docs por hito antes de codear: Vue/Nuxt, React y Astro alineados por DTOs claros con Spring Boot y Oracle.",
+        specs: [
+          { k: "FRONT", v: "Vue · React · Astro" },
+          { k: "BACK", v: "Spring · Adonis" },
         ],
       },
       {
         id: "ai",
-        label: "Adopción de IA sin rigor",
-        context: "Cómo estandarizo flujos AI-Native reales para equipos de ingeniería:",
-        steps: [
-          { day: "DÍAS 1–30", title: "Ecosistema compartido", desc: "Definición de agentes, skills, reglas de proyecto y servidores MCP (Model Context Protocol) versionados en el repo." },
-          { day: "DÍAS 31–60", title: "Memoria & Specs guiadas", desc: "Decisiones de arquitectura persistentes para que la IA respete patrones y no invente código." },
-          { day: "DÍAS 61–90", title: "Productividad con criterio humano", desc: "Mentoría práctica al equipo para acelerar entregas manteniendo auditoría y Core Web Vitals." },
+        code: "04",
+        label: "AI-Native",
+        tag: "FLUJO EN EQUIPO",
+        title: "Agentes con rigor humano, no humo",
+        body: "Estandarizo agentes, skills, servidores MCP y memoria compartida para multiplicar velocidad sin perder calidad.",
+        specs: [
+          { k: "STACK IA", v: "MCP · Skills" },
+          { k: "CONTROL", v: "Review & CWV" },
         ],
       },
     ]
   : [
       {
-        id: "legacy",
-        label: "Blocked legacy system",
-        context: "How I lead a mission-critical modernization without stalling operations:",
-        steps: [
-          { day: "DAYS 1–30", title: "Contract & risk mapping", desc: "Legacy audit, milestone technical design doc, and clear scope alignment with PM and client." },
-          { day: "DAYS 31–60", title: "Modular core in production", desc: "Scalable frontend architecture (Vue/React/Astro) aligned via explicit backend API contracts." },
-          { day: "DAYS 61–90", title: "Predictable delivery & QA Gate", desc: "Clear acceptance criteria and a squad shipping milestones with zero certification surprises." },
+        id: "profile",
+        code: "01",
+        label: "Profile",
+        tag: "ACTIVE · SONDA (SII)",
+        title: "Jean Rodríguez — Tech Lead",
+        body: "5+ years in production. Leading a 3-dev squad modernizing mission-critical tax systems for Chile's SII.",
+        specs: [
+          { k: "BASE", v: "Santiago, CL" },
+          { k: "SETUP", v: "Remote / Hybrid" },
         ],
       },
       {
-        id: "team",
-        label: "Squad without standards",
-        context: "How I structure a frontend squad to raise both quality and velocity:",
-        steps: [
-          { day: "DAYS 1–30", title: "Technical baseline & reviews", desc: "Clear architecture rules, WCAG accessibility standards, and constructive code reviews." },
-          { day: "DAYS 31–60", title: "Shared system & mentoring", desc: "Reusable components, removing repetitive debt, and daily hands-on unblocking." },
-          { day: "DAYS 61–90", title: "Sustained team autonomy", desc: "Faster onboarding and aligned delivery across UX, QA, product, and business." },
+        id: "impact",
+        code: "02",
+        label: "Impact",
+        tag: "SHIPPED IN PROD",
+        title: "From critical legacy to predictable delivery",
+        body: "SISPAD → GESPAD modernization (Internet + Intranet) and GSK's regional ecosystem across 10+ markets.",
+        specs: [
+          { k: "SCALE", v: "10+ markets" },
+          { k: "QUALITY", v: "QA Gate & WCAG" },
+        ],
+      },
+      {
+        id: "arch",
+        code: "03",
+        label: "Architecture",
+        tag: "UI / API CONTRACTS",
+        title: "Modular frontend with Full Stack depth",
+        body: "Milestone Design Docs before coding: Vue/Nuxt, React, and Astro aligned via explicit DTOs with Spring Boot & Oracle.",
+        specs: [
+          { k: "FRONT", v: "Vue · React · Astro" },
+          { k: "BACK", v: "Spring · Adonis" },
         ],
       },
       {
         id: "ai",
-        label: "Chaotic AI adoption",
-        context: "How I standardize real AI-Native workflows for engineering teams:",
-        steps: [
-          { day: "DAYS 1–30", title: "Shared agentic ecosystem", desc: "Versioned agents, skills, project rules, and MCP servers shared across the squad." },
-          { day: "DAYS 31–60", title: "Memory & spec-driven flow", desc: "Persistent architectural decisions so AI follows team patterns instead of drifting." },
-          { day: "DAYS 61–90", title: "Velocity with human judgment", desc: "Hands-on mentoring to ship faster while preserving code quality and Core Web Vitals." },
+        code: "04",
+        label: "AI-Native",
+        tag: "SQUAD WORKFLOW",
+        title: "Agents with engineering rigor, zero hype",
+        body: "Standardizing versioned agents, skills, MCP servers, and shared memory to accelerate delivery safely.",
+        specs: [
+          { k: "AI STACK", v: "MCP · Skills" },
+          { k: "GUARD", v: "Review & CWV" },
         ],
       },
     ];
@@ -86,124 +124,200 @@ const scenarios = lang === "es"
       <p class="hero__subtitle">{hero.subtitle}</p>
     </div>
 
-    <div class="impact-sim-tray">
-      <div class="impact-sim" data-impact-sim>
-      <div class="impact-sim__bar">
-        <div class="impact-sim__id">
-          <Image
-            class="impact-sim__avatar"
-            src={heroImg}
-            alt="Jean Rodríguez"
-            width={76}
-            height={76}
-            loading="eager"
-          />
-          <div>
-            <strong style="font-size: 0.92rem; display: block;">Jean Rodríguez</strong>
-            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
-              {lang === "es" ? "Simulador de impacto 30 · 60 · 90 días" : "30 · 60 · 90 Day Impact Simulator"}
-            </span>
-          </div>
+    <div class="studio-stage" data-cbj-unit>
+      <!-- Main Tactile Hardware Unit -->
+      <div class="cbj-unit">
+        <div class="cbj-unit__top">
+          <span class="mono cbj-etch">MODEL CBJ-26 · SCL</span>
+          <div class="cbj-grille" aria-hidden="true"></div>
+          <span class="mono cbj-etch">UTC-3 · <span data-cl-clock>--:--</span></span>
         </div>
 
-        <span class="mono impact-sim__status">
-          <span class="impact-sim__status-main">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>{hero.availability}</span>
-          </span>
-          <span class="impact-sim__status-clock">
-            <span aria-hidden="true">·</span>
-            <span data-cl-clock>--:--</span>
-          </span>
-        </span>
-      </div>
-      <div class="impact-sim__progress" aria-hidden="true"><i data-sim-progress></i></div>
-
-      <div class="impact-sim__scenarios" role="tablist" aria-label={lang === "es" ? "Escenarios" : "Scenarios"}>
-        {
-          scenarios.map((s, idx) => (
-            <button
-              type="button"
-              class="sim-btn"
-              role="tab"
-              id={`sim-tab-${s.id}`}
-              aria-controls={`sim-panel-${s.id}`}
-              aria-selected={idx === 0 ? "true" : "false"}
-              tabindex={idx === 0 ? 0 : -1}
-              data-sim-btn={s.id}
-            >
-              {s.label}
-            </button>
-          ))
-        }
-      </div>
-
-      {
-        scenarios.map((s, idx) => (
-          <div
-            class="sim-panel"
-            role="tabpanel"
-            id={`sim-panel-${s.id}`}
-            aria-labelledby={`sim-tab-${s.id}`}
-            data-sim-panel={s.id}
-            hidden={idx !== 0}
-          >
-            <p style="font-size: 0.92rem; color: var(--ink-secondary);">{s.context}</p>
-            <div class="sim-grid">
-              {
-                s.steps.map((step) => (
-                  <div class="sim-step">
-                    <span class="sim-step__day">{step.day}</span>
-                    <h2 class="sim-step__title">{step.title}</h2>
-                    <p class="sim-step__desc">{step.desc}</p>
+        <div class="cbj-unit__bays">
+          <!-- Left Bay: Glossy OLED Glass Screen -->
+          <div class="cbj-screen">
+            {
+              screens.map((s, idx) => (
+                <div
+                  class="cbj-screen__view"
+                  role="tabpanel"
+                  id={`cbj-panel-${s.id}`}
+                  aria-labelledby={`cbj-key-${s.id}`}
+                  data-cbj-panel={s.id}
+                  hidden={idx !== 0}
+                >
+                  <div class="cbj-screen__meta">
+                    <span class="cbj-led" aria-hidden="true"></span>
+                    <span class="mono">{s.tag}</span>
+                    <span class="mono cbj-screen__code">{s.code}/04</span>
                   </div>
+
+                  {idx === 0 && (
+                    <div class="cbj-screen__id">
+                      <Image
+                        class="cbj-screen__avatar"
+                        src={heroImg}
+                        alt="Jean Rodríguez"
+                        width={64}
+                        height={64}
+                        loading="eager"
+                      />
+                      <h2 class="cbj-screen__title">{s.title}</h2>
+                    </div>
+                  )}
+                  {idx !== 0 && <h2 class="cbj-screen__title">{s.title}</h2>}
+
+                  <p class="cbj-screen__body">{s.body}</p>
+
+                  <dl class="cbj-screen__specs">
+                    {
+                      s.specs.map((sp) => (
+                        <div>
+                          <dt class="mono">{sp.k}</dt>
+                          <dd>{sp.v}</dd>
+                        </div>
+                      ))
+                    }
+                  </dl>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Right Bay: Physical Keycap Deck -->
+          <div class="cbj-deck">
+            <span class="mono cbj-etch">{lang === "es" ? "MODO DE PANTALLA" : "DISPLAY MODE"}</span>
+
+            <div class="cbj-keypad" role="tablist" aria-label={lang === "es" ? "Modos de pantalla" : "Display modes"}>
+              {
+                screens.map((s, idx) => (
+                  <button
+                    type="button"
+                    class="cbj-key"
+                    role="tab"
+                    id={`cbj-key-${s.id}`}
+                    aria-controls={`cbj-panel-${s.id}`}
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    tabindex={idx === 0 ? 0 : -1}
+                    data-cbj-key={s.id}
+                  >
+                    <span class="mono cbj-key__code">{s.code}</span>
+                    <span class="cbj-key__label">{s.label}</span>
+                  </button>
                 ))
               }
             </div>
+
+            <div class="cbj-actions">
+              <a class="cbj-key cbj-key--ink" href="#projects">
+                <span>{lang === "es" ? "Ver proyectos" : "View projects"}</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                class="cbj-key cbj-key--copy"
+                data-copy-email={email}
+                data-copy-label={lang === "es" ? "Copiar email" : "Copy email"}
+                data-copied-label={lang === "es" ? "Copiado ✓" : "Copied ✓"}
+              >
+                <span data-copy-text>{lang === "es" ? "Copiar email" : "Copy email"}</span>
+              </button>
+            </div>
           </div>
-        ))
-      }
+        </div>
       </div>
+
+      <!-- Connected Schematic Peripherals -->
+      <aside class="cbj-peripherals" aria-label={lang === "es" ? "Estado y enlaces rápidos" : "Status and quick links"}>
+        <div class="cbj-module cbj-module--power">
+          <span class="mono cbj-etch">{lang === "es" ? "DISPONIBILIDAD" : "AVAILABILITY"}</span>
+          <div class="cbj-power__row">
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong>{hero.availability}</strong>
+          </div>
+          <span class="mono cbj-power__sub">5+ YRS · SONDA (SII) · ES / EN</span>
+        </div>
+
+        <div class="cbj-module cbj-module--comms">
+          <span class="mono cbj-etch">{lang === "es" ? "ENLACES DIRECTOS" : "DIRECT LINKS"}</span>
+          <div class="cbj-comms__list">
+            <a class="cbj-link" href="https://www.linkedin.com/in/jeanrodriguezdev/" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span class="mono" aria-hidden="true">↗</span>
+            </a>
+            <a class="cbj-link" href="https://github.com/CodeByJean" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span class="mono" aria-hidden="true">↗</span>
+            </a>
+            <a class="cbj-link" href="#contact">
+              <span>{lang === "es" ? "Escribir mensaje" : "Send message"}</span>
+              <span class="mono" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
 <script>
-  const sim = document.querySelector<HTMLElement>("[data-impact-sim]");
-  if (sim) {
-    const btns = Array.from(sim.querySelectorAll<HTMLButtonElement>("[data-sim-btn]"));
-    const panels = Array.from(sim.querySelectorAll<HTMLElement>("[data-sim-panel]"));
-    const bar = sim.querySelector<HTMLElement>("[data-sim-progress]");
+  // CBJ-26 Hardware Unit screen switcher
+  const unit = document.querySelector<HTMLElement>("[data-cbj-unit]");
+  if (unit) {
+    const keys = Array.from(unit.querySelectorAll<HTMLButtonElement>("[data-cbj-key]"));
+    const panels = Array.from(unit.querySelectorAll<HTMLElement>("[data-cbj-panel]"));
 
     const activate = (btn: HTMLButtonElement, moveFocus = false) => {
-      const id = btn.dataset.simBtn;
-      btns.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute("aria-selected", active ? "true" : "false");
-        b.tabIndex = active ? 0 : -1;
+      const id = btn.dataset.cbjKey;
+      keys.forEach((k) => {
+        const active = k === btn;
+        k.setAttribute("aria-selected", active ? "true" : "false");
+        k.tabIndex = active ? 0 : -1;
       });
-      panels.forEach((p) => { p.hidden = p.dataset.simPanel !== id; });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.cbjPanel !== id;
+      });
       if (moveFocus) btn.focus();
-      if (bar) {
-        bar.style.animation = "none";
-        void bar.offsetWidth;
-        bar.style.animation = "";
-      }
     };
 
-    btns.forEach((btn, idx) => {
+    keys.forEach((btn, idx) => {
       btn.addEventListener("click", () => activate(btn));
       btn.addEventListener("keydown", (e) => {
         let nextIdx = -1;
-        if (e.key === "ArrowRight") nextIdx = (idx + 1) % btns.length;
-        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + btns.length) % btns.length;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % keys.length;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (idx - 1 + keys.length) % keys.length;
         else if (e.key === "Home") nextIdx = 0;
-        else if (e.key === "End") nextIdx = btns.length - 1;
+        else if (e.key === "End") nextIdx = keys.length - 1;
         if (nextIdx >= 0) {
           e.preventDefault();
-          activate(btns[nextIdx], true);
+          activate(keys[nextIdx], true);
         }
       });
+    });
+  }
+
+  // Copy email keycap
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  if (copyBtn) {
+    const textEl = copyBtn.querySelector<HTMLElement>("[data-copy-text]");
+    let timer: number | undefined;
+    copyBtn.addEventListener("click", async () => {
+      const value = copyBtn.dataset.copyEmail || "";
+      try {
+        await navigator.clipboard.writeText(value);
+        if (textEl) textEl.textContent = copyBtn.dataset.copiedLabel || "Copiado ✓";
+        copyBtn.dataset.copied = "true";
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (textEl) textEl.textContent = copyBtn.dataset.copyLabel || "Copiar email";
+          delete copyBtn.dataset.copied;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${value}`;
+      }
     });
   }
 

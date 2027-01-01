@@ -2554,6 +2554,377 @@ body::after {
 }
 
 /* =========================================================
+   CBJ-26 Studio Hardware Hero (nadhir.dev inspired)
+   ========================================================= */
+.studio-stage {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.cbj-unit {
+  border-radius: 26px;
+  padding: 18px 20px 20px;
+  background: linear-gradient(180deg, #fbf6ec 0%, #efe4d0 52%, #e4d5ba 100%);
+  box-shadow:
+    inset 0 1.5px 0 #fffdf8,
+    inset 0 -2px 3px rgba(31, 51, 41, 0.14),
+    0 0 0 0.5px rgba(31, 51, 41, 0.18),
+    0 24px 44px -24px rgba(31, 51, 41, 0.42);
+  display: grid;
+  gap: 14px;
+}
+
+.cbj-unit__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cbj-etch {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6a746c;
+  text-shadow: 0 1px 0 rgba(255, 253, 248, 0.9);
+}
+
+.cbj-grille {
+  flex: 1;
+  max-width: 140px;
+  height: 10px;
+  background-image: radial-gradient(circle, rgba(31, 51, 41, 0.42) 0 1px, transparent 1.3px);
+  background-size: 6px 5px;
+  filter: drop-shadow(0 0.5px 0 #fffdf8);
+}
+
+.cbj-unit__bays {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.cbj-screen {
+  position: relative;
+  border-radius: 18px;
+  padding: 20px 22px;
+  background: linear-gradient(180deg, #0f1713 0%, #090e0c 100%);
+  color: var(--cream);
+  box-shadow:
+    0 0 0 1px rgba(8, 12, 10, 0.9),
+    0 0 0 4px #1d2c25,
+    0 1px 0 4px rgba(255, 253, 248, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cbj-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 32%,
+    transparent 33%
+  );
+  pointer-events: none;
+}
+
+.cbj-screen__view {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+}
+
+.cbj-screen__view[hidden] {
+  display: none;
+}
+
+.cbj-screen__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #9bb0a4;
+}
+
+.cbj-screen__code {
+  margin-left: auto;
+  color: #778e82;
+}
+
+.cbj-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 8px #34c759;
+}
+
+.cbj-screen__id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cbj-screen__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(243, 234, 219, 0.35);
+  flex-shrink: 0;
+}
+
+.cbj-screen__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.8vw, 1.36rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--cream-light);
+}
+
+.cbj-screen__body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #c8d4cc;
+}
+
+.cbj-screen__specs {
+  margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(243, 234, 219, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cbj-screen__specs dt {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: #8ba195;
+  margin-bottom: 2px;
+}
+
+.cbj-screen__specs dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cream-light);
+}
+
+.cbj-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.cbj-keypad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(31, 51, 41, 0.08);
+  box-shadow:
+    inset 0 2px 4px rgba(31, 51, 41, 0.15),
+    0 1px 0 #fffdf8;
+}
+
+.cbj-key {
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8, #f2e7d4);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 0.5px rgba(31, 51, 41, 0.16),
+    0 2.5px 0 #cdbd9f,
+    0 5px 10px -5px rgba(31, 51, 41, 0.25);
+  transition:
+    transform var(--dur-press) var(--ease),
+    box-shadow var(--dur-press) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.cbj-key:hover {
+  color: var(--coral-ink);
+}
+
+.cbj-key:active,
+.cbj-key[aria-selected="true"] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 0.5px rgba(31, 51, 41, 0.2),
+    0 0.5px 0 #cdbd9f;
+}
+
+.cbj-key[aria-selected="true"] {
+  background: linear-gradient(180deg, var(--coral-ink), var(--coral-ink-hover));
+  color: #ffffff;
+}
+
+.cbj-key:focus-visible {
+  outline: 2px solid var(--coral-ink);
+  outline-offset: 2px;
+}
+
+.cbj-key__code {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  opacity: 0.72;
+}
+
+.cbj-key__label {
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+
+.cbj-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.cbj-key--ink,
+.cbj-key--copy {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.cbj-key--ink {
+  background: linear-gradient(180deg, var(--forest), var(--forest-deep));
+  color: var(--cream-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 0.5px rgba(15, 26, 21, 0.4),
+    0 2.5px 0 #101d17,
+    0 8px 14px -6px rgba(31, 51, 41, 0.42);
+}
+
+.cbj-key--ink:hover {
+  color: #ffffff;
+}
+
+.cbj-peripherals {
+  display: grid;
+  gap: 16px;
+  align-content: space-between;
+}
+
+.cbj-module {
+  border-radius: 20px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, #fbf6ec 0%, #efe4d0 100%);
+  box-shadow:
+    inset 0 1px 0 #fffdf8,
+    0 0 0 0.5px rgba(31, 51, 41, 0.16),
+    0 16px 30px -20px rgba(31, 51, 41, 0.35);
+  display: grid;
+  gap: 10px;
+}
+
+.cbj-power__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.cbj-power__sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.cbj-comms__list {
+  display: grid;
+  gap: 6px;
+}
+
+.cbj-link {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(31, 51, 41, 0.055);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.cbj-link:hover {
+  background: rgba(31, 51, 41, 0.11);
+  color: var(--coral-ink);
+}
+
+.cbj-link:focus-visible {
+  outline: 2px solid var(--coral-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .studio-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .cbj-peripherals {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .cbj-unit {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .cbj-unit__bays,
+  .cbj-peripherals {
+    grid-template-columns: 1fr;
+  }
+
+  .cbj-grille {
+    display: none;
+  }
+}
+
+/* =========================================================
    Phase 4: Contact SignalRings SVG Waves + Copy Pulse Toast
    ========================================================= */
 .contact-section {

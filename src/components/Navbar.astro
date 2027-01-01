@@ -155,13 +155,14 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
         ind.classList.remove("is-visible");
         return;
       }
+      const wasHidden = !ind.classList.contains("is-visible");
       const tr = track.getBoundingClientRect();
       const er = el.getBoundingClientRect();
-      if (instant) ind.style.transition = "none";
+      if (instant || wasHidden) ind.style.transition = "none";
       ind.style.setProperty("--x", `${er.left - tr.left}px`);
       ind.style.setProperty("--w", `${er.width}px`);
       ind.classList.add("is-visible");
-      if (instant) {
+      if (instant || wasHidden) {
         void ind.offsetWidth;
         ind.style.transition = "";
       }
@@ -183,6 +184,9 @@ const jump = lang === "es" ? "Ir a" : "Jump to";
         item.addEventListener("click", () => moveTo(item));
       });
     }
+    const mo = new MutationObserver(() => syncActive());
+    items.forEach((item) => mo.observe(item, { attributes: true, attributeFilter: ["aria-current"] }));
+    document.fonts?.ready?.then(() => syncActive(true));
     window.addEventListener("resize", () => syncActive(true), { passive: true });
     window.addEventListener("nav:active", () => syncActive());
   };

@@ -519,117 +519,9 @@ h4 {
   font-size: 1.08rem;
 }
 
-/* Interactive 30-60-90 Impact Simulator (Hero Module) */
-.impact-sim {
-  max-width: 980px;
-  margin: 0 auto;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    0 1px 2px rgba(31, 51, 41, 0.04),
-    0 18px 42px -12px rgba(31, 51, 41, 0.09);
-  overflow: hidden;
-}
-
-.impact-sim__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
-  background: var(--bg-canvas);
-  border-bottom: 1px solid var(--border);
-}
-
-.impact-sim__id {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.impact-sim__avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 20%;
-  border: 1px solid var(--border-strong);
-}
-
-.impact-sim__scenarios {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 18px 20px 0;
-}
-
-.sim-btn {
-  min-height: 40px;
-  padding: 0 15px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
-}
-
-.sim-btn:hover {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-}
-
-.sim-btn[aria-selected="true"] {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: #ffffff;
-}
-
-.sim-panel {
-  padding: 20px 20px 24px;
-  animation: panelIn 220ms var(--ease) both;
-}
-
-.sim-panel[hidden] {
-  display: none;
-}
-
-.sim-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.sim-step {
-  padding: 16px;
-  border-radius: var(--radius-md);
-  background: var(--bg-canvas);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.sim-step__day {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--accent-blue);
-}
-
-.sim-step__title {
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.sim-step__desc {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-}
+/* =========================================================
+   Dead pre-CBJ-26 hero simulator styles removed
+   ========================================================= */
 
 /* Split Sticky About + Vertical Interactive Timeline */
 .about-split {
@@ -1036,6 +928,7 @@ h4 {
 }
 
 .project-slate {
+  min-width: 0;
   border-radius: var(--radius-md);
   background: var(--slate-bg);
   border: 1px solid var(--slate-border);
@@ -1048,6 +941,7 @@ h4 {
 
 .arch-diagram {
   width: 100%;
+  min-width: 0;
   border-radius: var(--radius-sm);
   background: var(--forest-deep);
   border: 1px solid var(--slate-border);
@@ -1904,23 +1798,6 @@ h4 {
   align-items: flex-end;
 }
 
-@keyframes sunSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.sun-svg {
-  width: clamp(280px, 34vw, 440px);
-  height: auto;
-  animation: sunSpin 90s linear infinite;
-}
-
-@media (pointer: coarse), (max-width: 768px) {
-  .sun-svg {
-    width: clamp(320px, 72vw, 440px);
-  }
-}
-
 .hero-layer--depth-1,
 .hero-layer--depth-2,
 .hero-layer--depth-3,
@@ -2026,16 +1903,6 @@ h4 {
 @media (prefers-reduced-motion: no-preference) {
   .hero__title { animation: heroDrop 800ms var(--ease) 100ms backwards; }
   .hero__subtitle { animation: heroDrop 800ms var(--ease) 220ms backwards; }
-  .impact-sim { animation: heroDrop 900ms var(--ease) 340ms backwards; }
-  .impact-sim .sim-btn { animation: rise var(--dur-enter) var(--ease) backwards; }
-  .impact-sim .sim-btn:nth-child(1) { animation-delay: 560ms; }
-  .impact-sim .sim-btn:nth-child(2) { animation-delay: 640ms; }
-  .impact-sim .sim-btn:nth-child(3) { animation-delay: 720ms; }
-  .sim-panel:not([hidden]) .sim-step { animation: panelIn 260ms var(--ease) backwards; }
-  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step { animation: heroDrop 800ms var(--ease) backwards; }
-  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(1) { animation-delay: 700ms; }
-  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(2) { animation-delay: 800ms; }
-  html:not(.intro-done) .sim-panel:not([hidden]) .sim-step:nth-child(3) { animation-delay: 900ms; }
 
   html.js [data-reveal]:not(.is-in) { opacity: 0; }
   html.js [data-reveal].is-in {
@@ -2045,7 +1912,6 @@ h4 {
 
 .btn-action:active,
 .nav-cta:active,
-.sim-btn:active,
 .filter-btn:active {
   transform: scale(0.97);
   transition-duration: var(--dur-press);
@@ -2112,7 +1978,6 @@ h4 {
    Phase 1: tactile surfaces + paper grain
    ========================================================= */
 .project-card,
-.sim-step,
 .v-item,
 .where-row,
 .n8n-node {
@@ -2165,6 +2030,11 @@ body::after {
   grid-template-columns: minmax(280px, 0.38fr) minmax(0, 0.62fr);
   gap: 20px;
   align-items: start;
+}
+
+.projects-index,
+.projects-stage {
+  min-width: 0;
 }
 
 .projects-index {
@@ -2270,6 +2140,7 @@ body::after {
 }
 
 .project-detail-panel {
+  min-width: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-card);
   box-shadow: var(--shadow-card);
@@ -2400,7 +2271,7 @@ body::after {
 
 @media (max-width: 960px) {
   .projects-workbench {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .projects-kbd-hint {
@@ -2409,147 +2280,6 @@ body::after {
 
   .project-detail-panel {
     padding: 18px;
-  }
-}
-
-/* =========================================================
-   Phase 3: Hero Tactile Console + Keycap Tabs + Boot Progress
-   ========================================================= */
-@keyframes simFill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes simWake {
-  from { opacity: 0.72; filter: brightness(0.92); transform: scale(1.012); }
-  to { opacity: 1; filter: none; transform: none; }
-}
-
-.impact-sim-tray {
-  max-width: 1004px;
-  margin: 0 auto;
-  padding: 12px;
-  border-radius: var(--radius-xl);
-  background: var(--bg-subtle);
-  box-shadow: var(--shadow-tray);
-}
-
-.impact-sim {
-  max-width: 100%;
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  border: 0;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.impact-sim__bar {
-  background: var(--forest);
-  color: var(--cream);
-  border-bottom: 1px solid rgba(243, 234, 219, 0.14);
-}
-
-.impact-sim__bar strong {
-  color: var(--cream);
-}
-
-.impact-sim__bar .mono {
-  color: var(--slate-muted) !important;
-}
-
-.impact-sim__avatar {
-  border: 1.5px solid rgba(243, 234, 219, 0.32);
-}
-
-.impact-sim__progress {
-  height: 3px;
-  background: rgba(31, 51, 41, 0.12);
-  overflow: hidden;
-}
-
-.impact-sim__progress i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--coral-ink), var(--coral));
-  transform-origin: left center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .impact-sim__progress i {
-    animation: simFill 950ms var(--ease-in-out) 350ms both;
-  }
-
-  .impact-sim-tray {
-    animation: heroDrop 900ms var(--ease) 320ms backwards;
-  }
-
-  .impact-sim {
-    animation: simWake 700ms var(--ease) 420ms backwards;
-  }
-}
-
-.impact-sim__scenarios {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 20px 0;
-  padding: 6px;
-  border-radius: calc(var(--radius-md) + 4px);
-  background: rgba(31, 51, 41, 0.055);
-  box-shadow:
-    inset 0 1.5px 3px rgba(31, 51, 41, 0.12),
-    inset 0 0 0 0.5px rgba(31, 51, 41, 0.06),
-    0 1px 0 #fffdf8;
-}
-
-.sim-btn {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--radius-sm);
-  border: 0;
-  background: linear-gradient(180deg, #fffdf8, #f4ebdb);
-  color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 #fffdf8,
-    0 0 0 0.5px rgba(31, 51, 41, 0.16),
-    0 3px 0 -0.5px #d4c5a8,
-    0 6px 10px -5px rgba(31, 51, 41, 0.24);
-  transition:
-    transform var(--dur-press) var(--ease),
-    box-shadow var(--dur-press) var(--ease),
-    background-color var(--fast) var(--ease),
-    color var(--fast) var(--ease);
-}
-
-.sim-btn:hover {
-  transform: translateY(-1px);
-  color: var(--coral-ink);
-}
-
-.sim-btn[aria-selected="true"] {
-  background: linear-gradient(180deg, var(--coral-ink), var(--coral-ink-hover));
-  color: #ffffff;
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 0 0 0.5px rgba(31, 51, 41, 0.2),
-    0 1px 0 -0.5px #63220c,
-    0 5px 14px -4px rgba(168, 64, 27, 0.45);
-}
-
-.sim-btn:active {
-  transform: translateY(3px);
-}
-
-@media (max-width: 768px) {
-  .impact-sim-tray {
-    padding: 8px;
-    border-radius: var(--radius-lg);
-  }
-
-  .impact-sim__scenarios {
-    display: flex;
-    margin: 14px 14px 0;
   }
 }
 
@@ -2589,7 +2319,7 @@ body::after {
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6a746c;
+  color: #4d5c53;
   text-shadow: 0 1px 0 rgba(255, 253, 248, 0.9);
 }
 
@@ -2621,9 +2351,7 @@ body::after {
     0 1px 0 4px rgba(255, 253, 248, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
 }
 
 .cbj-screen::after {
@@ -2640,14 +2368,20 @@ body::after {
 }
 
 .cbj-screen__view {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 1;
   display: grid;
   gap: 14px;
+  align-content: space-between;
+  transition: opacity 220ms var(--ease);
 }
 
 .cbj-screen__view[hidden] {
-  display: none;
+  display: grid;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .cbj-screen__meta {
@@ -2800,7 +2534,11 @@ body::after {
 .cbj-key__code {
   font-size: 0.65rem;
   letter-spacing: 0.1em;
-  opacity: 0.72;
+  opacity: 0.78;
+}
+
+.cbj-key[aria-selected="true"] .cbj-key__code {
+  opacity: 0.94;
 }
 
 .cbj-key__label {
@@ -3333,11 +3071,19 @@ body::after {
 /* Skip hero intro replay on intra-session language switch */
 html.intro-done .hero__title,
 html.intro-done .hero__subtitle,
-html.intro-done .impact-sim-tray,
-html.intro-done .impact-sim,
-html.intro-done .impact-sim .sim-btn,
-html.intro-done .impact-sim__progress i {
+html.intro-done .cbj-unit,
+html.intro-done .cbj-peripherals {
   animation: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cbj-unit {
+    animation: heroDrop 860ms var(--ease) 280ms backwards;
+  }
+
+  .cbj-peripherals {
+    animation: heroDrop 860ms var(--ease) 360ms backwards;
+  }
 }
 
 /* Pure-CSS lang-indicator positioning so View Transition snapshots never jump */
@@ -3538,35 +3284,7 @@ body {
   color: var(--coral-ink, #A8401B);
 }
 
-/* F19: Mobile Hero simulator wrapping & legible architecture SVG */
-.impact-sim__status {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  font-size: 0.75rem;
-  color: var(--ink-secondary);
-}
-
-.impact-sim__status-main,
-.impact-sim__status-clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
 @media (max-width: 640px) {
-  .impact-sim__scenarios {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .impact-sim__scenarios .sim-btn {
-    width: 100%;
-    text-align: left;
-    min-height: 44px;
-  }
   .arch-diagram {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
